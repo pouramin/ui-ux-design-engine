@@ -43,7 +43,7 @@ passed every tool and were found only by looking, which is the skill's own point
 ## Install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ui-ux-design-engine.git
+git clone https://github.com/pouramin/ui-ux-design-engine.git
 cp -r ui-ux-design-engine/ui-ux-design-engine ~/.claude/skills/     # or your agent's skills folder
 cd ~/.claude/skills/ui-ux-design-engine && npm install && npx playwright install chromium
 ```

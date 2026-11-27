@@ -5,7 +5,7 @@ license: MIT (see LICENSE)
 compatibility: Python 3.9+ (stdlib) for token, contrast, audit and report tools. Node.js 18.18+ with `npm install` (playwright, axe-core) and a Chromium for rendered checks. No network access or paid services required. The guidance works without them; only rendered checks need the browser.
 metadata:
   version: "1.0.2"
-  author: "ui-ux-design-engine contributors"
+  author: "pouramin"
 ---
 
 # UI/UX Design Engine
