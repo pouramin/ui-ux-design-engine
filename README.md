@@ -54,11 +54,10 @@ Per-agent folders, usage examples and the tool list are in
 
 ## Status
 
-v1.0.3. 161 tests (116 Python + 45 Node) pass on Windows, and from a fresh unzip of the release
-zip. A Linux+Windows CI workflow is included but has **not been run yet**; the first push may need
-fixes (the Linux runner has different fallback fonts than the machine the showcase was built on).
-Not tested: automatic activation in each agent, screen readers, real devices, non-Chromium
-browsers. See [`AUDIT.md`](AUDIT.md).
+v1.0.4. 162 tests (117 Python + 45 Node) pass locally on Windows. CI (Linux + Windows) is in
+`.github/workflows/ci.yml`; its first Windows runs found a real encoding bug that is fixed in
+1.0.4. Check the Actions tab for the current result. Not tested: automatic activation in each
+agent, screen readers, real devices, non-Chromium browsers. See [`AUDIT.md`](AUDIT.md).
 
 ## Licence
 

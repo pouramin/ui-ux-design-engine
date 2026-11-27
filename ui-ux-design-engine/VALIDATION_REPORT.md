@@ -99,6 +99,10 @@ directory on `C:\`.
 The Linux numbers in section 1 were not re-run here. CI (`.github/workflows/ci.yml` in the
 GitHub package) runs the suites on ubuntu and windows so both can be re-checked.
 
+### v1.0.4 update
+CI on a GitHub Windows runner exposed a cp1252 `UnicodeEncodeError` in the Python tools (hidden on the
+author's machine). Fixed in `scripts/lib/common.py`, with a regression test (117 Python + 45 Node = 162 tests).
+
 ### v1.0.3 update
 After finding that the static server could pick a Chromium-blocked port (`ERR_UNSAFE_PORT`), a retry
 and `tests/js/serve.test.js` were added: 116 Python + 45 Node = **161 tests**. Three consecutive

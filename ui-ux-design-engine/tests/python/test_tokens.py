@@ -26,14 +26,14 @@ def test_generate_then_validate_both_themes(tmp_path, brand):
 
 def test_exact_brand_colour_is_preserved(tmp_path):
     run_json("generate_tokens.py", "--brand", "#0f766e", "--out", tmp_path)
-    prim = json.loads((tmp_path / "tokens.primitives.json").read_text())
+    prim = json.loads((tmp_path / "tokens.primitives.json").read_text(encoding="utf-8"))
     hexes = [t["$value"]["hex"] for t in prim["color"]["brand"].values() if isinstance(t, dict) and "$value" in t]
     assert "#0f766e" in hexes
 
 
 def test_css_output_has_themes_and_reduced_motion(tmp_path):
     run_json("generate_tokens.py", "--brand", "#2f5d8a", "--out", tmp_path)
-    css = (tmp_path / "tokens.css").read_text()
+    css = (tmp_path / "tokens.css").read_text(encoding="utf-8")
     assert '[data-theme="dark"]' in css and "prefers-color-scheme: dark" in css
     assert "prefers-reduced-motion: reduce" in css
     assert "--color-text-primary: var(--color-neutral-" in css
@@ -42,7 +42,7 @@ def test_css_output_has_themes_and_reduced_motion(tmp_path):
 
 def test_arabic_script_zero_tracking_and_taller_leading(tmp_path):
     run_json("generate_tokens.py", "--brand", "#7a3412", "--script", "arabic", "--out", tmp_path)
-    sem = json.loads((tmp_path / "tokens.semantic.json").read_text())
+    sem = json.loads((tmp_path / "tokens.semantic.json").read_text(encoding="utf-8"))
     for role, tok in sem["typography"].items():
         if role.startswith("$"):
             continue
@@ -86,13 +86,13 @@ def test_validator_accepts_valid_fixture_with_pointer_ref():
 def test_validator_contrast_failure(tmp_path):
     p = tmp_path / "t.json"
     p.write_text(json.dumps({"color": {"$type": "color",
-        "text": {"primary": {"$value": "#bbbbbb"}}, "bg": {"canvas": {"$value": "#ffffff"}}}}))
+        "text": {"primary": {"$value": "#bbbbbb"}}, "bg": {"canvas": {"$value": "#ffffff"}}}}), encoding="utf-8")
     code, res = run_json("validate_tokens.py", p, "--auto-contrast")
     assert code == 1 and any(f["code"] == "contrast" for f in res["findings"])
 
 
 def test_validator_strict_mode_fails_on_warnings(tmp_path):
     p = tmp_path / "t.json"
-    p.write_text(json.dumps({"space": {"$type": "dimension", "s": {"$value": "16px"}}}))
+    p.write_text(json.dumps({"space": {"$type": "dimension", "s": {"$value": "16px"}}}), encoding="utf-8")
     assert run_json("validate_tokens.py", p)[0] == 0
     assert run_json("validate_tokens.py", p, "--strict")[0] == 1

@@ -49,7 +49,7 @@ def test_tailwind_and_jsx_sources(tmp_path):
         'export const Hero = () => (<section className="bg-gradient-to-r from-purple-500 to-blue-500 rounded-3xl '
         'p-[13px] ml-4 text-left backdrop-blur-xl">\n'
         '<div className="rounded-3xl backdrop-blur"><div className="rounded-2xl backdrop-blur-md rounded-3xl rounded-3xl"></div></div>\n'
-        '<button onClick={go} style={{ marginLeft: 12, fontSize: 11 }}>🚀 Launch</button></section>);\n')
+        '<button onClick={go} style={{ marginLeft: 12, fontSize: 11 }}>🚀 Launch</button></section>);\n', encoding="utf-8")
     code, res = run_json("audit_design.py", tmp_path, "--fail-on", "none")
     found = ids(res)
     assert {"AG01", "AG02", "AG04", "I18N01", "DS03", "AG05", "A11Y06"} <= found, found
@@ -63,7 +63,7 @@ def test_ignore_and_fail_on(tmp_path):
 
 def test_audit_usage_errors(tmp_path):
     assert run_tool("audit_design.py", tmp_path / "missing")[0] == 2
-    (tmp_path / "notes.txt").write_text("x")
+    (tmp_path / "notes.txt").write_text("x", encoding="utf-8")
     assert run_tool("audit_design.py", tmp_path)[0] == 2
 
 
@@ -81,15 +81,15 @@ def _assessment(**over):
 
 def test_report_combines_tools_and_assessment(tmp_path):
     _, audit = run_json("audit_design.py", os.path.join(FIXTURES, "defects"), "--fail-on", "none")
-    (tmp_path / "audit.json").write_text(json.dumps(audit))
+    (tmp_path / "audit.json").write_text(json.dumps(audit), encoding="utf-8")
     _, contrast = run_json("check_contrast.py", "pair", "#aaa", "#fff")
-    (tmp_path / "contrast.json").write_text(json.dumps(contrast))
-    (tmp_path / "assess.json").write_text(json.dumps(_assessment()))
+    (tmp_path / "contrast.json").write_text(json.dumps(contrast), encoding="utf-8")
+    (tmp_path / "assess.json").write_text(json.dumps(_assessment()), encoding="utf-8")
     out = tmp_path / "report.md"
     code, stdout, err = run_tool("generate_report.py", "--input", tmp_path / "audit.json", tmp_path / "contrast.json",
                                  "--assessment", tmp_path / "assess.json", "--out", out, "--fail-on", "critical")
     assert code == 1, err  # defects fixture contains a critical finding
-    md = out.read_text()
+    md = out.read_text(encoding="utf-8")
     assert "## 1. Deterministic checks" in md and "## 2. Subjective design assessment" in md
     assert "Zoom disabled" in md and "Contrast 2.32:1" in md
     assert "h2/h3 sizes too close" in md and "not assessed" in md
@@ -97,12 +97,12 @@ def test_report_combines_tools_and_assessment(tmp_path):
     assert "Still requires manual evaluation" in md
     html_out = tmp_path / "report.html"
     code, _, _ = run_tool("generate_report.py", "--input", tmp_path / "audit.json", "--out", html_out)
-    assert code == 0 and "<table>" in html_out.read_text()
+    assert code == 0 and "<table>" in html_out.read_text(encoding="utf-8")
 
 
 def test_report_warns_when_no_screenshots(tmp_path):
     _, audit = run_json("audit_design.py", os.path.join(FIXTURES, "marketing-site"))
-    (tmp_path / "a.json").write_text(json.dumps(audit))
+    (tmp_path / "a.json").write_text(json.dumps(audit), encoding="utf-8")
     code, out, _ = run_tool("generate_report.py", "--input", tmp_path / "a.json")
     assert code == 0 and "rendered interface was not inspected" in out
 
@@ -114,20 +114,20 @@ def test_report_rejects_unsupported_ratings(tmp_path, bad):
     a = _assessment()
     a["criteria"][0].update(bad)
     p = tmp_path / "a.json"
-    p.write_text(json.dumps(a))
+    p.write_text(json.dumps(a), encoding="utf-8")
     code, _, err = run_tool("generate_report.py", "--validate-assessment", p)
     assert code == 2 and "invalid" in err
 
 
 def test_report_rejects_screenshot_basis_without_evidence(tmp_path):
     p = tmp_path / "a.json"
-    p.write_text(json.dumps(_assessment(evidence_base=[])))
+    p.write_text(json.dumps(_assessment(evidence_base=[])), encoding="utf-8")
     assert run_tool("generate_report.py", "--validate-assessment", p)[0] == 2
 
 
 def test_code_only_visual_ratings_are_flagged(tmp_path):
     p = tmp_path / "a.json"
-    p.write_text(json.dumps(_assessment(basis="code-only", evidence_base=[])))
+    p.write_text(json.dumps(_assessment(basis="code-only", evidence_base=[])), encoding="utf-8")
     code, out, _ = run_tool("generate_report.py", "--assessment", p)
     assert code == 0 and "low confidence" in out
 
@@ -136,3 +136,15 @@ def test_template_assessment_is_valid():
     code, out, err = run_tool("generate_report.py", "--validate-assessment",
                               os.path.join(ROOT, "assets", "evaluation-rubrics", "assessment.template.json"))
     assert code == 0, err
+
+
+def test_tools_survive_a_legacy_windows_console_encoding(tmp_path):
+    """Findings quote page text (emoji, Persian); piped output on Windows defaults to cp1252."""
+    import os, subprocess, sys
+    page = tmp_path / "index.html"
+    page.write_text('<html lang="en"><body><h1>\U0001f680 Unlock the power of سلام</h1></body></html>', encoding="utf-8")
+    env = {**os.environ, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"}
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts", "audit_design.py")
+    r = subprocess.run([sys.executable, script, str(page), "--json"], capture_output=True, env=env)
+    assert r.returncode in (0, 1), r.stderr.decode("utf-8", "replace")
+    assert b"UnicodeEncodeError" not in r.stderr

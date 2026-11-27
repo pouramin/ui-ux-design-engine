@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4 - 2026-11-27
+
+- **Fixed: every Python tool crashed on Windows with piped output** when a finding quoted a
+  non-cp1252 character (emoji, Persian): `UnicodeEncodeError: 'charmap' codec can't encode...`.
+  Found by CI on a GitHub Windows runner, not by local runs, because this machine's locale hid
+  it. `scripts/lib/common.py` now forces UTF-8 on stdout/stderr; the tests use explicit UTF-8 file
+  IO; `test_tools_survive_a_legacy_windows_console_encoding` fails without the fix.
+- CI posts the end of a failing `npm test` log as an annotation, since logs need a sign-in to read.
+
 ## 1.0.3 - 2026-11-27
 
 - Added type checking of the JavaScript tools with `tsc --checkJs` (`tsconfig.json`,

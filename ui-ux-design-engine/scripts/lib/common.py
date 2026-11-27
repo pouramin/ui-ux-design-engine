@@ -6,6 +6,14 @@ import os
 import sys
 from typing import Callable, Iterable
 
+# Findings quote page text (emoji, Persian, ...). On Windows, piped output defaults to the legacy
+# code page (cp1252) and crashes with UnicodeEncodeError, so force UTF-8 for every tool.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 # Exit codes used by every tool in this skill
 EXIT_OK = 0            # ran successfully, nothing at/above the failure threshold
 EXIT_FINDINGS = 1      # ran successfully, findings at/above the failure threshold

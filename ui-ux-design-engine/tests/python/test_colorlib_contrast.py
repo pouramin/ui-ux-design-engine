@@ -75,7 +75,7 @@ def test_cli_ui_kind_uses_3_to_1():
 
 def test_cli_batch(tmp_path):
     p = tmp_path / "pairs.json"
-    p.write_text(json.dumps([{"name": "ok", "fg": "#111", "bg": "#fff"}, {"name": "bad", "fg": "#bbb", "bg": "#fff"}]))
+    p.write_text(json.dumps([{"name": "ok", "fg": "#111", "bg": "#fff"}, {"name": "bad", "fg": "#bbb", "bg": "#fff"}]), encoding="utf-8")
     code, data = run_json("check_contrast.py", "batch", "--pairs", p)
     assert code == 1 and data["summary"] == {"total": 2, "passed": 1, "failed": 1}
 
