@@ -4,7 +4,7 @@ For a new product, site, app or major new surface with no existing design system
 Scale every step to the size of the request: a single landing page needs paragraphs, not
 documents - but no step is skipped.
 
-## 1. Understand (→ `references/ux-research.md`, `references/information-architecture.md`)
+## 1. Understand (→ `references/ux-research.md`; multi-page products also `references/information-architecture.md` [optional])
 
 - [ ] Write the product brief (product, users, jobs, primary task, success, constraints,
       content, risks, assumptions). Put it in `DESIGN.md` or the conversation.
@@ -19,7 +19,7 @@ documents - but no step is skipped.
 - [ ] Brand assets available (logo, colours, fonts, photography)? Licences?
 - [ ] Locales and directions; accessibility target (default WCAG 2.2 AA); performance budget.
 
-## 3. Direction (→ `references/art-direction.md`, `references/visual-styles.md`)
+## 3. Direction (→ `references/art-direction.md`; then only the chosen style from `references/visual-styles.md` [optional, grep it])
 
 - [ ] Direction board: attributes as tensions, references, signature move, type, colour,
       shape, layout, imagery, motion, anti-goals.
@@ -48,14 +48,13 @@ documents - but no step is skipped.
 - [ ] Build with semantic HTML/native components, tokens only, logical properties.
 - [ ] Real content (or clearly labelled placeholders listed for the user).
 - [ ] All states: empty, loading, error, success, disabled, long content, no permission.
-- [ ] Accessibility built in (`references/accessibility.md`), motion with reduced-motion
-      alternatives (`references/motion-design.md`), performance budget respected
-      (`references/performance.md`).
+- [ ] Accessibility built in (`references/accessibility.md`). Motion and performance only if the
+      page animates or is heavy (`references/motion-design.md` [optional], `references/performance.md` [optional]).
 
 ## 7. Render, inspect, refine (→ `iterative-refinement.md`) - mandatory
 
-Run the app, screenshot gate viewports and themes, inspect, run deterministic checks, fix,
-repeat until the quality gates in `SKILL.md` pass.
+Run the app and verify at the tier set in `SKILL.md` (new pages are normally Standard: 375 and
+1280, responsive + accessibility checks); inspect, fix, repeat until that tier is clean.
 
 ## 8. Hand over
 

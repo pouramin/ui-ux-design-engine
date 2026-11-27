@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.2 - 2026-11-27
+
+Token-cost work (see `AUDIT.md` weakness 1).
+
+- Added verification tiers to `SKILL.md`: **Lite** (default, no browser needed), **Standard**
+  (375 + 1280, responsive + accessibility checks) and **Full** (all viewports, themes, RTL,
+  interactions, before/after). Previously every UI task implied the Full loop.
+- `SKILL.md` description shortened and scoped ("not for backend or logic-only changes").
+- Large references (`component-patterns`, `persian-rtl`, `visual-styles`) now start with a
+  contents list; agents read one section instead of the whole file.
+- `workflows/iterative-refinement.md` rewritten more densely; `new-project.md` marks rarely
+  needed references `[optional]`.
+- Assets: `SKILL.md` tells agents to copy them, not read them.
+- Added `tools/token_budget.py` (repository only) to measure tokens loaded per workflow.
+
 ## 1.0.1 - 2026-11-27
 
 Fixes found by running the v1.0.0 suites on Windows (see `AUDIT.md`).

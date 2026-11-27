@@ -1,5 +1,21 @@
 # Persian (Farsi) and RTL interface design
 
+**Contents** (find a section with `grep -n "Name" file` and read only that part):
+- 1. Document and direction architecture
+- 2. Logical CSS properties (the backbone)
+- 3. Mirroring rules
+- 4. Bidirectional text
+- 5. Persian typography
+- 6. Numerals
+- 7. Currency
+- 8. Dates and the Jalali (Solar Hijri) calendar
+- 9. Forms
+- 10. Tables and charts
+- 11. Mixed Persian and English content
+- 12. Readability and localisation expansion
+- 13. Testing
+
+
 Load this only when the product targets Persian, Arabic, Hebrew, Urdu or another RTL script.
 RTL support is **structural**: direction, layout flow, bidi isolation, mirroring, typography,
 numerals and calendars. `text-align: right` is not RTL support.

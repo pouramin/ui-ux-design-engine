@@ -1,5 +1,15 @@
 # Component patterns
 
+**Contents** (find a section with `grep -n "Name" file` and read only that part):
+- Actions: Buttons, Command palette, Dropdown menus (menu button)
+- Inputs: Inputs and forms, Select menus, Search interfaces, Date pickers and calendars, File upload, Multi-step forms
+- Navigation: Navigation bars (top), Sidebars, Breadcrumbs, Tabs, Pagination
+- Containers and content: Cards, Tables, Data grids, Charts and data visualisation, Modals and dialogs, Drawers, Tooltips, Notifications and toasts
+- Commerce: Product listings, Shopping cart, Checkout interfaces, Pricing sections
+- Account and settings: Authentication screens, Settings pages
+- Feedback states: Loading indicators, Skeleton screens, Empty states, Error states, Success states
+
+
 Each entry: **Anatomy · Hierarchy · Use · Variants · Behaviour · Responsive · A11y & keyboard ·
 Mistakes**. Keyboard models follow the WAI-ARIA Authoring Practices Guide (APG,
 w3.org/WAI/ARIA/apg). Prefer native HTML elements - they come with semantics and keyboard

@@ -1,5 +1,26 @@
 # Visual styles: recipes, fit and misuse
 
+**Contents** (find a section with `grep -n "Name" file` and read only that part):
+- Minimalism (`minimal`)
+- Swiss / International Typographic Style (`swiss`)
+- Editorial (`editorial`)
+- Brutalism and neo-brutalism (`neo-brutalist`)
+- Bauhaus-inspired (`bauhaus`)
+- Modern corporate (`corporate`)
+- Luxury and premium (`luxury`)
+- Retro and vintage (`retro-print`)
+- Scandinavian (`scandinavian`)
+- Bento layouts (`bento-product`)
+- Material Design (`material`)
+- Native platform design (`material` / system)
+- Glassmorphism
+- Dark interfaces (`dark-pro`)
+- Data-dense professional (`data-dense`)
+- Experimental and creative (`experimental`)
+- Persian modern (`persian-modern`)
+- Choosing quickly
+
+
 Each style lists **essence**, a **recipe** (concrete values to start from), **fits**, **misfits**,
 and **failure modes**. Token presets with the same ids exist in
 `assets/visual-references/style-presets.json` (`generate_tokens.py --preset <id>`). Values are

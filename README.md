@@ -7,6 +7,7 @@ calling the work done. Framework-agnostic, no network calls, no telemetry, MIT.
 
 ```
 ui-ux-design-engine/   the skill (copy this folder into your agent's skills directory)
+tools/                 token_budget.py: tokens loaded per workflow
 showcase/              before/after pages built with and without the skill, with measured results
 AUDIT.md               strengths and weaknesses, with evidence
 ```
@@ -53,7 +54,7 @@ Per-agent folders, usage examples and the tool list are in
 
 ## Status
 
-v1.0.1. 160 tests (116 Python + 44 Node) pass on Windows, and from a fresh unzip of the release
+v1.0.2. 160 tests (116 Python + 44 Node) pass on Windows, and from a fresh unzip of the release
 zip. A Linux+Windows CI workflow is included but has **not been run yet**; the first push may need
 fixes (the Linux runner has different fallback fonts than the machine the showcase was built on).
 Not tested: automatic activation in each agent, screen readers, real devices, non-Chromium

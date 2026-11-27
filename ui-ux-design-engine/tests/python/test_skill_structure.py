@@ -58,7 +58,10 @@ def test_frontmatter_follows_spec():
 def test_all_relative_links_resolve():
     broken = []
     for dirpath, _, files in os.walk(ROOT):
-        if "node_modules" in dirpath or "/tests/fixtures" in dirpath:
+        norm = dirpath.replace(os.sep, "/")
+        # workspace-only folders (repo packaging, showcase, build output) are not part of the skill
+        if "node_modules" in norm or "/tests/fixtures" in norm or any(
+                norm.startswith(os.path.join(ROOT, d).replace(os.sep, "/")) for d in ("dist", "dist-tools", "showcase")):
             continue
         for f in files:
             if not f.endswith(".md"):

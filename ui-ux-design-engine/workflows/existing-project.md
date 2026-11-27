@@ -44,7 +44,7 @@ the rest of the product (while possibly being better designed in structure).
 
 ## 5. Verify (→ `iterative-refinement.md`)
 
-- [ ] Screenshots of new and adjacent screens at gate viewports/themes/directions.
+- [ ] Screenshots of new and adjacent screens at the viewports of the chosen tier (`SKILL.md`); themes/directions only if the project has them.
 - [ ] `visual_regression.js --baseline screenshots/baseline --current screenshots/current` -
       changes only where intended.
 - [ ] Deterministic checks on the new screens; project test suite passes.

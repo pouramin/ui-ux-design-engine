@@ -58,7 +58,7 @@ to the trigger. Other actions: `goto`, `fill`, `hover`, `wait`, `waitFor`, `expe
 
 ## 5. Test in context
 
-Place it in real screens; screenshot gate viewports; check it composes with neighbours (spacing,
+Place it in real screens; screenshot at the tier's viewports (Standard: 375 and 1280); check it composes with neighbours (spacing,
 alignment, hierarchy). Visual regression for other components using it.
 
 ## 6. Done when

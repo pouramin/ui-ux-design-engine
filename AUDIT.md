@@ -1,6 +1,6 @@
 # Audit: ui-ux-design-engine v1.0.0
 
-Audited 2026-11-27 on Windows 11 (Python 3.11 / 3.14, Node 26, Playwright 1.65, axe-core 4.14).
+Audited 2026-11-27 (v1.0.0), token work applied in v1.0.2, on Windows 11 (Python 3.11 / 3.14, Node 26, Playwright 1.65, axe-core 4.14).
 Everything below was observed by reading the skill and running it; where something is a
 judgement or could not be tested, it says so.
 
@@ -15,8 +15,8 @@ out of the way) on a one-line CSS fix unless you scale the gates down yourself.
 
 ## Strengths
 
-1. **Progressive disclosure done right.** `SKILL.md` is 108 lines (~2,150 tokens); the 22
-   references (~41k tokens in total) and 9 workflows are loaded only when a decision needs them.
+1. **Progressive disclosure done right.** `SKILL.md` is ~100 lines (~1,950 tokens in v1.0.2; ~2,150 in
+   v1.0.0); the 22 references (~42k tokens in total) and 9 workflows are loaded only when a decision needs them.
 2. **The tools find real defects and are deterministic.** On the three baseline pages they
    found: 672 px horizontal overflow on a 375 px phone, off-screen buttons, 2.5:1 text
    contrast, an unlabeled `<select>`, physical `left/right` CSS in an RTL page, Latin digits
@@ -45,7 +45,7 @@ Severity is my estimate of the cost to a user, not a tool-reported value.
 
 | # | Weakness | Evidence | Severity |
 |---|---|---|---|
-| 1 | **Gates are heavier than the "scale to the request" wording.** "Every task with a rendered UI" requires 4-6 viewports, light+dark, and 3-4 tools. | `SKILL.md` Quality gates vs rule 1. A one-line button fix would trigger a full loop unless the agent overrides it. | High (cost/latency) |
+| 1 | **Gates were heavier than the "scale to the request" wording** (v1.0.0: every rendered-UI task needed 4-6 viewports, light+dark, 3-4 tools). | **Addressed in v1.0.2** with Lite / Standard / Full tiers; Lite needs no browser. Not yet re-tested with a live agent, so whether agents pick the right tier is unverified. | Was High; mitigated |
 | 2 | **Possible over-triggering.** The description lists "styling frontend components" among ~15 trigger phrases. | `description` (738 chars). Not tested live: activation was not verified in any agent. | Medium |
 | 3 | **Heavy runtime dependency.** Rendered checks need Node + `npm install` + Chromium. | README / compatibility. In claude.ai without code execution the core promise (render, look, fix) cannot be kept. | Medium |
 | 4 | **Token scale emits sub-legible sizes.** `--font-size-xs` is 9 px (editorial/swiss), 10-11 px (others). | `generate_tokens.py --preset X`; all five presets tried produce `xs` < 12 px. The tools would flag text set at those sizes as `small-text` (inferred; no page here used the `xs` token). | Medium |
@@ -66,3 +66,18 @@ Severity is my estimate of the cost to a user, not a tool-reported value.
 - Native mobile/desktop workflows (documented only).
 - A clean "never saw the skill" baseline: the same agent wrote both sides and had read the
   skill first. See `showcase/BRIEFS.md`. The comparison is illustrative, not a controlled study.
+
+## Token cost (measured with `tools/token_budget.py`, 4 characters per token)
+
+| | v1.0.0 | v1.0.2 |
+|---|---|---|
+| `SKILL.md` (loaded on trigger) | 2,151 | 1,944 |
+| Mean tokens per workflow (SKILL.md + workflow + cited references) | 9,260 | 8,606 (-7%) |
+| Same, if the three large references are read by section (700-token estimate) | 9,260 | 7,548 (-18%) |
+| `new-project` (largest) | 19,187 | 12,409 with section reading (-35%) |
+
+The file-size saving is modest, because the references were already loaded on demand and carry
+real content. The bigger saving is behavioural and **estimated, not measured**: the old gates implied
+about 8 screenshots plus 4 tool runs per UI task (roughly 15k tokens, assuming ~1.5k per image);
+Standard is about 2 images plus 2 tool runs (~4-5k) and Lite is one audit run (~1k). Agents were
+not run before and after, so treat these as expectations.

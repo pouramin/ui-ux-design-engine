@@ -12,7 +12,7 @@ paid services, no network calls, no telemetry.
 
 | Part | Contents |
 |---|---|
-| `SKILL.md` | Activation, rules, workflow selection, quality gates, tool table (≈110 lines; loads the rest on demand) |
+| `SKILL.md` | Activation, rules, verification tiers (Lite / Standard / Full), workflow selection, tool table (≈100 lines; loads the rest on demand) |
 | `workflows/` (9) | new project, existing project, redesign, design system, component design, visual audit, accessibility audit, RTL/localisation, iterative refinement |
 | `references/` (22) | UX research, IA, interaction design, design principles, 16 visual styles, art direction, design systems, typography, colour, layouts, 35 component patterns, data viz, responsive, WCAG 2.2, motion, assets, UX writing, i18n, Persian/RTL, anti-generic-AI aesthetics, performance, visual review (incl. native apps) |
 | `scripts/` (11 tools) | token generation & validation (DTCG 2025.10), contrast & CVD, static design audit, Playwright screenshots, responsive, axe-core accessibility, RTL, interactions, visual regression, report generator |
