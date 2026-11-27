@@ -36,8 +36,7 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          msg=$(tail -c 3500 test.log | sed -e 's/%/%25/g' -e ':a;N;$!ba;s///g;s/
-/%0A/g')
+          msg=$(tail -c 3500 test.log | tr -d '\r' | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=npm test failed::${msg}"
   showcase:
     # Re-measures the with-skill showcase pages: no critical/major findings allowed.
