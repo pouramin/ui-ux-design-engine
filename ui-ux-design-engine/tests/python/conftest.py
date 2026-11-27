@@ -14,7 +14,7 @@ sys.path.insert(0, SCRIPTS)
 def run_tool(name, *args, cwd=None):
     """Run a Python tool; return (exit_code, stdout, stderr)."""
     proc = subprocess.run([sys.executable, os.path.join(SCRIPTS, name), *map(str, args)],
-                          capture_output=True, text=True, cwd=cwd, timeout=120)
+                          capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd, timeout=120)
     return proc.returncode, proc.stdout, proc.stderr
 
 
