@@ -1,0 +1,60 @@
+{
+ "tool": "check_interactions",
+ "target": "02-dashboard\\without-skill\\index.html",
+ "viewport": "1280x800",
+ "focusWalk": {
+  "tabbable": 5,
+  "visited": 5,
+  "sequence": [
+   "html > body > aside.sidebar > a.active:nth-of-type(1)",
+   "html > body > aside.sidebar > a:nth-of-type(2)",
+   "html > body > aside.sidebar > a:nth-of-type(3)",
+   "html > body > aside.sidebar > a:nth-of-type(4)",
+   "html > body > aside.sidebar > a:nth-of-type(5)"
+  ]
+ },
+ "hoverTested": 5,
+ "links": null,
+ "scenarioSteps": 0,
+ "screenshots": [],
+ "findings": [
+  {
+   "id": "no-hover-feedback",
+   "severity": "info",
+   "title": "No hover feedback",
+   "viewport": "1280x800",
+   "message": "5/5 sampled controls do not change on hover.",
+   "recommendation": "Give controls a hover state (background, underline, colour) distinct from focus and pressed states.",
+   "count": 5,
+   "evidence": [
+    {
+     "selector": "html > body > aside.sidebar > a.active:nth-of-type(1)",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "html > body > aside.sidebar > a:nth-of-type(2)",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "html > body > aside.sidebar > a:nth-of-type(3)",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "html > body > aside.sidebar > a:nth-of-type(4)",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "html > body > aside.sidebar > a:nth-of-type(5)",
+     "detail": "cursor:pointer"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 1
+ },
+ "note": "Automated keyboard walk approximates real use. Complete primary tasks by keyboard and with a screen reader before sign-off."
+}

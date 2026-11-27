@@ -1,0 +1,9 @@
+# ui-ux-design-engine - Python dependencies
+#
+# Runtime: none. generate_tokens.py, validate_tokens.py, check_contrast.py, audit_design.py and
+# generate_report.py use only the Python standard library (Python 3.9+).
+#
+# Node.js tools (scripts/*.js) are documented in package.json: playwright, axe-core.
+#
+# Test-only dependency (python3 -m pytest tests/python -q):
+pytest>=7.0

@@ -1,0 +1,273 @@
+{
+ "tool": "check_responsive",
+ "target": "01-landing\\without-skill\\index.html",
+ "viewports": [
+  {
+   "viewport": "320x568",
+   "documentWidth": 672,
+   "viewportWidth": 320,
+   "counts": {
+    "horizontal-overflow": 10,
+    "offscreen-control": 2
+   }
+  },
+  {
+   "viewport": "375x812",
+   "documentWidth": 672,
+   "viewportWidth": 375,
+   "counts": {
+    "horizontal-overflow": 9,
+    "offscreen-control": 1
+   }
+  },
+  {
+   "viewport": "390x844",
+   "documentWidth": 672,
+   "viewportWidth": 390,
+   "counts": {
+    "horizontal-overflow": 9,
+    "offscreen-control": 1
+   }
+  },
+  {
+   "viewport": "768x1024",
+   "documentWidth": 768,
+   "viewportWidth": 768,
+   "counts": {}
+  },
+  {
+   "viewport": "1024x768",
+   "documentWidth": 1024,
+   "viewportWidth": 1024,
+   "counts": {}
+  },
+  {
+   "viewport": "1280x800",
+   "documentWidth": 1280,
+   "viewportWidth": 1280,
+   "counts": {}
+  },
+  {
+   "viewport": "1440x900",
+   "documentWidth": 1440,
+   "viewportWidth": 1440,
+   "counts": {}
+  },
+  {
+   "viewport": "1920x1080",
+   "documentWidth": 1920,
+   "viewportWidth": 1920,
+   "counts": {}
+  }
+ ],
+ "findings": [
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "320x568",
+   "count": 10,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 672px wide in a 320px viewport"
+    },
+    {
+     "selector": "html > body > div.container > nav > ul",
+     "detail": "22px past the right edge (width 202px)"
+    },
+    {
+     "selector": "html > body > div.container > nav > a.btn",
+     "detail": "130px past the right edge (width 109px)"
+    },
+    {
+     "selector": "body > section.trusted:nth-of-type(2) > div.container > div.logos > span:nth-of-type(4)",
+     "detail": "60px past the right edge (width 63px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(2)",
+     "detail": "84px past the right edge (width 170px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(3)",
+     "detail": "262px past the right edge (width 154px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(5)",
+     "detail": "84px past the right edge (width 170px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(6)",
+     "detail": "262px past the right edge (width 154px)"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2)",
+     "detail": "107px past the right edge (width 201px)"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3)",
+     "detail": "352px past the right edge (width 222px)"
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "320x568",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "html > body > div.container > nav > a.btn",
+     "detail": "at x=342px"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
+     "detail": "at x=492px"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "375x812",
+   "count": 9,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 672px wide in a 375px viewport"
+    },
+    {
+     "selector": "html > body > div.container > nav > a.btn",
+     "detail": "75px past the right edge (width 109px)"
+    },
+    {
+     "selector": "body > section.trusted:nth-of-type(2) > div.container > div.logos > span:nth-of-type(4)",
+     "detail": "33px past the right edge (width 63px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(2)",
+     "detail": "29px past the right edge (width 170px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(3)",
+     "detail": "207px past the right edge (width 154px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(5)",
+     "detail": "29px past the right edge (width 170px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(6)",
+     "detail": "207px past the right edge (width 154px)"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2)",
+     "detail": "52px past the right edge (width 201px)"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3)",
+     "detail": "297px past the right edge (width 222px)"
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "375x812",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
+     "detail": "at x=492px"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "390x844",
+   "count": 9,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 672px wide in a 390px viewport"
+    },
+    {
+     "selector": "html > body > div.container > nav > a.btn",
+     "detail": "60px past the right edge (width 109px)"
+    },
+    {
+     "selector": "body > section.trusted:nth-of-type(2) > div.container > div.logos > span:nth-of-type(4)",
+     "detail": "25px past the right edge (width 63px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(2)",
+     "detail": "14px past the right edge (width 170px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(3)",
+     "detail": "192px past the right edge (width 154px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(5)",
+     "detail": "14px past the right edge (width 170px)"
+    },
+    {
+     "selector": "#features > div.container > div.grid > div.card:nth-of-type(6)",
+     "detail": "192px past the right edge (width 154px)"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2)",
+     "detail": "37px past the right edge (width 201px)"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3)",
+     "detail": "282px past the right edge (width 222px)"
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "390x844",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
+     "detail": "at x=492px"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 6,
+  "minor": 0,
+  "info": 0
+ },
+ "screenshots": [],
+ "note": "Geometric checks only: they detect broken layouts, not whether a layout is well composed at each width."
+}

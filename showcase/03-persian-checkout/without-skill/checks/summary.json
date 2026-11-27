@@ -1,0 +1,60 @@
+{
+ "audit_design": {
+  "by_severity": {
+   "major": 2,
+   "minor": 1,
+   "info": 1
+  },
+  "total": 4,
+  "ids": {
+   "A11Y04": 1,
+   "I18N01": 1,
+   "A11Y06": 1,
+   "R03": 1
+  }
+ },
+ "check_responsive": {
+  "by_severity": {
+   "major": 1,
+   "minor": 8,
+   "info": 3
+  },
+  "total": 12,
+  "ids": {
+   "horizontal-overflow": 1,
+   "small-text": 8,
+   "touch-target-advisory": 3
+  }
+ },
+ "check_accessibility": {
+  "by_severity": {
+   "major": 1,
+   "critical": 1
+  },
+  "total": 2,
+  "ids": {
+   "axe:color-contrast": 1,
+   "axe:select-name": 1
+  }
+ },
+ "check_interactions": {
+  "by_severity": {
+   "info": 1
+  },
+  "total": 1,
+  "ids": {
+   "no-hover-feedback": 1
+  }
+ },
+ "check_rtl": {
+  "by_severity": {
+   "major": 2,
+   "minor": 2
+  },
+  "total": 4,
+  "ids": {
+   "physical-css": 2,
+   "small-persian-text": 2
+  }
+ }
+}

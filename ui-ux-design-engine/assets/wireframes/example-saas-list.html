@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe - Invoices list (lo-fi)</title>
+<link rel="stylesheet" href="wireframe-kit.css">
+</head>
+<body>
+<header class="wf-nav"><strong>Product</strong><span class="wf-text">Invoices · Customers · Reports</span><span style="margin-inline-start:auto" class="wf-input">Search…</span></header>
+<main class="wf-page">
+  <div class="wf-note">Primary task: find unpaid invoices and send reminders. Content priority numbers shown as dark pills.</div>
+  <div class="wf-row" style="justify-content:space-between">
+    <div><p class="wf-h1"><span class="wf-priority">1</span>Invoices</p><p class="wf-text">42 unpaid · €18 400 outstanding</p></div>
+    <div class="wf-row"><span class="wf-btn">Export</span><span class="wf-btn wf-btn--primary">New invoice</span></div>
+  </div>
+  <div class="wf-row">
+    <span class="wf-priority">2</span><span class="wf-btn">Status: Unpaid ▾</span><span class="wf-btn">Customer ▾</span><span class="wf-btn">Due date ▾</span>
+    <span class="wf-note">Filters are URL state; chips removable; counts shown.</span>
+  </div>
+  <div class="wf-box">
+    <table class="wf-table">
+      <thead><tr><th>☐</th><th>Invoice</th><th>Customer</th><th>Due</th><th style="text-align:end">Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>☐</td><td>#1042</td><td>Customer name</td><td>3 days overdue</td><td style="text-align:end">€1 200.00</td><td>Overdue</td></tr>
+        <tr><td>☐</td><td>#1041</td><td>Customer name</td><td>in 5 days</td><td style="text-align:end">€480.00</td><td>Unpaid</td></tr>
+        <tr><td>☐</td><td>#1040</td><td>Customer name</td><td>Paid 2 Nov</td><td style="text-align:end">€90.00</td><td>Paid</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="wf-note">Selecting rows reveals a bulk bar: "Send reminder (n)". Mobile ≤ 600px: rows become cards (invoice, customer, amount, status); bulk actions in a bottom bar.</div>
+  <div class="wf-grid" style="--cols:3">
+    <div class="wf-box"><p class="wf-h3">Empty (first use)</p><div class="wf-lines"><span></span></div><p class="wf-text">"Create your first invoice" + import</p></div>
+    <div class="wf-box"><p class="wf-h3">No results</p><p class="wf-text">States filters, offers "Clear filters"</p></div>
+    <div class="wf-box"><p class="wf-h3">Error</p><p class="wf-text">Message + retry, filters kept</p></div>
+  </div>
+</main>
+</body>
+</html>

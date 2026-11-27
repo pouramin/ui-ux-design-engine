@@ -1,0 +1,98 @@
+{
+ "tool": "check_responsive",
+ "target": "03-persian-checkout\\with-skill\\index.html",
+ "viewports": [
+  {
+   "viewport": "320x568",
+   "documentWidth": 320,
+   "viewportWidth": 320,
+   "counts": {}
+  },
+  {
+   "viewport": "375x812",
+   "documentWidth": 375,
+   "viewportWidth": 375,
+   "counts": {
+    "touch-target-advisory": 1
+   }
+  },
+  {
+   "viewport": "390x844",
+   "documentWidth": 390,
+   "viewportWidth": 390,
+   "counts": {
+    "touch-target-advisory": 1
+   }
+  },
+  {
+   "viewport": "768x1024",
+   "documentWidth": 768,
+   "viewportWidth": 768,
+   "counts": {}
+  },
+  {
+   "viewport": "1024x768",
+   "documentWidth": 1024,
+   "viewportWidth": 1024,
+   "counts": {}
+  },
+  {
+   "viewport": "1280x800",
+   "documentWidth": 1280,
+   "viewportWidth": 1280,
+   "counts": {}
+  },
+  {
+   "viewport": "1440x900",
+   "documentWidth": 1440,
+   "viewportWidth": 1440,
+   "counts": {}
+  },
+  {
+   "viewport": "1920x1080",
+   "documentWidth": 1920,
+   "viewportWidth": 1920,
+   "counts": {}
+  }
+ ],
+ "findings": [
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "375x812",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "html > body > header.top > div.top-in > a.brand",
+     "detail": "124x36px"
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "390x844",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "html > body > header.top > div.top-in > a.brand",
+     "detail": "124x36px"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 2
+ },
+ "screenshots": [],
+ "note": "Geometric checks only: they detect broken layouts, not whether a layout is well composed at each width."
+}

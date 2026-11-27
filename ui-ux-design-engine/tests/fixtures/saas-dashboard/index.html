@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline - Receivables overview</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f8; --surface: #ffffff; --subtle: #eef0f2; --text: #16191d; --text-2: #4d5560; --border: #dde1e5; --control: #8a929b;
+    --accent: #1f5fae; --accent-hover: #174c8d; --on-accent: #ffffff; --accent-tint: #e6eef8; --accent-text: #1b549a;
+    --ok: #17643a; --ok-bg: #e5f3ea; --warn: #8a4b00; --warn-bg: #fbefdc; --bad: #a3231f; --bad-bg: #fbe7e6;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #101317; --surface: #171b21; --subtle: #1f252c; --text: #eef1f4; --text-2: #a9b2bc; --border: #2c333b; --control: #6f7a85;
+      --accent: #6ea8f0; --accent-hover: #8dbbf4; --on-accent: #0b1a2c; --accent-tint: #172b45; --accent-text: #8dbbf4;
+      --ok: #7fd3a1; --ok-bg: #12301f; --warn: #f2b765; --warn-bg: #36260f; --bad: #f4908b; --bad-bg: #3a1716; }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font: 0.9375rem/1.5 var(--sans); background: var(--bg); color: var(--text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .app { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-block-size: 100dvh; }
+  .app > * { min-inline-size: 0; }
+  .side { background: var(--surface); border-inline-end: 1px solid var(--border); padding: 1rem 0.75rem; }
+  .logo { font-weight: 700; font-size: 1.0625rem; padding: 0.5rem 0.75rem 1.25rem; display: block; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.125rem; }
+  .side a { display: flex; align-items: center; gap: 0.625rem; min-block-size: 2.5rem; padding-inline: 0.75rem; border-radius: var(--r); color: var(--text-2); text-decoration: none; }
+  .side a:hover { background: var(--subtle); color: var(--text); }
+  .side a[aria-current="page"] { background: var(--accent-tint); color: var(--accent-text); font-weight: 600; }
+  .side svg { inline-size: 1.125rem; block-size: 1.125rem; flex: none; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; border-block-end: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .top h1 { font-size: 1.25rem; margin: 0; }
+  .top p { margin: 0; color: var(--text-2); font-size: 0.875rem; }
+  .tools { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  label.sel { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--text-2); font-size: 0.875rem; }
+  select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: var(--r); min-block-size: 2.5rem; padding-inline: 0.75rem; }
+  .btn { font: inherit; font-weight: 600; min-block-size: 2.5rem; padding-inline: 1rem; border-radius: var(--r); border: 1px solid transparent; cursor: pointer; transition: background-color 120ms; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .content { padding: 1.5rem 2rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 0; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.25rem; }
+  .kpi dt { color: var(--text-2); font-size: 0.8125rem; }
+  .kpi dd { margin: 0.25rem 0 0; font-size: 1.75rem; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .kpi .delta { display: block; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+  .delta .up { color: var(--ok); } .delta .down { color: var(--bad); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+  .panel > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; border-block-end: 1px solid var(--border); flex-wrap: wrap; }
+  .panel h2 { font-size: 1rem; margin: 0; }
+  .panel header p { margin: 0; color: var(--text-2); font-size: 0.8125rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; }
+  .chart { padding: 1rem 1.25rem; }
+  .chart svg { inline-size: 100%; block-size: auto; display: block; }
+  .chart .bar { fill: var(--accent); } .chart .bar.over { fill: var(--bad); }
+  .chart text { fill: var(--text-2); font: 12px var(--sans); }
+  .chart .grid { stroke: var(--border); }
+  .legend { display: flex; gap: 1rem; font-size: 0.8125rem; color: var(--text-2); margin-block-start: 0.5rem; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; inline-size: 0.75rem; block-size: 0.75rem; border-radius: 2px; margin-inline-end: 0.375rem; vertical-align: -1px; background: var(--accent); }
+  .legend .l-over::before { background: var(--bad); }
+  .aging { list-style: none; margin: 0; padding: 0.5rem 1.25rem 1rem; }
+  .aging li { display: grid; grid-template-columns: 6rem 1fr 5.5rem; gap: 0.75rem; align-items: center; padding-block: 0.5rem; font-size: 0.875rem; }
+  .meter { block-size: 0.5rem; background: var(--subtle); border-radius: 999px; overflow: hidden; }
+  .meter > span { display: block; block-size: 100%; background: var(--accent); }
+  .aging .amt { text-align: end; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.8125rem; }
+  .table-wrap { overflow-x: auto; }
+  table { inline-size: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  caption { text-align: start; padding: 0; }
+  th, td { padding: 0.625rem 1.25rem; text-align: start; border-block-end: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--text-2); font-weight: 600; font-size: 0.8125rem; background: var(--subtle); }
+  td.num, th.num { text-align: end; font-variant-numeric: tabular-nums; }
+  tbody tr:hover { background: var(--subtle); }
+  td a { color: var(--accent-text); }
+  .st { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.8125rem; font-weight: 600; }
+  .st-paid { color: var(--ok); background: var(--ok-bg); } .st-due { color: var(--warn); background: var(--warn-bg); } .st-late { color: var(--bad); background: var(--bad-bg); }
+  .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 64rem) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 48rem) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .side { border-inline-end: 0; border-block-end: 1px solid var(--border); padding-block: 0.5rem; }
+    .side ul { grid-auto-flow: column; overflow-x: auto; }
+    .logo { padding-block-end: 0.5rem; }
+    .top, .content { padding-inline: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Main">
+    <span class="logo">Ledgerline</span>
+    <ul>
+      <li><a href="#" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h4v7H3zM8 3h4v14H8zM13 7h4v10h-4z"/></svg>Overview</a></li>
+      <li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2h7l3 3v13H5z M12 2v3h3"/></svg>Invoices</a></li>
+      <li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="7" r="3"/><path d="M4 17c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"/></svg>Customers</a></li>
+      <li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="2.5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.3 4.3l2.1 2.1M13.6 13.6l2.1 2.1M4.3 15.7l2.1-2.1M13.6 6.4l2.1-2.1"/></svg>Settings</a></li>
+    </ul>
+  </nav>
+  <div>
+    <header class="top">
+      <div><h1>Receivables</h1><p>Updated 09:42 from 3 connected bank accounts</p></div>
+      <div class="tools">
+        <label class="sel">Period <select><option>Last 30 days</option><option>This quarter</option><option>Year to date</option></select></label>
+        <button class="btn btn-primary" type="button">New invoice</button>
+      </div>
+    </header>
+    <main class="content">
+      <dl class="kpis">
+        <div class="kpi"><dt>Outstanding</dt><dd>€184,230<span class="delta"><span class="down">+6.1%</span> vs previous 30 days</span></dd></div>
+        <div class="kpi"><dt>Overdue (&gt; 30 days)</dt><dd>€41,870<span class="delta">22.7% of outstanding</span></dd></div>
+        <div class="kpi"><dt>Collected</dt><dd>€96,410<span class="delta"><span class="up">+12.4%</span> vs previous 30 days</span></dd></div>
+        <div class="kpi"><dt>Median days to pay</dt><dd>27<span class="delta">Target: 30 days</span></dd></div>
+      </dl>
+      <div class="grid2">
+        <section class="panel" aria-labelledby="h-collect">
+          <header><h2 id="h-collect">Collected per week</h2><p>Weeks above the €30k forecast are marked</p></header>
+          <div class="chart">
+            <svg viewBox="0 0 520 220" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">Collected per week, weeks 15 to 20</title>
+              <desc id="chart-desc">Week 15 €18k, 16 €24k, 17 €31k, 18 €22k, 19 €35k, 20 €27k. Weeks 17 and 19 exceeded the forecast.</desc>
+              <g class="grid"><line x1="40" x2="510" y1="190" y2="190"/><line x1="40" x2="510" y1="130" y2="130"/><line x1="40" x2="510" y1="70" y2="70"/><line x1="40" x2="510" y1="10" y2="10"/></g>
+              <text x="32" y="194" text-anchor="end">0</text><text x="32" y="134" text-anchor="end">€12k</text><text x="32" y="74" text-anchor="end">€24k</text><text x="32" y="14" text-anchor="end">€36k</text>
+              <rect class="bar" x="60" y="100" width="48" height="90"/><rect class="bar" x="138" y="70" width="48" height="120"/>
+              <rect class="bar over" x="216" y="35" width="48" height="155"/><rect class="bar" x="294" y="80" width="48" height="110"/>
+              <rect class="bar over" x="372" y="15" width="48" height="175"/><rect class="bar" x="450" y="55" width="48" height="135"/>
+              <text x="84" y="208" text-anchor="middle">W15</text><text x="162" y="208" text-anchor="middle">W16</text><text x="240" y="208" text-anchor="middle">W17</text>
+              <text x="318" y="208" text-anchor="middle">W18</text><text x="396" y="208" text-anchor="middle">W19</text><text x="474" y="208" text-anchor="middle">W20</text>
+            </svg>
+            <p class="legend"><span>Collected</span><span class="l-over">Above forecast</span></p>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="h-aging">
+          <header><h2 id="h-aging">Aging</h2><p>Share of outstanding</p></header>
+          <ul class="aging">
+            <li><span>Current</span><span class="meter" role="img" aria-label="48%"><span style="inline-size:48%"></span></span><span class="amt">€88,430</span></li>
+            <li><span>1-30 days</span><span class="meter" role="img" aria-label="29%"><span style="inline-size:29%"></span></span><span class="amt">€53,930</span></li>
+            <li><span>31-60 days</span><span class="meter" role="img" aria-label="15%"><span style="inline-size:15%"></span></span><span class="amt">€27,620</span></li>
+            <li><span>60+ days</span><span class="meter" role="img" aria-label="8%"><span style="inline-size:8%"></span></span><span class="amt">€14,250</span></li>
+          </ul>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="h-inv">
+        <header><h2 id="h-inv">Invoices needing attention</h2><p>Sorted by days overdue</p></header>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Invoices needing attention</caption>
+            <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Issued</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td><a href="#">INV-2291</a></td><td>Harbour Logistics BV</td><td>2 Apr</td><td class="num">€12,400.00</td><td><span class="st st-late">54 days late</span></td></tr>
+              <tr><td><a href="#">INV-2304</a></td><td>Ostrava Print s.r.o.</td><td>9 Apr</td><td class="num">€4,180.50</td><td><span class="st st-late">47 days late</span></td></tr>
+              <tr><td><a href="#">INV-2350</a></td><td>Meridian Dental Group</td><td>28 Apr</td><td class="num">€9,975.00</td><td><span class="st st-due">Due in 3 days</span></td></tr>
+              <tr><td><a href="#">INV-2362</a></td><td>Nordvik Timber AS</td><td>2 May</td><td class="num">€2,310.00</td><td><span class="st st-paid">Paid 12 May</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

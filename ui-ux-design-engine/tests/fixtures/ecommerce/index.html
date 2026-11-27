@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoneware mugs - Kiln Street</title>
+<style>
+  :root {
+    --bg: #fbfaf8; --surface: #ffffff; --text: #221f1c; --text-2: #5a534c; --border: #e3ddd5; --control: #8c847b;
+    --accent: #8a3b12; --accent-hover: #70300e; --on-accent: #ffffff; --sale: #a3231f; --ok: #2c6b3f;
+    --sans: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --r: 2px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font: 1rem/1.5 var(--sans); background: var(--bg); color: var(--text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: inherit; }
+  .wrap { max-inline-size: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .masthead { border-block-end: 1px solid var(--border); background: var(--surface); }
+  .masthead .wrap { display: flex; align-items: center; gap: 1.5rem; min-block-size: 4rem; flex-wrap: wrap; }
+  .brand { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.9375rem; text-decoration: none; }
+  .search { flex: 1 1 14rem; display: flex; }
+  .search input { flex: 1; min-inline-size: 0; font: inherit; min-block-size: 2.75rem; padding-inline: 0.875rem; border: 1px solid var(--control); border-radius: var(--r); background: var(--surface); color: var(--text); }
+  .cart { display: inline-flex; align-items: center; gap: 0.5rem; min-block-size: 2.75rem; padding-inline: 1rem; border: 1px solid var(--text); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; border-radius: var(--r); cursor: pointer; }
+  .cart:hover { background: #f1ede7; }
+  .cart svg { inline-size: 1.25rem; block-size: 1.25rem; }
+  .crumbs { font-size: 0.875rem; color: var(--text-2); padding-block: 1rem; }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+  .crumbs li + li::before { content: "/"; margin-inline-end: 0.5rem; color: var(--control); }
+  .crumbs a { display: inline-block; padding-block: 0.25rem; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; padding-block-end: 1.5rem; }
+  h1 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; margin: 0; font-weight: 600; }
+  .head p { margin: 0.25rem 0 0; color: var(--text-2); }
+  .sort { display: flex; gap: 0.5rem; align-items: center; font-size: 0.875rem; color: var(--text-2); }
+  .sort select { font: inherit; color: var(--text); min-block-size: 2.75rem; border: 1px solid var(--control); border-radius: var(--r); background: var(--surface); padding-inline: 0.5rem; }
+  .layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; padding-block-end: 4rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
+  legend { font-weight: 600; margin-block-end: 0.5rem; }
+  .check { display: flex; align-items: center; gap: 0.625rem; min-block-size: 2.25rem; font-size: 0.9375rem; cursor: pointer; }
+  .check input { inline-size: 1.125rem; block-size: 1.125rem; accent-color: var(--accent); margin: 0; }
+  .check .n { color: var(--text-2); margin-inline-start: auto; font-size: 0.8125rem; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 2rem 1.5rem; }
+  .product a { text-decoration: none; display: block; }
+  .product a:hover .name { text-decoration: underline; }
+  .shot { aspect-ratio: 4 / 5; background: #eee8e0; display: grid; place-items: center; margin-block-end: 0.75rem; position: relative; }
+  .shot svg { inline-size: 58%; block-size: auto; }
+  .tag { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; background: var(--surface); color: var(--sale); font-size: 0.8125rem; font-weight: 700; padding: 0.125rem 0.5rem; }
+  .name { font-weight: 600; margin: 0; }
+  .meta { color: var(--text-2); font-size: 0.875rem; margin: 0.125rem 0 0.375rem; }
+  .price { margin: 0; font-variant-numeric: tabular-nums; }
+  .price s { color: var(--text-2); margin-inline-end: 0.375rem; }
+  .price .now { color: var(--sale); font-weight: 600; }
+  .stock { font-size: 0.8125rem; color: var(--ok); margin: 0.25rem 0 0; }
+  .pager { display: flex; justify-content: center; gap: 0.25rem; margin-block-start: 3rem; }
+  .pager a { display: grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; border: 1px solid var(--border); text-decoration: none; }
+  .pager a:hover { border-color: var(--text); }
+  .pager a[aria-current] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  @media (max-width: 52rem) { .layout { grid-template-columns: 1fr; } .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1.5rem; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#">Kiln Street</a>
+    <form class="search" role="search" action="#"><label for="q" class="sr" style="position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden">Search products</label>
+      <input id="q" type="search" placeholder="Search mugs, bowls, glazes"></form>
+    <button class="cart" type="button" aria-label="Cart, 2 items"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>2</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#">Home</a></li><li><a href="#">Tableware</a></li><li aria-current="page">Mugs</li></ol></nav>
+  <div class="head">
+    <div><h1>Stoneware mugs</h1><p>Thrown and glazed in our Leeds studio. 18 mugs.</p></div>
+    <label class="sort">Sort by <select><option>Newest</option><option>Price, low to high</option><option>Price, high to low</option></select></label>
+  </div>
+  <div class="layout">
+    <aside class="filters" aria-label="Filters">
+      <fieldset><legend>Glaze</legend>
+        <label class="check"><input type="checkbox"> Celadon <span class="n">6</span></label>
+        <label class="check"><input type="checkbox"> Tenmoku <span class="n">5</span></label>
+        <label class="check"><input type="checkbox"> Shino <span class="n">4</span></label>
+        <label class="check"><input type="checkbox"> Ash <span class="n">3</span></label>
+      </fieldset>
+      <fieldset><legend>Capacity</legend>
+        <label class="check"><input type="checkbox"> Under 250 ml <span class="n">7</span></label>
+        <label class="check"><input type="checkbox"> 250-350 ml <span class="n">8</span></label>
+        <label class="check"><input type="checkbox"> Over 350 ml <span class="n">3</span></label>
+      </fieldset>
+    </aside>
+    <ul class="grid">
+      <li class="product"><a href="#"><div class="shot"><svg viewBox="0 0 100 100" role="img" aria-label="Pale green celadon mug with a looped handle"><path d="M22 24h46v52c0 6-5 10-11 10H33c-6 0-11-4-11-10z" fill="#9dbfa8"/><path d="M68 38c14 0 14 26 0 26" fill="none" stroke="#9dbfa8" stroke-width="7"/></svg></div>
+        <p class="name">Celadon tall mug</p><p class="meta">320 ml, dishwasher safe</p><p class="price">£28.00</p><p class="stock">In stock</p></a></li>
+      <li class="product"><a href="#"><div class="shot"><span class="tag">Sale</span><svg viewBox="0 0 100 100" role="img" aria-label="Dark brown tenmoku mug with rust breaks at the rim"><path d="M20 30h50v44c0 7-6 12-13 12H33c-7 0-13-5-13-12z" fill="#4a2a1a"/><path d="M70 42c13 0 13 22 0 22" fill="none" stroke="#4a2a1a" stroke-width="7"/><path d="M20 30h50v5H20z" fill="#9b5a2e"/></svg></div>
+        <p class="name">Tenmoku wide mug</p><p class="meta">380 ml, dishwasher safe</p><p class="price"><s>£32.00</s><span class="now">£24.00</span></p><p class="stock">3 left</p></a></li>
+      <li class="product"><a href="#"><div class="shot"><svg viewBox="0 0 100 100" role="img" aria-label="Cream shino mug with orange flashing"><path d="M26 22h40v56c0 5-4 8-9 8H35c-5 0-9-3-9-8z" fill="#e8d7bf"/><path d="M66 36c12 0 12 24 0 24" fill="none" stroke="#e8d7bf" stroke-width="7"/><path d="M30 60c10-6 22-4 34 2v8H30z" fill="#d79a6a"/></svg></div>
+        <p class="name">Shino espresso cup</p><p class="meta">120 ml, hand wash</p><p class="price">£19.00</p><p class="stock">In stock</p></a></li>
+      <li class="product"><a href="#"><div class="shot"><svg viewBox="0 0 100 100" role="img" aria-label="Grey ash-glazed mug with a speckled surface"><path d="M22 26h48v50c0 6-5 10-11 10H33c-6 0-11-4-11-10z" fill="#a9a59c"/><path d="M70 40c13 0 13 24 0 24" fill="none" stroke="#a9a59c" stroke-width="7"/></svg></div>
+        <p class="name">Ash glaze mug</p><p class="meta">300 ml, dishwasher safe</p><p class="price">£26.00</p><p class="stock">In stock</p></a></li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Pagination"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#" aria-label="Next page">&rsaquo;</a></nav>
+</main>
+</body>
+</html>

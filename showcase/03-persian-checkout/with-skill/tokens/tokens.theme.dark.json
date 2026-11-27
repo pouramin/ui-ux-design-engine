@@ -1,0 +1,391 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "{color.neutral.950}",
+        "$description": "Page background"
+      },
+      "surface": {
+        "$value": "{color.neutral.900}",
+        "$description": "Cards, panels, inputs"
+      },
+      "subtle": {
+        "$value": "{color.neutral.800}",
+        "$description": "Hovered rows, secondary panels"
+      },
+      "muted": {
+        "$value": "{color.neutral.700}",
+        "$description": "Selected rows, tracks, wells"
+      },
+      "inverse": {
+        "$value": "{color.neutral.100}",
+        "$description": "Inverse surfaces (tooltips, snackbars)"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.50}",
+        "$description": ">= 7:1 on canvas and surface"
+      },
+      "secondary": {
+        "$value": "{color.neutral.400}",
+        "$description": ">= 4.5:1 on canvas and surface"
+      },
+      "tertiary": {
+        "$value": "{color.neutral.400}",
+        "$description": ">= 4.5:1 on surface (placeholders, metadata)"
+      },
+      "disabled": {
+        "$value": "{color.neutral.600}",
+        "$description": "Inactive UI only (WCAG 1.4.3 exempts disabled controls); never for content"
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}",
+        "$description": "Text on bg.inverse"
+      },
+      "on-accent": {
+        "$value": "{color.neutral.950}",
+        "$description": "Text/icons on accent.default"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.800}",
+        "$description": "Decorative dividers (no contrast requirement)"
+      },
+      "default": {
+        "$value": "{color.neutral.700}",
+        "$description": "Card and table borders"
+      },
+      "control": {
+        "$value": "{color.neutral.500}",
+        "$description": ">= 3:1 boundary for inputs/checkboxes (WCAG 1.4.11)"
+      },
+      "strong": {
+        "$value": "{color.neutral.400}",
+        "$description": "Emphasised separators"
+      }
+    },
+    "accent": {
+      "default": {
+        "$value": "{color.brand.400}",
+        "$description": "Primary action fill"
+      },
+      "hover": {
+        "$value": "{color.brand.300}"
+      },
+      "active": {
+        "$value": "{color.brand.200}"
+      },
+      "text": {
+        "$value": "{color.brand.300}",
+        "$description": "Links and accent text, >= 4.5:1"
+      },
+      "subtle": {
+        "$value": "{color.brand.900}",
+        "$description": "Tinted backgrounds (selected nav, badges)"
+      },
+      "subtle-fg": {
+        "$value": "{color.brand.200}",
+        "$description": "Text on accent.subtle"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.brand.400}",
+        "$description": "Focus indicator, >= 3:1 against adjacent colours"
+      }
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1266,
+          0.1155,
+          0.1069
+        ],
+        "alpha": 0.72,
+        "hex": "#201d1b"
+      },
+      "$description": "Modal backdrop"
+    },
+    "shadow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1266,
+          0.1155,
+          0.1069
+        ],
+        "alpha": 0.5,
+        "hex": "#201d1b"
+      },
+      "$description": "Base shadow colour"
+    },
+    "status": {
+      "success": {
+        "fg": {
+          "$value": "{color.success.300}"
+        },
+        "bg": {
+          "$value": "{color.success.950}"
+        },
+        "border": {
+          "$value": "{color.success.800}"
+        },
+        "solid": {
+          "$value": "{color.success.400}"
+        },
+        "on-solid": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "warning": {
+        "fg": {
+          "$value": "{color.warning.300}"
+        },
+        "bg": {
+          "$value": "{color.warning.950}"
+        },
+        "border": {
+          "$value": "{color.warning.800}"
+        },
+        "solid": {
+          "$value": "{color.warning.400}"
+        },
+        "on-solid": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "danger": {
+        "fg": {
+          "$value": "{color.danger.300}"
+        },
+        "bg": {
+          "$value": "{color.danger.950}"
+        },
+        "border": {
+          "$value": "{color.danger.800}"
+        },
+        "solid": {
+          "$value": "{color.danger.400}"
+        },
+        "on-solid": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "info": {
+        "fg": {
+          "$value": "{color.info.300}"
+        },
+        "bg": {
+          "$value": "{color.info.950}"
+        },
+        "border": {
+          "$value": "{color.info.800}"
+        },
+        "solid": {
+          "$value": "{color.info.400}"
+        },
+        "on-solid": {
+          "$value": "{color.neutral.950}"
+        }
+      }
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "0": {
+      "$value": {
+        "color": "{color.shadow}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "1": {
+      "$value": [
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "2": {
+      "$value": [
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -2,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "3": {
+      "$value": [
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -2,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 12,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "4": {
+      "$value": [
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 16,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 24,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 48,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -8,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "$description": "In dark themes shadows read weakly; pair elevation with lighter surfaces"
+  }
+}

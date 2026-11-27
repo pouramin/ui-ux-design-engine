@@ -1,0 +1,26 @@
+{
+ "tool": "audit_design",
+ "metrics": {
+  "files": 1,
+  "declarations": 617,
+  "rtl_project": false,
+  "distinct_literal_colors": 0,
+  "custom_property_uses": 130,
+  "literal_color_uses": 0,
+  "distinct_font_sizes": 0,
+  "spacing_values": 0,
+  "off_scale_spacing": 0,
+  "distinct_radii": 2,
+  "distinct_shadows": 0,
+  "font_families": [],
+  "physical_direction_declarations": 0
+ },
+ "findings": [],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 0
+ },
+ "note": "Static heuristics only. They point at likely problems with evidence; they cannot measure visual quality. Confirm on rendered screenshots before changing code. 'contextual' findings are acceptable when the art direction intentionally uses the technique."
+}

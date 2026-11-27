@@ -1,0 +1,102 @@
+{
+ "tool": "check_rtl",
+ "target": "03-persian-checkout\\without-skill\\index.html",
+ "stats": [
+  {
+   "viewport": "375x812",
+   "direction": "rtl",
+   "lang": "fa",
+   "arabicScriptRatio": 1,
+   "fonts": [
+    "Tahoma, \"Segoe UI\", sans-serif"
+   ]
+  },
+  {
+   "viewport": "1280x800",
+   "direction": "rtl",
+   "lang": "fa",
+   "arabicScriptRatio": 1,
+   "fonts": [
+    "Tahoma, \"Segoe UI\", sans-serif"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "physical-css",
+   "severity": "major",
+   "title": "Physical (left/right) CSS rules",
+   "message": "These rules will not mirror in RTL.",
+   "recommendation": "Use logical properties: margin-inline-start/end, padding-inline, inset-inline-start/end, text-align: start/end, border-start-start-radius, float: inline-start.",
+   "viewport": "375x812",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": ".opt input",
+     "detail": "margin-left: 8px"
+    }
+   ]
+  },
+  {
+   "id": "small-persian-text",
+   "severity": "minor",
+   "title": "Persian text too small or too tight",
+   "message": "Arabic-script glyphs have a small x-height and dots; small sizes and tight leading hurt legibility.",
+   "recommendation": "Use >= 14px (body 15-16px+) and line-height 1.6-1.9 for Persian paragraphs.",
+   "viewport": "375x812",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px"
+    }
+   ]
+  },
+  {
+   "id": "physical-css",
+   "severity": "major",
+   "title": "Physical (left/right) CSS rules",
+   "message": "These rules will not mirror in RTL.",
+   "recommendation": "Use logical properties: margin-inline-start/end, padding-inline, inset-inline-start/end, text-align: start/end, border-start-start-radius, float: inline-start.",
+   "viewport": "1280x800",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": ".opt input",
+     "detail": "margin-left: 8px"
+    }
+   ]
+  },
+  {
+   "id": "small-persian-text",
+   "severity": "minor",
+   "title": "Persian text too small or too tight",
+   "message": "Arabic-script glyphs have a small x-height and dots; small sizes and tight leading hurt legibility.",
+   "recommendation": "Use >= 14px (body 15-16px+) and line-height 1.6-1.9 for Persian paragraphs.",
+   "viewport": "1280x800",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px"
+    }
+   ]
+  }
+ ],
+ "screenshots": [],
+ "summary": {
+  "critical": 0,
+  "major": 2,
+  "minor": 2,
+  "info": 0
+ },
+ "note": "Automated RTL checks catch structural and typographic errors. Review RTL screenshots with real Persian content; bidi punctuation, mixed-direction strings and icon semantics need human judgement."
+}

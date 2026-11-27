@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Account settings</title>
+<!-- Test fixture with deliberate accessibility and responsive defects. Each block is labelled with the defect it contains. -->
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; color: #333; }
+  /* DEFECT: fixed width wider than small viewports -> horizontal overflow */
+  .container { width: 1100px; margin: 0 auto; padding: 20px; }
+  /* DEFECT: focus indicator removed with no replacement */
+  a:focus, button:focus, input:focus { outline: none; }
+  /* DEFECT: low contrast text */
+  .muted { color: #aaaaaa; }
+  /* DEFECT: tiny text */
+  .fine { font-size: 10px; }
+  /* DEFECT: fixed-height box clips its text */
+  .notice { height: 40px; overflow: hidden; width: 260px; border: 1px solid #ccc; padding: 4px; }
+  /* DEFECT: tiny adjacent icon buttons (target size) */
+  .icons button { width: 16px; height: 16px; padding: 0; margin: 0; border: 0; background: #555; }
+  /* DEFECT: overlapping flow content via negative margin */
+  .overlap-a { font-size: 18px; }
+  .overlap-b { margin-top: -26px; font-size: 18px; color: #0a5; }
+  /* DEFECT: off-screen but focusable menu */
+  .offmenu { position: absolute; left: -9999px; }
+  /* DEFECT: animation without reduced-motion handling */
+  .pulse { animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.4; } }
+  .clickable { cursor: pointer; background: #eee; padding: 8px; display: inline-block; }
+  .sticky { position: fixed; top: 0; left: 0; right: 0; height: 56px; background: #fff; border-bottom: 1px solid #ddd; }
+  .pad { padding-top: 64px; }
+</style>
+</head>
+<body>
+<div class="sticky">Settings</div>
+<div class="pad">
+<nav class="offmenu"><a href="#a">Hidden link one</a><a href="#b">Hidden link two</a></nav>
+<div class="container">
+  <h1>Account settings</h1>
+  <h4>Profile</h4>
+  <!-- DEFECT: image without alt -->
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="48" height="48">
+  <!-- DEFECT: inputs without labels (placeholder only) -->
+  <p><input type="text" placeholder="Full name"></p>
+  <p><input type="email" placeholder="Email"></p>
+  <p class="muted">Your email is only used for receipts and security alerts.</p>
+  <p class="fine">By saving you agree to the terms of service and the privacy policy.</p>
+  <div class="notice">Your subscription renews on 3 June. Update your payment method before then to avoid any interruption of service.</div>
+  <p class="overlap-a">Two-factor authentication</p>
+  <p class="overlap-b">Enabled via authenticator app</p>
+  <!-- DEFECT: icon-only buttons without accessible names, tiny and adjacent -->
+  <div class="icons"><button><svg width="12" height="12"><rect width="12" height="12"/></svg></button><button><svg width="12" height="12"><circle cx="6" cy="6" r="6"/></svg></button><button></button></div>
+  <!-- DEFECT: click handler on a div -->
+  <div class="clickable" onclick="this.textContent='Saved'">Save changes</div>
+  <!-- DEFECT: positive tabindex -->
+  <a href="#x" tabindex="3">Delete account</a>
+  <span class="pulse">Syncing...</span>
+</div>
+</div>
+</body>
+</html>

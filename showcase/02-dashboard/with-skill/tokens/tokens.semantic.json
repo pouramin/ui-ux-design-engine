@@ -1,0 +1,345 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "typography": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.5xl}",
+        "fontWeight": "{font.weight.700}",
+        "lineHeight": 1.25,
+        "letterSpacing": {
+          "value": -0.284,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": -0.01
+        }
+      }
+    },
+    "h1": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.4xl}",
+        "fontWeight": "{font.weight.700}",
+        "lineHeight": 1.25,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "h2": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.3xl}",
+        "fontWeight": "{font.weight.650}",
+        "lineHeight": 1.25,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "h3": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.2xl}",
+        "fontWeight": "{font.weight.600}",
+        "lineHeight": 1.4,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "h4": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.xl}",
+        "fontWeight": "{font.weight.600}",
+        "lineHeight": 1.4,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "body-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.lg}",
+        "fontWeight": "{font.weight.400}",
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.base}",
+        "fontWeight": "{font.weight.400}",
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "body-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.400}",
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.400}",
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0.111,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.01
+        }
+      }
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.550}",
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.400}",
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.ui-ux-design-engine": {
+          "letterSpacingEm": 0.0
+        }
+      }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "height": {
+      "sm": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-inline": {
+      "sm": {
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 9,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "gutter": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "section-gap": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      }
+    },
+    "stack": {
+      "xs": {
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1.0,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        }
+      }
+    },
+    "page-max": {
+      "$value": {
+        "value": 80,
+        "unit": "rem"
+      }
+    }
+  },
+  "motion": {
+    "feedback": {
+      "$value": {
+        "duration": "{duration.fast}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.standard}"
+      },
+      "$type": "transition",
+      "$description": "Hover, press, toggle"
+    },
+    "enter": {
+      "$value": {
+        "duration": "{duration.base}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.decelerate}"
+      },
+      "$type": "transition",
+      "$description": "Elements appearing"
+    },
+    "exit": {
+      "$value": {
+        "duration": "{duration.fast}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.accelerate}"
+      },
+      "$type": "transition",
+      "$description": "Elements leaving"
+    },
+    "move": {
+      "$value": {
+        "duration": "{duration.slow}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.standard}"
+      },
+      "$type": "transition",
+      "$description": "Layout/position changes"
+    }
+  }
+}

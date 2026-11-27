@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تکمیل خرید - کتاب‌فروشی نشانه</title>
+<!--
+  Layout template: Persian (RTL) checkout.
+  Demonstrates: dir/lang on <html>, logical properties only, Vazirmatn (OFL, fonts/), line-height 1.8,
+  zero letter-spacing, Persian digits via Intl.NumberFormat('fa-IR'), toman labelled explicitly,
+  LTR isolation for phone/postal code/email, Jalali delivery dates, mirrored step indicator,
+  order summary first on mobile (collapsible) and beside the form on desktop.
+  Prices and items are template data.
+-->
+<link rel="stylesheet" href="../design-tokens/tokens.css">
+<style>
+  @font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body { margin: 0; background: var(--color-bg-canvas); color: var(--color-text-primary); font-family: "Vazirmatn", "Inter", system-ui, sans-serif; font-size: 1rem; line-height: 1.8; letter-spacing: 0; }
+  :focus-visible { outline: var(--border-width-focus) solid var(--color-focus-ring); outline-offset: 2px; }
+  [dir="ltr"] { font-family: "Inter", "Vazirmatn", system-ui, sans-serif; }
+  .bar { border-block-end: 1px solid var(--color-border-subtle); background: var(--color-bg-surface); }
+  .bar div { max-inline-size: 70rem; margin-inline: auto; padding: var(--space-3) var(--layout-gutter); display: flex; justify-content: space-between; align-items: center; }
+  .bar strong { font-size: 1.125rem; }
+  .bar span { font-size: 0.875rem; color: var(--color-text-secondary); }
+  .layout { max-inline-size: 70rem; margin-inline: auto; padding: var(--space-6) var(--layout-gutter) var(--space-16); display: grid; gap: var(--space-8); }
+  @media (min-width: 60rem) { .layout { grid-template-columns: 1fr 22rem; align-items: start; } .summary { position: sticky; inset-block-start: var(--space-6); } }
+  h1 { font-size: 1.75rem; line-height: 1.45; margin: 0 0 var(--space-4); }
+  h2 { font-size: 1.125rem; line-height: 1.5; margin: 0 0 var(--space-3); }
+  .steps { display: flex; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-6); padding: 0; flex-wrap: wrap; font-size: 0.875rem; }
+  .steps li { color: var(--color-text-secondary); }
+  .steps li + li::before { content: "›"; display: inline-block; margin-inline-end: var(--space-2); }
+  :dir(rtl) .steps li + li::before { transform: scaleX(-1); }
+  .steps [aria-current="step"] { color: var(--color-text-primary); font-weight: 700; }
+  form { display: grid; gap: var(--space-6); }
+  fieldset { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); padding: var(--space-5); margin: 0; display: grid; gap: var(--space-4); background: var(--color-bg-surface); }
+  legend { font-weight: 700; padding-inline: var(--space-2); }
+  .two { display: grid; gap: var(--space-4); }
+  @media (min-width: 40rem) { .two { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: var(--space-1); align-content: start; }
+  label, .label { font-weight: 600; }
+  .hint { font-size: 0.875rem; color: var(--color-text-secondary); margin: 0; }
+  input, select, textarea { font: inherit; min-block-size: var(--control-height-lg); padding-inline: var(--space-3); border: 1px solid var(--color-border-control); border-radius: var(--radius-md); background: var(--color-bg-canvas); color: var(--color-text-primary); inline-size: 100%; }
+  textarea { min-block-size: 5rem; padding-block: var(--space-2); }
+  input[dir="ltr"] { text-align: end; } /* value reads LTR but aligns with the RTL form edge */
+  .options { display: grid; gap: var(--space-2); }
+  .option { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); cursor: pointer; }
+  .option:has(input:checked) { border-color: var(--color-accent-default); background: var(--color-accent-subtle); }
+  .option input { inline-size: 1.15rem; min-block-size: 0; accent-color: var(--color-accent-default); margin: 0; }
+  .option small { display: block; font-size: 0.875rem; color: var(--color-text-secondary); }
+  .option:has(input:checked) small { color: var(--color-accent-subtle-fg); }
+  .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .summary { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-bg-surface); padding: var(--space-5); }
+  .summary summary { cursor: pointer; font-weight: 700; display: flex; justify-content: space-between; gap: var(--space-3); }
+  @media (min-width: 60rem) { .summary summary { pointer-events: none; } .summary summary::marker { content: ""; } }
+  .items { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-3); }
+  .items li { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 0.875rem; }
+  .items .t { color: var(--color-text-secondary); }
+  dl.totals { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2); margin: 0; padding-block-start: var(--space-3); border-block-start: 1px solid var(--color-border-subtle); }
+  dl.totals dd { margin: 0; text-align: end; }
+  dl.totals .grand { font-weight: 700; font-size: 1.125rem; }
+  .pay { inline-size: 100%; min-block-size: var(--control-height-lg); border: 0; border-radius: var(--radius-md); background: var(--color-accent-default); color: var(--color-text-on-accent); font: inherit; font-weight: 700; cursor: pointer; margin-block-start: var(--space-4); }
+  .pay:hover { background: var(--color-accent-hover); }
+  .secure { font-size: 0.875rem; color: var(--color-text-secondary); margin: var(--space-2) 0 0; }
+</style>
+</head>
+<body>
+<header class="bar"><div><strong>کتاب‌فروشی نشانه</strong><span>پرداخت امن</span></div></header>
+<main class="layout">
+  <div>
+    <h1>تکمیل خرید</h1>
+    <ol class="steps" aria-label="مراحل خرید"><li>سبد خرید</li><li aria-current="step">ارسال و پرداخت</li><li>تأیید سفارش</li></ol>
+    <form onsubmit="event.preventDefault()">
+      <fieldset>
+        <legend>اطلاعات گیرنده</legend>
+        <div class="two">
+          <div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" autocomplete="name" value="مریم احمدی"></div>
+          <div class="field"><label for="tel">شمارهٔ موبایل</label><input id="tel" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="0912 345 6789" aria-describedby="tel-hint"><p class="hint" id="tel-hint">برای هماهنگی ارسال پیامک می‌شود.</p></div>
+        </div>
+        <div class="field"><label for="email">ایمیل <span class="hint">(اختیاری)</span></label><input id="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></div>
+      </fieldset>
+      <fieldset>
+        <legend>نشانی</legend>
+        <div class="two">
+          <div class="field"><label for="prov">استان</label><select id="prov" autocomplete="address-level1"><option>تهران</option><option>اصفهان</option><option>فارس</option></select></div>
+          <div class="field"><label for="city">شهر</label><input id="city" autocomplete="address-level2" value="تهران"></div>
+        </div>
+        <div class="field"><label for="addr">نشانی کامل</label><textarea id="addr" autocomplete="street-address">خیابان ولیعصر، کوچهٔ نسترن، پلاک ۱۲، واحد ۳</textarea></div>
+        <div class="field"><label for="postal">کد پستی</label><input id="postal" dir="ltr" inputmode="numeric" autocomplete="postal-code" aria-describedby="postal-hint" placeholder="1234567890"><p class="hint" id="postal-hint">۱۰ رقم، بدون خط تیره. ارقام فارسی یا انگلیسی پذیرفته می‌شود.</p></div>
+      </fieldset>
+      <fieldset>
+        <legend>زمان ارسال</legend>
+        <div class="options" data-delivery></div>
+      </fieldset>
+    </form>
+  </div>
+
+  <aside class="summary" aria-labelledby="sum-h">
+    <details open>
+      <summary><span id="sum-h">خلاصهٔ سفارش</span><span class="price" data-money="1265000"></span></summary>
+      <ul class="items">
+        <li><span>بوف کور <span class="t">× ۱</span></span><span class="price" data-money="185000"></span></li>
+        <li><span>کلیدر (دورهٔ ۱۰ جلدی) <span class="t">× ۱</span></span><span class="price" data-money="980000"></span></li>
+        <li><span>بسته‌بندی هدیه</span><span class="price" data-money="25000"></span></li>
+      </ul>
+      <dl class="totals">
+        <dt>جمع کالاها</dt><dd class="price" data-money="1190000"></dd>
+        <dt>هزینهٔ ارسال</dt><dd class="price" data-money="75000"></dd>
+        <dt class="grand">مبلغ قابل پرداخت</dt><dd class="price grand" data-money="1265000"></dd>
+      </dl>
+    </details>
+    <button class="pay" type="button" data-pay></button>
+    <p class="secure">پرداخت از طریق درگاه بانکی عضو شتاب انجام می‌شود.</p>
+  </aside>
+</main>
+<script>
+  // Locale formatting: Persian digits and separators; currency unit labelled explicitly (toman has no ISO code).
+  const nf = new Intl.NumberFormat('fa-IR');
+  const toman = (n) => `${nf.format(n)} تومان`;
+  document.querySelectorAll('[data-money]').forEach((el) => { el.textContent = toman(Number(el.dataset.money)); });
+  document.querySelector('[data-pay]').textContent = `پرداخت ${toman(1265000)}`;
+  // Jalali delivery dates from real "today" (Intl uses the Persian calendar for fa-IR).
+  const day = new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const opts = [[1, 'ارسال اکسپرس', 75000], [3, 'پست پیشتاز', 45000]];
+  const box = document.querySelector('[data-delivery]');
+  opts.forEach(([d, label, cost], i) => {
+    const date = new Date(); date.setDate(date.getDate() + d);
+    const l = document.createElement('label'); l.className = 'option';
+    l.innerHTML = `<input type="radio" name="ship" ${i === 0 ? 'checked' : ''}><span>${label}<small></small></span><span class="price"></span>`;
+    l.querySelector('small').textContent = `تحویل ${day.format(date)}`;
+    l.querySelector('.price').textContent = toman(cost);
+    box.append(l);
+  });
+  // Normalise Persian/Arabic digits typed into LTR numeric fields before validation/storage.
+  const ascii = (s) => s.replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  ['tel', 'postal'].forEach((id) => document.getElementById(id).addEventListener('change', (e) => { e.target.value = ascii(e.target.value); }));
+</script>
+</body>
+</html>

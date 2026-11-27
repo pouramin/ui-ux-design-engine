@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرداخت - چای ساحل</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Tahoma, 'Segoe UI', sans-serif; background: #f5f5f5; color: #333; direction: rtl; }
+  header { background: #2e7d32; color: #fff; padding: 16px 24px; font-size: 22px; }
+  .wrap { max-width: 1000px; margin: 24px auto; padding: 0 16px; display: flex; gap: 24px; }
+  .form { flex: 2; }
+  .summary { flex: 1; }
+  .box { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .box h2 { font-size: 18px; margin-bottom: 16px; color: #2e7d32; }
+  label { display: block; font-size: 14px; margin-bottom: 4px; }
+  input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 12px; font-family: inherit; font-size: 14px; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  .opt { display: flex; align-items: center; justify-content: space-between; border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-bottom: 8px; }
+  .opt input { width: auto; margin: 0 0 0 8px; }
+  .item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+  .total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin-top: 12px; }
+  button { width: 100%; padding: 14px; background: #2e7d32; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-family: inherit; }
+  .small { font-size: 11px; color: #999; }
+</style>
+</head>
+<body>
+<header>🍃 چای ساحل</header>
+<div class="wrap">
+  <div class="form">
+    <div class="box">
+      <h2>آدرس تحویل</h2>
+      <div class="row">
+        <div><label>نام</label><input type="text" placeholder="نام"></div>
+        <div><label>نام خانوادگی</label><input type="text" placeholder="نام خانوادگی"></div>
+      </div>
+      <label>شماره موبایل</label><input type="text" placeholder="09123456789">
+      <div class="row">
+        <div><label>استان</label><select><option>گیلان</option><option>تهران</option><option>مازندران</option></select></div>
+        <div><label>شهر</label><input type="text" placeholder="شهر"></div>
+      </div>
+      <label>آدرس کامل</label><textarea rows="3" placeholder="خیابان، کوچه، پلاک"></textarea>
+      <label>کد پستی</label><input type="text" placeholder="1234567890">
+    </div>
+    <div class="box">
+      <h2>روش ارسال</h2>
+      <label class="opt"><span><input type="radio" name="s" checked> پست پیشتاز <br><span class="small">۳ تا ۵ روز کاری</span></span><span>۶۵,۰۰۰ تومان</span></label>
+      <label class="opt"><span><input type="radio" name="s"> پیک موتوری <br><span class="small">همان روز (فقط تهران)</span></span><span>۹۰,۰۰۰ تومان</span></label>
+    </div>
+    <div class="box">
+      <h2>پرداخت</h2>
+      <label class="opt"><span><input type="radio" name="p" checked> پرداخت آنلاین</span><span>درگاه بانکی</span></label>
+      <label class="opt"><span><input type="radio" name="p"> پرداخت در محل</span><span></span></label>
+    </div>
+  </div>
+  <div class="summary">
+    <div class="box">
+      <h2>خلاصه سفارش</h2>
+      <div class="item"><span>چای سیاه لاهیجان × 2</span><span>۴۸۰,۰۰۰ تومان</span></div>
+      <div class="item"><span>چای سبز بهاره × 1</span><span>۲۴۵,۰۰۰ تومان</span></div>
+      <div class="item"><span>هزینه ارسال</span><span>۶۵,۰۰۰ تومان</span></div>
+      <div class="total"><span>مجموع</span><span>۷۹۰,۰۰۰ تومان</span></div>
+      <br>
+      <button>ثبت سفارش و پرداخت</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

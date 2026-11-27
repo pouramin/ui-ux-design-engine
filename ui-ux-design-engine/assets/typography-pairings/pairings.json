@@ -1,0 +1,136 @@
+{
+  "$comment": "Curated type pairings. All families listed are SIL Open Font License (Google Fonts / Fontsource) unless 'licence' says otherwise - verify before shipping. 'fit' and 'avoid' are guidance, not rules. Stacks include metric-similar system fallbacks. Load via self-hosted WOFF2 (see references/typography.md).",
+  "pairings": [
+    {
+      "id": "editorial-serif",
+      "display": "Fraunces", "text": "Source Serif 4", "ui": "Inter", "mono": "JetBrains Mono",
+      "stack": { "display": "\"Fraunces\", Georgia, serif", "text": "\"Source Serif 4\", Georgia, serif", "ui": "\"Inter\", system-ui, sans-serif" },
+      "character": "Warm, literary, confident. Fraunces' soft optical sizes for headlines; Source Serif for long reading; Inter for UI chrome.",
+      "fit": ["editorial", "publishing", "long-form marketing", "reports"],
+      "avoid": ["dense admin tools"],
+      "settings": { "body": "19px / 1.6, measure 66ch", "display": "opsz auto, weight 600-700, tracking -0.01em" },
+      "presets": ["editorial"]
+    },
+    {
+      "id": "newsroom",
+      "display": "Newsreader", "text": "Newsreader", "ui": "Public Sans", "mono": "IBM Plex Mono",
+      "stack": { "display": "\"Newsreader\", Georgia, serif", "ui": "\"Public Sans\", system-ui, sans-serif" },
+      "character": "Sober news typography; Public Sans (US Web Design System) for neutral, highly legible UI.",
+      "fit": ["news", "government-adjacent publishing", "civic"],
+      "avoid": ["playful consumer"],
+      "presets": ["editorial", "corporate"]
+    },
+    {
+      "id": "swiss-grotesque",
+      "display": "Inter Tight", "text": "Inter", "ui": "Inter", "mono": "JetBrains Mono",
+      "stack": { "display": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif", "text": "\"Inter\", \"Helvetica Neue\", Arial, sans-serif" },
+      "character": "Neutral neo-grotesque system with strong size contrast. Distinctiveness comes from scale and grid, not the face.",
+      "fit": ["swiss", "design tools", "architecture", "data publications"],
+      "avoid": ["brands that need warmth from type alone"],
+      "settings": { "display": "weight 600-800, tracking -0.03em at 48px+", "ratio": "1.333-1.5" },
+      "presets": ["swiss", "minimal"]
+    },
+    {
+      "id": "plex-superfamily",
+      "display": "IBM Plex Sans", "text": "IBM Plex Sans", "ui": "IBM Plex Sans", "mono": "IBM Plex Mono", "serif": "IBM Plex Serif",
+      "stack": { "ui": "\"IBM Plex Sans\", system-ui, sans-serif", "mono": "\"IBM Plex Mono\", ui-monospace, monospace" },
+      "character": "Engineered, slightly technical, trustworthy; superfamily with sans/serif/mono and Arabic (IBM Plex Sans Arabic).",
+      "fit": ["enterprise SaaS", "developer tools", "data-dense apps", "bilingual Latin/Arabic"],
+      "avoid": ["luxury"],
+      "presets": ["corporate", "data-dense", "dark-pro"]
+    },
+    {
+      "id": "humanist-calm",
+      "display": "Nunito Sans", "text": "Nunito Sans", "ui": "Nunito Sans", "mono": "Fira Code",
+      "stack": { "ui": "\"Nunito Sans\", \"Segoe UI\", system-ui, sans-serif" },
+      "character": "Soft, friendly, approachable humanist sans.",
+      "fit": ["scandinavian", "wellness", "family", "education"],
+      "avoid": ["finance trading", "security"],
+      "presets": ["scandinavian"]
+    },
+    {
+      "id": "luxury-contrast",
+      "display": "Cormorant Garamond", "text": "Jost", "ui": "Jost", "mono": null,
+      "stack": { "display": "\"Cormorant Garamond\", \"Times New Roman\", serif", "ui": "\"Jost\", \"Futura\", system-ui, sans-serif" },
+      "character": "High-contrast display serif with a geometric sans for small uppercase labels (+0.12em tracking).",
+      "fit": ["luxury", "fashion", "hospitality"],
+      "avoid": ["small-size UI text in Cormorant (too fine below ~20px)", "data tables"],
+      "presets": ["luxury"]
+    },
+    {
+      "id": "geometric-bauhaus",
+      "display": "League Spartan", "text": "Jost", "ui": "Jost", "mono": "Space Mono",
+      "stack": { "display": "\"League Spartan\", \"Futura\", sans-serif", "ui": "\"Jost\", \"Futura\", system-ui, sans-serif" },
+      "character": "Geometric, constructive, poster-like.",
+      "fit": ["bauhaus", "cultural events", "education"],
+      "avoid": ["long reading at small sizes"],
+      "presets": ["bauhaus"]
+    },
+    {
+      "id": "neo-brutal-grotesk",
+      "display": "Space Grotesk", "text": "Space Grotesk", "ui": "Space Grotesk", "mono": "Space Mono",
+      "stack": { "ui": "\"Space Grotesk\", system-ui, sans-serif", "mono": "\"Space Mono\", ui-monospace, monospace" },
+      "character": "Quirky grotesque with mono sibling; raw, techy, friendly-loud.",
+      "fit": ["neo-brutalist", "indie developer tools", "creative communities"],
+      "avoid": ["healthcare", "banking"],
+      "presets": ["neo-brutalist", "experimental"]
+    },
+    {
+      "id": "retro-slab",
+      "display": "Zilla Slab", "text": "Work Sans", "ui": "Work Sans", "mono": "Courier Prime",
+      "stack": { "display": "\"Zilla Slab\", Rockwell, serif", "ui": "\"Work Sans\", system-ui, sans-serif" },
+      "character": "Print-era slab headlines with a plain grotesque for body.",
+      "fit": ["retro-print", "food and drink", "music"],
+      "avoid": ["enterprise"],
+      "presets": ["retro-print"]
+    },
+    {
+      "id": "material-roboto",
+      "display": "Roboto Flex", "text": "Roboto", "ui": "Roboto", "mono": "Roboto Mono", "serif": "Roboto Serif",
+      "stack": { "ui": "\"Roboto\", system-ui, sans-serif" },
+      "character": "Material default; Roboto Flex for expressive display axes.",
+      "fit": ["material", "Android-aligned web apps"],
+      "avoid": ["brands needing distinction - pair with a custom display face"],
+      "presets": ["material"]
+    },
+    {
+      "id": "system-native",
+      "display": "system-ui", "text": "system-ui", "ui": "system-ui", "mono": "ui-monospace",
+      "stack": { "ui": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif", "mono": "ui-monospace, \"SF Mono\", \"Cascadia Code\", Menlo, Consolas, monospace" },
+      "character": "Zero bytes, native feel on each OS (SF Pro, Segoe UI Variable, Roboto).",
+      "fit": ["internal tools", "desktop-like web apps", "performance-critical pages", "native platform apps"],
+      "avoid": ["brand-led marketing where type is the identity"],
+      "presets": ["minimal", "data-dense", "dark-pro"]
+    },
+    {
+      "id": "persian-vazirmatn-inter",
+      "display": "Vazirmatn", "text": "Vazirmatn", "ui": "Vazirmatn", "latin": "Inter", "mono": "Vazir Code / JetBrains Mono",
+      "stack": { "ui": "\"Vazirmatn\", \"Inter\", system-ui, sans-serif", "latin": "\"Inter\", \"Vazirmatn\", system-ui, sans-serif" },
+      "character": "The default modern Persian UI face (variable 100-900, OFL) with a neutral Latin companion of similar colour.",
+      "fit": ["persian-modern", "any Persian product UI"],
+      "avoid": ["letter-spacing", "italics", "line-height below 1.6 for paragraphs"],
+      "settings": { "body": "16px / 1.8", "heading": "line-height 1.45", "digits": "Persian digits via Intl.NumberFormat('fa-IR')" },
+      "presets": ["persian-modern"],
+      "sample": "داشبورد فروش · ۱۲٬۴۸۰ سفارش در ۳۰ روز گذشته"
+    },
+    {
+      "id": "persian-editorial",
+      "display": "Noto Naskh Arabic", "text": "Noto Naskh Arabic", "ui": "Vazirmatn", "latin": "Noto Serif",
+      "stack": { "text": "\"Noto Naskh Arabic\", \"Vazirmatn\", serif", "ui": "\"Vazirmatn\", system-ui, sans-serif" },
+      "character": "Naskh for long-form Persian reading (book-like), Vazirmatn for interface chrome. Check Persian glyph forms (ی ک) render correctly at the chosen weights.",
+      "fit": ["Persian editorial", "literature", "news long-form"],
+      "avoid": ["small UI labels in Naskh"],
+      "settings": { "body": "18-20px / 1.9" },
+      "presets": ["persian-modern", "editorial"]
+    },
+    {
+      "id": "arabic-plex",
+      "display": "IBM Plex Sans Arabic", "text": "IBM Plex Sans Arabic", "ui": "IBM Plex Sans Arabic", "latin": "IBM Plex Sans",
+      "stack": { "ui": "\"IBM Plex Sans Arabic\", \"IBM Plex Sans\", system-ui, sans-serif" },
+      "character": "Arabic-script companion to Plex; designed primarily for Arabic - verify Persian-specific letters and digits.",
+      "fit": ["Arabic enterprise UIs", "bilingual products already on Plex"],
+      "avoid": ["Persian without glyph review"],
+      "presets": ["corporate", "data-dense"]
+    }
+  ]
+}

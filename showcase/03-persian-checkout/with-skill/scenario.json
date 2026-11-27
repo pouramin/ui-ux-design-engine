@@ -1,0 +1,7 @@
+[{"action":"click","selector":"button[type=submit]"},
+ {"action":"expectFocusInside","selector":"#errsum"},{"action":"expectVisible","selector":"#mob-e"},
+ {"action":"screenshot","name":"form-errors"},
+ {"action":"fill","selector":"#fn","value":"سارا"},{"action":"fill","selector":"#ln","value":"احمدی"},{"action":"fill","selector":"#mob","value":"09123456789"},{"action":"fill","selector":"#city","value":"رشت"},{"action":"fill","selector":"#addr","value":"خیابان گلسار، کوچه ۴، پلاک ۱۲"},{"action":"fill","selector":"#zip","value":"4144712345"},
+ {"action":"click","selector":"input[name=ship][value='90000']"},
+ {"action":"expectText","selector":"#grand","text":"۸۱۵"},
+ {"action":"click","selector":"button[type=submit]"},{"action":"expectVisible","selector":"#done"}]

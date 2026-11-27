@@ -1,0 +1,361 @@
+{
+ "tool": "check_responsive",
+ "target": "03-persian-checkout\\without-skill\\index.html",
+ "viewports": [
+  {
+   "viewport": "320x568",
+   "documentWidth": 362,
+   "viewportWidth": 320,
+   "counts": {
+    "horizontal-overflow": 2,
+    "small-text": 2,
+    "touch-target-advisory": 6
+   }
+  },
+  {
+   "viewport": "375x812",
+   "documentWidth": 375,
+   "viewportWidth": 375,
+   "counts": {
+    "small-text": 2,
+    "touch-target-advisory": 6
+   }
+  },
+  {
+   "viewport": "390x844",
+   "documentWidth": 390,
+   "viewportWidth": 390,
+   "counts": {
+    "small-text": 2,
+    "touch-target-advisory": 6
+   }
+  },
+  {
+   "viewport": "768x1024",
+   "documentWidth": 768,
+   "viewportWidth": 768,
+   "counts": {
+    "small-text": 2
+   }
+  },
+  {
+   "viewport": "1024x768",
+   "documentWidth": 1024,
+   "viewportWidth": 1024,
+   "counts": {
+    "small-text": 2
+   }
+  },
+  {
+   "viewport": "1280x800",
+   "documentWidth": 1280,
+   "viewportWidth": 1280,
+   "counts": {
+    "small-text": 2
+   }
+  },
+  {
+   "viewport": "1440x900",
+   "documentWidth": 1440,
+   "viewportWidth": 1440,
+   "counts": {
+    "small-text": 2
+   }
+  },
+  {
+   "viewport": "1920x1080",
+   "documentWidth": 1920,
+   "viewportWidth": 1920,
+   "counts": {
+    "small-text": 2
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "320x568",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 362px wide in a 320px viewport"
+    },
+    {
+     "selector": "html > body > div.wrap > div.summary:nth-of-type(2)",
+     "detail": "42px past the left edge (width 171px)"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "320x568",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "320x568",
+   "count": 6,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(1) > input",
+     "detail": "45x39px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(2) > input",
+     "detail": "54x39px"
+    },
+    {
+     "selector": "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(1)",
+     "detail": "111x39px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(1) > select",
+     "detail": "50x41px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(2) > input",
+     "detail": "50x39px"
+    },
+    {
+     "selector": "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(2)",
+     "detail": "111x39px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "375x812",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "375x812",
+   "count": 6,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(1) > input",
+     "detail": "45x39px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(2) > input",
+     "detail": "54x39px"
+    },
+    {
+     "selector": "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(1)",
+     "detail": "111x39px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(1) > select",
+     "detail": "50x41px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(2) > input",
+     "detail": "50x39px"
+    },
+    {
+     "selector": "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(2)",
+     "detail": "111x39px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "390x844",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "390x844",
+   "count": 6,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(1) > input",
+     "detail": "55x39px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(2) > input",
+     "detail": "55x39px"
+    },
+    {
+     "selector": "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(1)",
+     "detail": "123x39px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(1) > select",
+     "detail": "55x41px"
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(2) > input",
+     "detail": "55x39px"
+    },
+    {
+     "selector": "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(2)",
+     "detail": "123x39px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "768x1024",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1024x768",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1280x800",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1440x900",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1920x1080",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"۳ تا ۵ روز کاری\""
+    },
+    {
+     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
+     "detail": "11px: \"همان روز (فقط تهران)\""
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 1,
+  "minor": 8,
+  "info": 3
+ },
+ "screenshots": [],
+ "note": "Geometric checks only: they detect broken layouts, not whether a layout is well composed at each width."
+}

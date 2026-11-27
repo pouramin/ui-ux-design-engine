@@ -1,0 +1,658 @@
+{
+  "tool": "generate_tokens",
+  "config": {
+    "name": "example",
+    "color": {
+      "brand": "#0f766e",
+      "neutralHue": "brand",
+      "neutralChroma": 0.01,
+      "status": {},
+      "canvas": "tinted"
+    },
+    "typography": {
+      "sans": [
+        "Source Sans 3",
+        "Segoe UI",
+        "Roboto",
+        "Arial",
+        "sans-serif"
+      ],
+      "serif": [
+        "Iowan Old Style",
+        "Charter",
+        "Georgia",
+        "Cambria",
+        "Times New Roman",
+        "serif"
+      ],
+      "mono": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
+      ],
+      "display": null,
+      "body": "sans",
+      "heading": "sans",
+      "baseSize": 16,
+      "scaleRatio": 1.25,
+      "fluid": true,
+      "minViewport": 360,
+      "maxViewport": 1440,
+      "script": "latin"
+    },
+    "spacing": {
+      "base": 4,
+      "density": "comfortable"
+    },
+    "shape": {
+      "radius": "soft",
+      "borderWidth": 1
+    },
+    "elevation": {
+      "style": "soft"
+    },
+    "motion": {
+      "style": "standard"
+    },
+    "breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "2xl": 1536
+    }
+  },
+  "meta": {
+    "brand": "#0f766e",
+    "brandAnchorStep": 600,
+    "oklch": [
+      0.511,
+      0.086,
+      186.4
+    ],
+    "density": "comfortable",
+    "radius": "soft",
+    "motion": "standard",
+    "elevation": "soft",
+    "script": "latin",
+    "fluidSizes": {
+      "xl": "clamp(1.3687rem, 1.3042rem + 0.287vw, 1.5625rem)",
+      "2xl": "clamp(1.6019rem, 1.4848rem + 0.5204vw, 1.9531rem)",
+      "3xl": "clamp(1.8738rem, 1.6846rem + 0.8407vw, 2.4413rem)",
+      "4xl": "clamp(2.1925rem, 1.906rem + 1.2731vw, 3.0519rem)",
+      "5xl": "clamp(2.565rem, 2.1483rem + 1.8519vw, 3.815rem)"
+    }
+  },
+  "checks": [
+    {
+      "role": "light:text.primary",
+      "token": "neutral.900",
+      "against": "bg.canvas",
+      "ratio": 12.8,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.primary",
+      "token": "neutral.900",
+      "against": "bg.surface",
+      "ratio": 13.34,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.secondary",
+      "token": "neutral.600",
+      "against": "bg.canvas",
+      "ratio": 4.73,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.secondary",
+      "token": "neutral.600",
+      "against": "bg.surface",
+      "ratio": 4.93,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.tertiary",
+      "token": "neutral.600",
+      "against": "bg.surface",
+      "ratio": 4.93,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:border.control",
+      "token": "neutral.500",
+      "against": "bg.canvas",
+      "ratio": 3.34,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "light:border.control",
+      "token": "neutral.500",
+      "against": "bg.surface",
+      "ratio": 3.48,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "light:text.on-accent",
+      "token": "{color.white}",
+      "against": "accent.default",
+      "ratio": 5.47,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.on-accent",
+      "token": "{color.white}",
+      "against": "accent.hover",
+      "ratio": 6.69,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:accent.text",
+      "token": "brand.600",
+      "against": "bg.canvas",
+      "ratio": 5.25,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:accent.text",
+      "token": "brand.600",
+      "against": "bg.surface",
+      "ratio": 5.47,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:accent.subtle-fg",
+      "token": "brand.700",
+      "against": "accent.subtle",
+      "ratio": 5.73,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:focus.ring",
+      "token": "brand.600",
+      "against": "bg.canvas",
+      "ratio": 5.25,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "light:focus.ring",
+      "token": "brand.600",
+      "against": "bg.surface",
+      "ratio": 5.47,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "light:accent.default (fill vs surface)",
+      "token": "{color.brand.600}",
+      "against": "bg.surface",
+      "ratio": 5.47,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true,
+      "advisory": true,
+      "note": "Only required when the fill alone identifies the control (WCAG 1.4.11); a labelled button is identified by its text. Add a border.control outline if the fill is the only boundary cue."
+    },
+    {
+      "role": "light:status.success.fg",
+      "token": "success.700",
+      "against": "bg.canvas",
+      "ratio": 6.31,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.success.fg",
+      "token": "success.700",
+      "against": "bg.surface",
+      "ratio": 6.57,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.success.fg",
+      "token": "success.700",
+      "against": "status.bg",
+      "ratio": 5.65,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.success.on-solid",
+      "token": "on-solid",
+      "against": "status.success.solid",
+      "ratio": 4.63,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.warning.fg",
+      "token": "warning.700",
+      "against": "bg.canvas",
+      "ratio": 6.82,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.warning.fg",
+      "token": "warning.700",
+      "against": "bg.surface",
+      "ratio": 7.1,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.warning.fg",
+      "token": "warning.700",
+      "against": "status.bg",
+      "ratio": 6.03,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.warning.on-solid",
+      "token": "on-solid",
+      "against": "status.warning.solid",
+      "ratio": 5.06,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.danger.fg",
+      "token": "danger.700",
+      "against": "bg.canvas",
+      "ratio": 7.37,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.danger.fg",
+      "token": "danger.700",
+      "against": "bg.surface",
+      "ratio": 7.68,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.danger.fg",
+      "token": "danger.700",
+      "against": "status.bg",
+      "ratio": 6.48,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.danger.on-solid",
+      "token": "on-solid",
+      "against": "status.danger.solid",
+      "ratio": 5.49,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.info.fg",
+      "token": "info.700",
+      "against": "bg.canvas",
+      "ratio": 6.65,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.info.fg",
+      "token": "info.700",
+      "against": "bg.surface",
+      "ratio": 6.92,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.info.fg",
+      "token": "info.700",
+      "against": "status.bg",
+      "ratio": 5.91,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:status.info.on-solid",
+      "token": "on-solid",
+      "against": "status.info.solid",
+      "ratio": 4.91,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.primary",
+      "token": "neutral.50",
+      "against": "bg.canvas",
+      "ratio": 15.97,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.primary",
+      "token": "neutral.50",
+      "against": "bg.surface",
+      "ratio": 12.8,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.secondary",
+      "token": "neutral.400",
+      "against": "bg.canvas",
+      "ratio": 6.74,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.secondary",
+      "token": "neutral.400",
+      "against": "bg.surface",
+      "ratio": 5.4,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.tertiary",
+      "token": "neutral.400",
+      "against": "bg.surface",
+      "ratio": 5.4,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:border.control",
+      "token": "neutral.500",
+      "against": "bg.canvas",
+      "ratio": 4.78,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "dark:border.control",
+      "token": "neutral.500",
+      "against": "bg.surface",
+      "ratio": 3.83,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "dark:text.on-accent",
+      "token": "{color.neutral.950}",
+      "against": "accent.default",
+      "ratio": 6.93,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.on-accent",
+      "token": "{color.neutral.950}",
+      "against": "accent.hover",
+      "ratio": 9.74,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:accent.text",
+      "token": "brand.300",
+      "against": "bg.canvas",
+      "ratio": 9.74,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:accent.text",
+      "token": "brand.300",
+      "against": "bg.surface",
+      "ratio": 7.81,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:accent.subtle-fg",
+      "token": "brand.200",
+      "against": "accent.subtle",
+      "ratio": 9.53,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:focus.ring",
+      "token": "brand.400",
+      "against": "bg.canvas",
+      "ratio": 6.93,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "dark:focus.ring",
+      "token": "brand.400",
+      "against": "bg.surface",
+      "ratio": 5.56,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true
+    },
+    {
+      "role": "dark:accent.default (fill vs surface)",
+      "token": "{color.brand.400}",
+      "against": "bg.surface",
+      "ratio": 5.56,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true,
+      "advisory": true,
+      "note": "Only required when the fill alone identifies the control (WCAG 1.4.11); a labelled button is identified by its text. Add a border.control outline if the fill is the only boundary cue."
+    },
+    {
+      "role": "dark:status.success.fg",
+      "token": "success.300",
+      "against": "bg.canvas",
+      "ratio": 9.87,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.success.fg",
+      "token": "success.300",
+      "against": "bg.surface",
+      "ratio": 7.91,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.success.fg",
+      "token": "success.300",
+      "against": "status.bg",
+      "ratio": 9.71,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.success.on-solid",
+      "token": "on-solid",
+      "against": "status.success.solid",
+      "ratio": 7.06,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.warning.fg",
+      "token": "warning.300",
+      "against": "bg.canvas",
+      "ratio": 9.42,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.warning.fg",
+      "token": "warning.300",
+      "against": "bg.surface",
+      "ratio": 7.55,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.warning.fg",
+      "token": "warning.300",
+      "against": "status.bg",
+      "ratio": 9.49,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.warning.on-solid",
+      "token": "on-solid",
+      "against": "status.warning.solid",
+      "ratio": 6.57,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.danger.fg",
+      "token": "danger.300",
+      "against": "bg.canvas",
+      "ratio": 9.17,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.danger.fg",
+      "token": "danger.300",
+      "against": "bg.surface",
+      "ratio": 7.35,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.danger.fg",
+      "token": "danger.300",
+      "against": "status.bg",
+      "ratio": 9.47,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.danger.on-solid",
+      "token": "on-solid",
+      "against": "status.danger.solid",
+      "ratio": 6.24,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.info.fg",
+      "token": "info.300",
+      "against": "bg.canvas",
+      "ratio": 9.62,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.info.fg",
+      "token": "info.300",
+      "against": "bg.surface",
+      "ratio": 7.71,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.info.fg",
+      "token": "info.300",
+      "against": "status.bg",
+      "ratio": 9.61,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:status.info.on-solid",
+      "token": "on-solid",
+      "against": "status.info.solid",
+      "ratio": 6.78,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "checks": 62,
+    "failed": 0,
+    "advisories": 0
+  }
+}

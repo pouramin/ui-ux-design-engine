@@ -1,0 +1,33 @@
+{
+ "tool": "check_rtl",
+ "target": "03-persian-checkout\\with-skill\\index.html",
+ "stats": [
+  {
+   "viewport": "375x812",
+   "direction": "rtl",
+   "lang": "fa",
+   "arabicScriptRatio": 1,
+   "fonts": [
+    "Vazirmatn, Inter, Tahoma, system-ui, sans-serif"
+   ]
+  },
+  {
+   "viewport": "1280x800",
+   "direction": "rtl",
+   "lang": "fa",
+   "arabicScriptRatio": 1,
+   "fonts": [
+    "Vazirmatn, Inter, Tahoma, system-ui, sans-serif"
+   ]
+  }
+ ],
+ "findings": [],
+ "screenshots": [],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 0
+ },
+ "note": "Automated RTL checks catch structural and typographic errors. Review RTL screenshots with real Persian content; bidi punctuation, mixed-direction strings and icon semantics need human judgement."
+}

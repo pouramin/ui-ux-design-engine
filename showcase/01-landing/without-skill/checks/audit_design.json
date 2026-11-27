@@ -1,0 +1,231 @@
+{
+ "tool": "audit_design",
+ "metrics": {
+  "files": 1,
+  "declarations": 120,
+  "rtl_project": false,
+  "distinct_literal_colors": 14,
+  "custom_property_uses": 0,
+  "literal_color_uses": 33,
+  "distinct_font_sizes": 10,
+  "spacing_values": 31,
+  "off_scale_spacing": 0,
+  "distinct_radii": 2,
+  "distinct_shadows": 2,
+  "font_families": [
+   "Inter"
+  ],
+  "physical_direction_declarations": 0
+ },
+ "findings": [
+  {
+   "id": "AG01",
+   "severity": "minor",
+   "category": "anti-generic",
+   "title": "Default purple/blue gradient",
+   "message": "Purple-to-blue gradients are the most common AI-template signature.",
+   "recommendation": "Derive colour from the brand and content. If a gradient is justified, use brand hues, keep it to one hero element, and check text contrast over every part of it.",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 15,
+     "snippet": ".btn { background: linear-gradient(135deg, #6366f1, #8b5cf6) }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 19,
+     "snippet": ".hero h1 { background: linear-gradient(135deg, #4f46e5, #9333ea) }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 39,
+     "snippet": ".cta { background: linear-gradient(135deg, #4f46e5, #9333ea) }"
+    }
+   ],
+   "count": 3,
+   "contextual": true
+  },
+  {
+   "id": "AG06",
+   "severity": "minor",
+   "category": "anti-generic",
+   "title": "Generic marketing copy",
+   "message": "Stock phrases make products indistinguishable and say nothing specific.",
+   "recommendation": "Replace with concrete claims: what the product does, for whom, with what measurable result. See references/ux-writing.md.",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 62,
+     "snippet": "Unlock the power of seamless marina management</h1>"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 62,
+     "snippet": "seamless marina management</h1>"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 83,
+     "snippet": "seamless booking experience.</p></div>"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 63,
+     "snippet": "all-in-one platform that helps marinas streamline berth bookings and billing, so"
+    }
+   ],
+   "count": 4,
+   "contextual": true
+  },
+  {
+   "id": "DS01",
+   "severity": "minor",
+   "category": "tokens",
+   "title": "Hard-coded colour sprawl",
+   "message": "14 distinct literal colours are used outside custom-property definitions.",
+   "recommendation": "Define semantic colour tokens (scripts/generate_tokens.py) and reference them via var(--color-*) so palette and themes stay coherent.",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 9,
+     "snippet": "#ffffff x6: background: #fff"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 12,
+     "snippet": "#4f46e5 x5: color: #4f46e5"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 14,
+     "snippet": "#6b7280 x5: color: #6b7280"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 15,
+     "snippet": "#6366f1 x4: background: linear-gradient(135deg, #6366f1, #8b5cf6)"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 22,
+     "snippet": "#9ca3af x3: color: #9ca3af"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 19,
+     "snippet": "#9333ea x2: background: linear-gradient(135deg, #4f46e5, #9333ea)"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 9,
+     "snippet": "#1f2937 x1: color: #1f2937"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 15,
+     "snippet": "#8b5cf6 x1: background: linear-gradient(135deg, #6366f1, #8b5cf6)"
+    }
+   ],
+   "count": 14,
+   "contextual": false
+  },
+  {
+   "id": "DS02",
+   "severity": "minor",
+   "category": "tokens",
+   "title": "Font-size sprawl",
+   "message": "10 distinct literal font sizes: 14px, 15px, 16px, 18px, 20px, 24px, 36px, 40px, 44px, 56px.",
+   "recommendation": "Collapse sizes onto a modular type scale (6-9 steps) with named roles (body, h1-h4, caption).",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 18,
+     "snippet": "font-size: 14px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 14,
+     "snippet": "font-size: 15px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 15,
+     "snippet": "font-size: 16px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 23,
+     "snippet": "font-size: 18px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 20,
+     "snippet": "font-size: 20px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 12,
+     "snippet": "font-size: 24px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 25,
+     "snippet": "font-size: 36px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 40,
+     "snippet": "font-size: 40px"
+    }
+   ],
+   "count": 10,
+   "contextual": false
+  },
+  {
+   "id": "AG11",
+   "severity": "info",
+   "category": "anti-generic",
+   "title": "Gradient text",
+   "message": "Gradient-filled text is a frequent template flourish and is hard to keep legible.",
+   "recommendation": "Use it at most once, for display sizes, with a solid-colour fallback.",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 19,
+     "snippet": ".hero h1 { -webkit-background-clip: text }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 19,
+     "snippet": ".hero h1 { background-clip: text }"
+    }
+   ],
+   "count": 2,
+   "contextual": true
+  },
+  {
+   "id": "R03",
+   "severity": "info",
+   "category": "responsive",
+   "title": "No responsive rules found",
+   "message": "No media queries, container queries or intrinsic (clamp/minmax/auto-fit) layout found.",
+   "recommendation": "Verify on 320-1920px with scripts/check_responsive.js; add intrinsic layouts or breakpoints.",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 1,
+     "snippet": "project-wide"
+    }
+   ],
+   "count": 1,
+   "contextual": false
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 4,
+  "info": 2
+ },
+ "note": "Static heuristics only. They point at likely problems with evidence; they cannot measure visual quality. Confirm on rendered screenshots before changing code. 'contextual' findings are acceptable when the art direction intentionally uses the technique."
+}

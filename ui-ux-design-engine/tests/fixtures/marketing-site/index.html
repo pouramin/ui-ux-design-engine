@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote - offline field journals for ecology teams</title>
+<style>
+  :root {
+    --paper: #f7f4ee; --surface: #ffffff; --ink: #1f2420; --ink-2: #4a524c; --rule: #d9d3c7;
+    --moss: #2f5d3a; --moss-ink: #ffffff; --moss-tint: #e4ede5; --focus: #2f5d3a;
+    --serif: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s6: 1.5rem; --s8: 2rem; --s12: 3rem; --s16: 4rem; --s24: 6rem;
+    --radius: 4px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+  a { color: var(--moss); text-underline-offset: 0.2em; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .wrap { max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--s6); }
+  .skip { position: absolute; inset-inline-start: var(--s4); inset-block-start: -4rem; background: var(--surface); padding: var(--s2) var(--s4); }
+  .skip:focus { inset-block-start: var(--s4); }
+  header { border-block-end: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-block-size: 4rem; flex-wrap: wrap; }
+  .brand { font: 600 1.25rem/1 var(--serif); color: var(--ink); text-decoration: none; padding-block: var(--s2); }
+  nav ul { display: flex; gap: var(--s2); list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav a { display: inline-block; padding: var(--s2) var(--s3); color: var(--ink); text-decoration: none; border-radius: var(--radius); }
+  nav a:hover { background: var(--moss-tint); }
+  .btn { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: var(--s6); border-radius: var(--radius);
+    font-weight: 600; text-decoration: none; border: 1px solid var(--moss); transition: background-color 120ms, color 120ms; }
+  .btn-primary { background: var(--moss); color: var(--moss-ink); }
+  .btn-primary:hover { background: #244a2e; }
+  .btn-quiet { color: var(--moss); background: transparent; }
+  .btn-quiet:hover { background: var(--moss-tint); }
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s12); padding-block: var(--s16) var(--s12); align-items: end; }
+  .kicker { font: 600 0.8125rem/1.4 var(--sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin: 0 0 var(--s4); }
+  h1 { font: 500 clamp(2.25rem, 1.5rem + 3.2vw, 4rem)/1.05 var(--serif); letter-spacing: -0.015em; margin: 0 0 var(--s6); max-inline-size: 16ch; }
+  .lede { font-size: 1.1875rem; color: var(--ink-2); max-inline-size: 38rem; margin: 0 0 var(--s8); }
+  .actions { display: flex; gap: var(--s3); flex-wrap: wrap; }
+  .log { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); font-size: 0.875rem; }
+  .log h2 { font: 600 0.8125rem/1.4 var(--sans); margin: 0; padding: var(--s3) var(--s4); border-block-end: 1px solid var(--rule); color: var(--ink-2); }
+  .log ol { list-style: none; margin: 0; padding: 0; }
+  .log li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: var(--s3); padding: var(--s3) var(--s4); border-block-end: 1px solid var(--rule); }
+  .log li:last-child { border-block-end: 0; }
+  .log time, .log .count { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .log .sp { font-style: italic; }
+  section { padding-block: var(--s16); border-block-start: 1px solid var(--rule); }
+  h2.section { font: 500 clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem)/1.15 var(--serif); margin: 0 0 var(--s8); max-inline-size: 22ch; }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s8) var(--s12); margin: 0; padding: 0; list-style: none; }
+  .points h3 { font-size: 1.0625rem; margin: 0 0 var(--s2); }
+  .points p { margin: 0; color: var(--ink-2); }
+  .points .n { font: 500 0.875rem/1 var(--serif); color: var(--moss); display: block; margin-block-end: var(--s3); }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--s6); }
+  .plan { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s8); display: flex; flex-direction: column; gap: var(--s4); }
+  .plan.featured { border-color: var(--moss); box-shadow: 0 1px 2px rgb(31 36 32 / 0.08); }
+  .plan h3 { margin: 0; font-size: 1.125rem; }
+  .price { font: 500 2.25rem/1 var(--serif); margin: 0; }
+  .price small { font: 400 0.9375rem var(--sans); color: var(--ink-2); }
+  .plan ul { margin: 0; padding-inline-start: 1.1rem; color: var(--ink-2); }
+  .plan .btn { margin-block-start: auto; justify-content: center; }
+  details { border-block-end: 1px solid var(--rule); padding-block: var(--s4); max-inline-size: 46rem; }
+  summary { cursor: pointer; font-weight: 600; min-block-size: 1.75rem; }
+  details p { color: var(--ink-2); margin-block-end: 0; }
+  footer { padding-block: var(--s12); color: var(--ink-2); font-size: 0.9375rem; border-block-start: 1px solid var(--rule); }
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; padding-block: var(--s12) var(--s8); gap: var(--s8); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#">Fieldnote</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-quiet" href="#pricing">Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Field journals for ecology teams</p>
+      <h1>Record every sighting, even with no signal.</h1>
+      <p class="lede">Fieldnote stores observations, photos and GPS tracks on the device and syncs them to your team's
+        project when you are back in range. Exports go straight to CSV, Darwin Core or GBIF.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#pricing">Start a 30-day project</a>
+        <a class="btn btn-quiet" href="#how">See how syncing works</a>
+      </div>
+    </div>
+    <aside class="log" aria-label="Example field log">
+      <h2>Transect B, 14 May, 06:10 to 07:45</h2>
+      <ol>
+        <li><time>06:14</time><span><span class="sp">Alcedo atthis</span> perched, east bank</span><span class="count">1</span></li>
+        <li><time>06:31</time><span><span class="sp">Anas platyrhynchos</span> pair with young</span><span class="count">7</span></li>
+        <li><time>06:58</time><span><span class="sp">Lutra lutra</span> spraint on rock 12</span><span class="count">-</span></li>
+        <li><time>07:20</time><span><span class="sp">Ardea cinerea</span> fishing in shallows</span><span class="count">2</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="section">Built for wet hands, cold mornings and patchy coverage.</h2>
+      <ul class="points">
+        <li><span class="n">01</span><h3>Offline by default</h3><p>Everything is written to the device first. Sync resumes on its own and never overwrites a colleague's edit.</p></li>
+        <li><span class="n">02</span><h3>Taxonomy that fits your survey</h3><p>Load a species list per project so volunteers choose from what is plausible, not from 40,000 names.</p></li>
+        <li><span class="n">03</span><h3>Exports reviewers accept</h3><p>Darwin Core fields are mapped for you, with coordinate uncertainty and observer recorded on every row.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 class="section">Priced per project, not per seat.</h2>
+      <div class="plans">
+        <article class="plan">
+          <h3>Season</h3>
+          <p class="price">€90 <small>per project, 6 months</small></p>
+          <ul><li>Up to 25 observers</li><li>10 GB photos</li><li>CSV and Darwin Core export</li></ul>
+          <a class="btn btn-quiet" href="#">Choose Season</a>
+        </article>
+        <article class="plan featured">
+          <h3>Year-round</h3>
+          <p class="price">€160 <small>per project, 12 months</small></p>
+          <ul><li>Unlimited observers</li><li>50 GB photos</li><li>GBIF publishing and audit trail</li></ul>
+          <a class="btn btn-primary" href="#">Choose Year-round</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="section">Questions from field leads</h2>
+      <details><summary>What happens if two people edit the same record offline?</summary>
+        <p>Both versions are kept. The project lead sees the conflict in the review queue and picks one, or merges fields.</p></details>
+      <details><summary>Which devices are supported?</summary>
+        <p>iOS 16 or later and Android 10 or later. Rugged Android handsets with physical buttons work with gloves.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Fieldnote is a test fixture for the ui-ux-design-engine skill. <a href="#main">Back to top</a></div>
+</footer>
+</body>
+</html>

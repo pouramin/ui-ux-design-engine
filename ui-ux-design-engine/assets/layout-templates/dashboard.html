@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders - Northwind Ops</title>
+<!--
+  Layout template: analytics dashboard inside an app shell.
+  Built from decisions, not widgets: "Are we shipping on time this week, and where are delays coming from?"
+  KPI row (3, each with a comparison) -> one primary chart -> breakdown -> detail table.
+  ALL NUMBERS ARE SAMPLE DATA (labelled in the UI). Replace with real data or an empty state.
+-->
+<link rel="stylesheet" href="../design-tokens/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body { margin: 0; background: var(--color-bg-canvas); color: var(--color-text-primary); font-family: var(--font-family-sans); font-size: var(--font-size-base); line-height: var(--font-line-height-normal); }
+  :focus-visible { outline: var(--border-width-focus) solid var(--color-focus-ring); outline-offset: 2px; }
+  a { color: var(--color-accent-text); text-underline-offset: 0.18em; }
+  .app { display: grid; grid-template-columns: 15rem 1fr; min-block-size: 100dvh; }
+  .rail { border-inline-end: 1px solid var(--color-border-subtle); padding: var(--space-4); background: var(--color-bg-surface); }
+  .rail strong { display: block; padding: var(--space-2); margin-block-end: var(--space-4); }
+  .rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .rail a { display: block; padding: var(--space-2); border-radius: var(--radius-sm); color: var(--color-text-primary); text-decoration: none; }
+  .rail a:hover { background: var(--color-bg-subtle); }
+  .rail a[aria-current="page"] { background: var(--color-accent-subtle); color: var(--color-accent-subtle-fg); font-weight: var(--font-weight-600); }
+  @media (max-width: 56rem) { .app { grid-template-columns: 1fr; } .rail { display: none; } }
+  main { padding: var(--space-6) var(--layout-gutter) var(--space-12); display: grid; gap: var(--space-6); align-content: start; min-inline-size: 0; }
+  .head { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; }
+  h1 { font-size: var(--font-size-2xl); margin: 0; }
+  .sub { color: var(--color-text-secondary); margin: var(--space-1) 0 0; font-size: var(--font-size-sm); }
+  .sample { display: inline-block; font-size: var(--font-size-sm); font-weight: var(--font-weight-600); color: var(--color-status-warning-fg); background: var(--color-status-warning-bg); border: 1px solid var(--color-status-warning-border); border-radius: var(--radius-sm); padding: 0 var(--space-2); margin-inline-start: var(--space-2); }
+  .seg { display: inline-flex; border: 1px solid var(--color-border-control); border-radius: var(--radius-md); overflow: hidden; }
+  .seg button { all: unset; padding: var(--space-2) var(--space-3); cursor: pointer; font-size: var(--font-size-sm); }
+  .seg button[aria-pressed="true"] { background: var(--color-accent-subtle); color: var(--color-accent-subtle-fg); font-weight: var(--font-weight-600); }
+  .seg button:focus-visible { outline: var(--border-width-focus) solid var(--color-focus-ring); outline-offset: -2px; }
+  .kpis { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+  .kpi { padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg-surface); }
+  .kpi h2 { font-size: var(--font-size-sm); font-weight: var(--font-weight-600); color: var(--color-text-secondary); margin: 0; }
+  .kpi .v { font-size: var(--font-size-3xl); font-weight: var(--font-weight-700); font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: var(--space-1); }
+  .kpi .d { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin: 0; }
+  .kpi .bad { color: var(--color-status-danger-fg); font-weight: var(--font-weight-600); }
+  .kpi .good { color: var(--color-status-success-fg); font-weight: var(--font-weight-600); }
+  .panels { display: grid; gap: var(--space-4); }
+  @media (min-width: 72rem) { .panels { grid-template-columns: 2fr 1fr; } }
+  .panel { padding: var(--space-5); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg-surface); min-inline-size: 0; }
+  .panel h2 { font-size: var(--font-size-lg); margin: 0; }
+  figure { margin: var(--space-4) 0 0; }
+  figcaption { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-block-start: var(--space-2); }
+  svg.chart { inline-size: 100%; block-size: auto; overflow: visible; }
+  .chart text { fill: var(--color-text-secondary); font-size: 12px; font-family: inherit; }
+  .chart .grid { stroke: var(--color-border-subtle); }
+  .chart .target { stroke: var(--color-text-secondary); stroke-dasharray: 4 4; }
+  .chart .line { fill: none; stroke: var(--color-accent-default); stroke-width: 2.5; }
+  .chart .dot { fill: var(--color-accent-default); }
+  .chart .anno { fill: var(--color-text-primary); font-weight: 600; }
+  .bars { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+  .bars li { display: grid; grid-template-columns: 8rem 1fr 3rem; gap: var(--space-3); align-items: center; font-size: var(--font-size-sm); }
+  .bars .track { block-size: 0.75rem; background: var(--color-bg-muted); border-radius: var(--radius-xs); }
+  .bars .fill { block-size: 100%; background: var(--color-text-secondary); border-radius: inherit; }
+  .bars li:first-child .fill { background: var(--color-status-danger-solid); }
+  .bars .n { text-align: end; font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; margin-block-start: var(--space-4); }
+  table { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+  th, td { text-align: start; padding: var(--space-2) var(--space-3); border-block-end: 1px solid var(--color-border-subtle); white-space: nowrap; }
+  th { color: var(--color-text-secondary); font-weight: var(--font-weight-600); }
+  .num { text-align: end; font-variant-numeric: tabular-nums; }
+  td a { color: var(--color-accent-text); }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <strong>Northwind Ops</strong>
+    <ul><li><a href="#" aria-current="page">Orders</a></li><li><a href="#">Carriers</a></li><li><a href="#">Warehouses</a></li><li><a href="#">Returns</a></li><li><a href="#">Settings</a></li></ul>
+  </nav>
+  <main>
+    <div class="head">
+      <div>
+        <h1>On-time shipping <span class="sample">Sample data</span></h1>
+        <p class="sub">All warehouses · updated 5 min ago · target 95 % shipped within 24 h</p>
+      </div>
+      <div class="seg" role="group" aria-label="Time range"><button aria-pressed="false">Today</button><button aria-pressed="true">7 days</button><button aria-pressed="false">30 days</button></div>
+    </div>
+
+    <div class="kpis">
+      <section class="kpi" aria-labelledby="k1"><h2 id="k1">Shipped within 24 h</h2><p class="v">91.4 %</p><p class="d"><span class="bad">−2.1 pts</span> vs. previous 7 days · target 95 %</p></section>
+      <section class="kpi" aria-labelledby="k2"><h2 id="k2">Orders waiting &gt; 24 h</h2><p class="v">318</p><p class="d"><span class="bad">+74</span> vs. previous 7 days</p></section>
+      <section class="kpi" aria-labelledby="k3"><h2 id="k3">Median pick-to-ship</h2><p class="v">6 h 40 m</p><p class="d"><span class="good">−25 min</span> vs. previous 7 days</p></section>
+    </div>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="c1">
+        <h2 id="c1">On-time rate dropped below target after Thursday's carrier change</h2>
+        <figure>
+          <svg class="chart" viewBox="0 0 640 220" role="img" aria-labelledby="c1 c1-desc">
+            <desc id="c1-desc">Daily share of orders shipped within 24 hours, last 7 days: Mon 96.2, Tue 95.8, Wed 96.0, Thu 93.1, Fri 89.4, Sat 87.9, Sun 88.6 percent. Target 95 percent.</desc>
+            <g class="grid"><line x1="40" x2="630" y1="20" y2="20"/><line x1="40" x2="630" y1="80" y2="80"/><line x1="40" x2="630" y1="140" y2="140"/><line x1="40" x2="630" y1="200" y2="200"/></g>
+            <text x="32" y="24" text-anchor="end">100</text><text x="32" y="84" text-anchor="end">95</text><text x="32" y="144" text-anchor="end">90</text><text x="32" y="204" text-anchor="end">85</text>
+            <line class="target" x1="40" x2="630" y1="80" y2="80"/><text x="630" y="72" text-anchor="end">target 95 %</text>
+            <polyline class="line" points="60,65.6 155,70.4 250,68.0 345,102.8 440,147.2 535,165.2 620,156.8"/>
+            <g class="dot"><circle cx="60" cy="65.6" r="4"/><circle cx="155" cy="70.4" r="4"/><circle cx="250" cy="68.0" r="4"/><circle cx="345" cy="102.8" r="4"/><circle cx="440" cy="147.2" r="4"/><circle cx="535" cy="165.2" r="4"/><circle cx="620" cy="156.8" r="4"/></g>
+            <line class="target" x1="345" x2="345" y1="20" y2="200" style="stroke-dasharray:2 3"/><text class="anno" x="339" y="186" text-anchor="end">Carrier switch (Thu)</text>
+            <g><text x="60" y="218" text-anchor="middle">Mon</text><text x="155" y="218" text-anchor="middle">Tue</text><text x="250" y="218" text-anchor="middle">Wed</text><text x="345" y="218" text-anchor="middle">Thu</text><text x="440" y="218" text-anchor="middle">Fri</text><text x="535" y="218" text-anchor="middle">Sat</text><text x="620" y="218" text-anchor="middle">Sun</text></g>
+          </svg>
+          <figcaption>Share of orders shipped within 24 h, per day. <a href="#late">View late orders</a>.</figcaption>
+        </figure>
+      </section>
+      <section class="panel" aria-labelledby="c2">
+        <h2 id="c2">Where late orders are waiting</h2>
+        <ul class="bars">
+          <li><span>Rotterdam DC</span><span class="track"><span class="fill" style="display:block; inline-size:100%"></span></span><span class="n">161</span></li>
+          <li><span>Leipzig</span><span class="track"><span class="fill" style="display:block; inline-size:47%"></span></span><span class="n">76</span></li>
+          <li><span>Lyon</span><span class="track"><span class="fill" style="display:block; inline-size:32%"></span></span><span class="n">52</span></li>
+          <li><span>Milan</span><span class="track"><span class="fill" style="display:block; inline-size:18%"></span></span><span class="n">29</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" id="late" aria-labelledby="t1">
+      <h2 id="t1">Oldest waiting orders</h2>
+      <div class="table-wrap" role="region" aria-labelledby="t1" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Order</th><th scope="col">Warehouse</th><th scope="col">Carrier</th><th scope="col" class="num">Waiting</th><th scope="col" class="num">Items</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#">#48213</a></td><td>Rotterdam DC</td><td>PostNL</td><td class="num">52 h</td><td class="num">3</td></tr>
+            <tr><td><a href="#">#48190</a></td><td>Rotterdam DC</td><td>PostNL</td><td class="num">49 h</td><td class="num">1</td></tr>
+            <tr><td><a href="#">#48177</a></td><td>Leipzig</td><td>DHL</td><td class="num">41 h</td><td class="num">6</td></tr>
+            <tr><td><a href="#">#48102</a></td><td>Lyon</td><td>Colissimo</td><td class="num">38 h</td><td class="num">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,222 @@
+{
+ "tool": "audit_design",
+ "metrics": {
+  "files": 1,
+  "declarations": 112,
+  "rtl_project": false,
+  "distinct_literal_colors": 22,
+  "custom_property_uses": 0,
+  "literal_color_uses": 35,
+  "distinct_font_sizes": 6,
+  "spacing_values": 26,
+  "off_scale_spacing": 0,
+  "distinct_radii": 4,
+  "distinct_shadows": 2,
+  "font_families": [],
+  "physical_direction_declarations": 2
+ },
+ "findings": [
+  {
+   "id": "A11Y11",
+   "severity": "minor",
+   "category": "accessibility",
+   "title": "Skipped heading level",
+   "message": "Heading levels jump (e.g. h1 to h3), which breaks the document outline for screen readers.",
+   "recommendation": "Choose heading levels by structure, style them by role tokens.",
+   "evidence": [
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 65,
+     "snippet": "h1 -> h3"
+    }
+   ],
+   "count": 1,
+   "contextual": false,
+   "wcag": "1.3.1 (best practice)"
+  },
+  {
+   "id": "AG01",
+   "severity": "minor",
+   "category": "anti-generic",
+   "title": "Default purple/blue gradient",
+   "message": "Purple-to-blue gradients are the most common AI-template signature.",
+   "recommendation": "Derive colour from the brand and content. If a gradient is justified, use brand hues, keep it to one hero element, and check text contrast over every part of it.",
+   "evidence": [
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 35,
+     "snippet": ".bar { background: linear-gradient(180deg, #6366f1, #8b5cf6) }"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 37,
+     "snippet": ".progress div { background: linear-gradient(90deg, #6366f1, #a855f7) }"
+    }
+   ],
+   "count": 2,
+   "contextual": true
+  },
+  {
+   "id": "AG05",
+   "severity": "minor",
+   "category": "anti-generic",
+   "title": "Emoji used as interface icons",
+   "message": "Emoji render differently per platform, cannot be styled with the type system, and read as unprofessional in product UI. Screen readers announce their full names.",
+   "recommendation": "Use one consistent icon set (SVG) with aria-hidden and a text label; keep emoji for user-generated or deliberately playful content.",
+   "evidence": [
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 43,
+     "snippet": "<h2> 🌊 Tidewatch"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 44,
+     "snippet": "<a> 📊 Dashboard"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 45,
+     "snippet": "<a> ⚓ Berths"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 46,
+     "snippet": "<a> 📅 Bookings"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 47,
+     "snippet": "<a> 💳 Billing"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 48,
+     "snippet": "<a> ⚙️ Settings"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 52,
+     "snippet": "<h1> Good morning, Captain! 👋"
+    }
+   ],
+   "count": 7,
+   "contextual": true
+  },
+  {
+   "id": "DS01",
+   "severity": "minor",
+   "category": "tokens",
+   "title": "Hard-coded colour sprawl",
+   "message": "22 distinct literal colours are used outside custom-property definitions.",
+   "recommendation": "Define semantic colour tokens (scripts/generate_tokens.py) and reference them via var(--color-*) so palette and themes stay coherent.",
+   "evidence": [
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 11,
+     "snippet": "#ffffff x5: color: #fff"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 23,
+     "snippet": "#ef4444 x5: color: #ef4444"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 9,
+     "snippet": "#f3f4f6 x3: background: #f3f4f6"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 10,
+     "snippet": "#c7d2fe x2: color: #c7d2fe"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 19,
+     "snippet": "#0000000f x2: box-shadow: 0 4px 16px rgba(0,0,0,.06)"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 35,
+     "snippet": "#6366f1 x2: background: linear-gradient(180deg, #6366f1, #8b5cf6)"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 9,
+     "snippet": "#111827 x1: color: #111827"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 10,
+     "snippet": "#1e1b4b x1: background: #1e1b4b"
+    }
+   ],
+   "count": 22,
+   "contextual": false
+  },
+  {
+   "id": "I18N01",
+   "severity": "info",
+   "category": "i18n",
+   "title": "Physical direction properties",
+   "message": "2 left/right-specific declarations or utilities; they will not mirror for RTL languages.",
+   "recommendation": "Use logical properties (margin-inline-start, padding-inline-end, inset-inline-start, text-align: start, border-start-start-radius) or logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start). See references/persian-rtl.md.",
+   "evidence": [
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 11,
+     "snippet": ".sidebar h2 { padding-left: 12px }"
+    },
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 28,
+     "snippet": "th { text-align: left }"
+    }
+   ],
+   "count": 2,
+   "contextual": false
+  },
+  {
+   "id": "R02",
+   "severity": "info",
+   "category": "responsive",
+   "title": "100vh on mobile",
+   "message": "100vh ignores mobile browser chrome; content can be hidden behind toolbars.",
+   "recommendation": "Use 100dvh/100svh with a 100vh fallback.",
+   "evidence": [
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 9,
+     "snippet": "body { min-height: 100vh }"
+    }
+   ],
+   "count": 1,
+   "contextual": false
+  },
+  {
+   "id": "R03",
+   "severity": "info",
+   "category": "responsive",
+   "title": "No responsive rules found",
+   "message": "No media queries, container queries or intrinsic (clamp/minmax/auto-fit) layout found.",
+   "recommendation": "Verify on 320-1920px with scripts/check_responsive.js; add intrinsic layouts or breakpoints.",
+   "evidence": [
+    {
+     "file": "showcase\\02-dashboard\\without-skill\\index.html",
+     "line": 1,
+     "snippet": "project-wide"
+    }
+   ],
+   "count": 1,
+   "contextual": false
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 4,
+  "info": 3
+ },
+ "note": "Static heuristics only. They point at likely problems with evidence; they cannot measure visual quality. Confirm on rendered screenshots before changing code. 'contextual' findings are acceptable when the art direction intentionally uses the technique."
+}

@@ -1,0 +1,48 @@
+{
+ "tool": "check_interactions",
+ "target": "02-dashboard\\with-skill\\index.html",
+ "viewport": "1280x800",
+ "focusWalk": {
+  "tabbable": 9,
+  "visited": 9,
+  "sequence": [
+   "html > body > a.skip",
+   "body > header.bar > div.bar-in > nav > a:nth-of-type(1)",
+   "body > header.bar > div.bar-in > nav > a:nth-of-type(2)",
+   "body > header.bar > div.bar-in > nav > a:nth-of-type(3)",
+   "body > header.bar > div.bar-in > nav > a:nth-of-type(4)",
+   "#main > div.grid:nth-of-type(2) > section.panel > div.scroll:nth-of-type(2)",
+   "div.stack > section.panel:nth-of-type(1) > ul.owed > li:nth-of-type(1) > button.btn.act",
+   "div.stack > section.panel:nth-of-type(1) > ul.owed > li:nth-of-type(2) > button.btn.act",
+   "div.stack > section.panel:nth-of-type(1) > ul.owed > li:nth-of-type(3) > button.btn.act"
+  ]
+ },
+ "hoverTested": 8,
+ "links": null,
+ "scenarioSteps": 0,
+ "screenshots": [],
+ "findings": [
+  {
+   "id": "no-hover-feedback",
+   "severity": "info",
+   "title": "No hover feedback",
+   "viewport": "1280x800",
+   "message": "1/8 sampled controls do not change on hover.",
+   "recommendation": "Give controls a hover state (background, underline, colour) distinct from focus and pressed states.",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "body > header.bar > div.bar-in > nav > a:nth-of-type(1)",
+     "detail": "cursor:pointer"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 1
+ },
+ "note": "Automated keyboard walk approximates real use. Complete primary tasks by keyboard and with a screen reader before sign-off."
+}

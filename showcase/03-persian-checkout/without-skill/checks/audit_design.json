@@ -1,0 +1,129 @@
+{
+ "tool": "audit_design",
+ "metrics": {
+  "files": 1,
+  "declarations": 69,
+  "rtl_project": true,
+  "distinct_literal_colors": 9,
+  "custom_property_uses": 0,
+  "literal_color_uses": 13,
+  "distinct_font_sizes": 5,
+  "spacing_values": 18,
+  "off_scale_spacing": 0,
+  "distinct_radii": 3,
+  "distinct_shadows": 1,
+  "font_families": [
+   "Tahoma"
+  ],
+  "physical_direction_declarations": 1
+ },
+ "findings": [
+  {
+   "id": "A11Y04",
+   "severity": "major",
+   "category": "accessibility",
+   "title": "Form control without a label",
+   "message": "Placeholders are not labels; unlabeled fields are unusable with screen readers and lose context once typing starts.",
+   "recommendation": "Add a visible <label for>, or aria-labelledby pointing to visible text.",
+   "evidence": [
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 35,
+     "snippet": "<input type=\"text\" name=\"\" placeholder=\"نام\">"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 36,
+     "snippet": "<input type=\"text\" name=\"\" placeholder=\"نام خانوادگی\">"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 38,
+     "snippet": "<input type=\"text\" name=\"\" placeholder=\"09123456789\">"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 40,
+     "snippet": "<select type=\"text\" name=\"\" placeholder=\"\">"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 41,
+     "snippet": "<input type=\"text\" name=\"\" placeholder=\"شهر\">"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 43,
+     "snippet": "<textarea type=\"text\" name=\"\" placeholder=\"خیابان، کوچه، پلاک\">"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 44,
+     "snippet": "<input type=\"text\" name=\"\" placeholder=\"1234567890\">"
+    }
+   ],
+   "count": 7,
+   "contextual": false,
+   "wcag": "1.3.1, 3.3.2, 4.1.2"
+  },
+  {
+   "id": "I18N01",
+   "severity": "major",
+   "category": "i18n",
+   "title": "Physical direction properties",
+   "message": "1 left/right-specific declarations or utilities in a project that renders RTL.",
+   "recommendation": "Use logical properties (margin-inline-start, padding-inline-end, inset-inline-start, text-align: start, border-start-start-radius) or logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start). See references/persian-rtl.md.",
+   "evidence": [
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 21,
+     "snippet": ".opt input { margin: 0 0 0 8px } (asymmetric shorthand)"
+    }
+   ],
+   "count": 1,
+   "contextual": false
+  },
+  {
+   "id": "A11Y06",
+   "severity": "minor",
+   "category": "accessibility",
+   "title": "Very small text",
+   "message": "Text below 12px is hard to read for many users and often fails at 200% zoom expectations.",
+   "recommendation": "Use at least 12px for auxiliary text and 14-16px+ for body copy; Persian/Arabic body text usually needs 15-16px+.",
+   "evidence": [
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 25,
+     "snippet": ".small { font-size: 11px }"
+    }
+   ],
+   "count": 1,
+   "contextual": false,
+   "wcag": "1.4.4 (related)"
+  },
+  {
+   "id": "R03",
+   "severity": "info",
+   "category": "responsive",
+   "title": "No responsive rules found",
+   "message": "No media queries, container queries or intrinsic (clamp/minmax/auto-fit) layout found.",
+   "recommendation": "Verify on 320-1920px with scripts/check_responsive.js; add intrinsic layouts or breakpoints.",
+   "evidence": [
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 1,
+     "snippet": "project-wide"
+    }
+   ],
+   "count": 1,
+   "contextual": false
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 2,
+  "minor": 1,
+  "info": 1
+ },
+ "note": "Static heuristics only. They point at likely problems with evidence; they cannot measure visual quality. Confirm on rendered screenshots before changing code. 'contextual' findings are acceptable when the art direction intentionally uses the technique."
+}

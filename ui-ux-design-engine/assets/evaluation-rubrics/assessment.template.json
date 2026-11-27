@@ -1,0 +1,25 @@
+{
+  "assessor": "agent - visual review of rendered screenshots (replace)",
+  "basis": "rendered-screenshots",
+  "evidence_base": ["screenshots/index-1440-light.png", "screenshots/index-375-light.png"],
+  "criteria": [
+    {"id": "visual-identity", "rating": null, "evidence": "", "findings": []},
+    {"id": "originality", "rating": null, "evidence": "", "findings": []},
+    {"id": "typography", "rating": null, "evidence": "", "findings": []},
+    {"id": "color-harmony", "rating": null, "evidence": "", "findings": []},
+    {"id": "composition", "rating": null, "evidence": "", "findings": []},
+    {"id": "visual-hierarchy", "rating": null, "evidence": "", "findings": []},
+    {"id": "spacing-consistency", "rating": null, "evidence": "", "findings": []},
+    {"id": "component-consistency", "rating": null, "evidence": "", "findings": []},
+    {"id": "information-architecture", "rating": null, "evidence": "", "findings": []},
+    {"id": "usability", "rating": null, "evidence": "", "findings": []},
+    {"id": "interaction-quality", "rating": null, "evidence": "", "findings": []},
+    {"id": "responsiveness", "rating": null, "evidence": "", "findings": []},
+    {"id": "accessibility", "rating": null, "evidence": "", "findings": []},
+    {"id": "localization", "rating": null, "evidence": "", "findings": []},
+    {"id": "visual-assets", "rating": null, "evidence": "", "findings": []},
+    {"id": "functional-completeness", "rating": null, "evidence": "", "findings": []},
+    {"id": "performance", "rating": null, "evidence": "", "findings": []},
+    {"id": "polish", "rating": null, "evidence": "", "findings": []}
+  ]
+}

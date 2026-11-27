@@ -1,0 +1,35 @@
+/*
+ * Low-fidelity wireframe kit. Greyscale on purpose: structure, hierarchy and content order only.
+ * Use with plain HTML (see example-saas-list.html), render with scripts/capture_screenshots.js,
+ * and review structure with the user before any visual design.
+ * Logical properties throughout, so <html dir="rtl"> produces an RTL wireframe.
+ */
+:root { --wf-ink: #1f1f1f; --wf-mid: #6b6b6b; --wf-line: #c8c8c8; --wf-fill: #ececec; --wf-bg: #fafafa; --wf-note: #fff7cc; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wf-bg); color: var(--wf-ink); font-size: 15px; line-height: 1.45; }
+.wf-page { display: grid; gap: 16px; padding: 16px; max-inline-size: 1280px; margin-inline: auto; }
+.wf-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.wf-grid { display: grid; gap: 16px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.wf-split { display: grid; gap: 16px; grid-template-columns: var(--split, 240px 1fr); }
+@media (max-width: 760px) { .wf-grid, .wf-split { grid-template-columns: 1fr; } }
+.wf-box { border: 1.5px solid var(--wf-line); background: #fff; border-radius: 4px; padding: 12px; min-block-size: var(--h, auto); }
+.wf-fill { background: var(--wf-fill); border-color: transparent; }
+.wf-img { background: repeating-linear-gradient(45deg, var(--wf-fill) 0 8px, #fff 8px 16px); border: 1.5px solid var(--wf-line); aspect-ratio: var(--ratio, 16 / 9); display: grid; place-items: center; color: var(--wf-mid); font-size: 12px; }
+.wf-h1 { font-size: 28px; font-weight: 700; margin: 0; }
+.wf-h2 { font-size: 20px; font-weight: 700; margin: 0; }
+.wf-h3 { font-size: 16px; font-weight: 700; margin: 0; }
+.wf-text { color: var(--wf-mid); margin: 0; }
+.wf-lines { display: grid; gap: 6px; }
+.wf-lines::before, .wf-lines::after, .wf-lines span { content: ""; display: block; block-size: 8px; background: var(--wf-fill); border-radius: 2px; }
+.wf-lines::after { inline-size: 60%; }
+.wf-btn { display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: 14px; border: 1.5px solid var(--wf-ink); border-radius: 4px; font-size: 14px; background: #fff; }
+.wf-btn--primary { background: var(--wf-ink); color: #fff; }
+.wf-input { min-block-size: 36px; border: 1.5px solid var(--wf-line); border-radius: 4px; background: #fff; padding-inline: 10px; display: flex; align-items: center; color: var(--wf-mid); font-size: 14px; }
+.wf-table { inline-size: 100%; border-collapse: collapse; font-size: 13px; }
+.wf-table th, .wf-table td { border-block-end: 1px solid var(--wf-line); padding: 8px; text-align: start; }
+.wf-table th { color: var(--wf-mid); }
+.wf-nav { display: flex; gap: 16px; align-items: center; border-block-end: 1.5px solid var(--wf-line); padding: 12px 16px; background: #fff; }
+.wf-note { background: var(--wf-note); border: 1px solid #e6d77a; padding: 6px 8px; font-size: 12px; border-radius: 3px; }
+.wf-note::before { content: "Note " counter(wfnote) ": "; counter-increment: wfnote; font-weight: 700; }
+body { counter-reset: wfnote; }
+.wf-priority { font-size: 11px; font-weight: 700; color: #fff; background: var(--wf-ink); border-radius: 999px; padding: 0 6px; margin-inline-end: 6px; }

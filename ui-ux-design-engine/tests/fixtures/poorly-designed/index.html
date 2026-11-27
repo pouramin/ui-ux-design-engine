@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexaFlow AI</title>
+<!-- Intentionally generic, AI-template-style page. Test fixture: every pattern here is a known anti-pattern. -->
+<style>
+  body { margin: 0; font-family: Inter, sans-serif; background: #0b0b1a; color: #e5e7eb; }
+  .hero { padding: 97px 27px; text-align: center; background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%); }
+  .hero h1 { font-size: 63px; margin: 0 0 13px; background: linear-gradient(90deg, #a855f7, #6366f1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 19px; color: #c4b5fd; margin: 0 0 31px; }
+  .cta { display: inline-block; padding: 17px 37px; border-radius: 32px; background: linear-gradient(90deg, #8b5cf6, #06b6d4); color: #fff; box-shadow: 0 0 30px #8b5cf6; text-decoration: none; font-size: 17px; }
+  .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border-radius: 28px; padding: 23px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 60px rgba(124,58,237,0.45); }
+  .nav { display: flex; gap: 22px; padding: 18px 33px; backdrop-filter: blur(12px); background: rgba(15,15,40,0.6); }
+  .nav a { color: #a5b4fc; font-size: 15px; text-decoration: none; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 27px; padding: 61px 43px; }
+  .card { border-radius: 24px; padding: 29px; background: #151530; box-shadow: 0 10px 50px rgba(99,102,241,0.35); }
+  .card .card { border-radius: 20px; padding: 18px; background: #1e1b4b; margin-top: 11px; box-shadow: 0 0 25px #22d3ee; }
+  .card h3 { font-size: 22px; color: #f0abfc; margin: 0 0 9px; }
+  .card p { font-size: 14px; color: #94a3b8; }
+  .badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; background: #312e81; color: #c7d2fe; margin: 3px; }
+  .stats { display: flex; justify-content: space-around; padding: 53px 21px; background: radial-gradient(circle, #6d28d9, #1e3a8a); }
+  .stat { font-size: 47px; font-weight: 800; color: #fff; text-shadow: 0 0 20px #a78bfa; }
+  .stat small { display: block; font-size: 12px; color: #ddd6fe; font-weight: 400; }
+  .testimonial { margin: 41px; border-radius: 36px; padding: 35px; backdrop-filter: blur(16px); background: rgba(139,92,246,0.15); box-shadow: 0 30px 80px rgba(59,130,246,0.4); }
+  .testimonial img { width: 64px; border-radius: 50%; }
+  .footer { padding: 37px; font-size: 13px; color: #64748b; text-align: center; border-top: 1px solid #1e293b; }
+  .pill-row { padding: 0 43px; }
+  .fancy { font-family: "Space Grotesk", sans-serif; } .fancy2 { font-family: "Poppins", sans-serif; } .fancy3 { font-family: "Montserrat", sans-serif; }
+  .z1 { z-index: 9999; position: relative; } .z2 { z-index: 99999; position: relative; }
+  button:focus { outline: none; }
+  .glow-btn { padding: 15px 33px; border: none; border-radius: 30px; background: #7c3aed; color: white; font-size: 16px; box-shadow: 0 0 40px #a855f7; transition: all 0.3s; }
+  .glow-btn:hover { transform: scale(1.05); }
+  .float { animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .t1 { font-size: 21px; } .t2 { font-size: 26px; } .t3 { font-size: 33px; } .t4 { font-size: 15.5px; } .t5 { font-size: 18px; } .t6 { font-size: 39px; }
+  .c1 { color: #f472b6; } .c2 { color: #fb7185; } .c3 { color: #34d399; } .c4 { color: #fbbf24; } .c5 { color: #60a5fa; } .c6 { color: #e879f9; }
+</style>
+</head>
+<body>
+<nav class="nav z1">
+  <a href="#">🏠 Home</a><a href="#">🚀 Features</a><a href="#">💎 Pricing</a><a href="#">📞 Contact</a>
+</nav>
+<section class="hero">
+  <span class="badge">✨ New</span><span class="badge">🔥 Hot</span><span class="badge">AI-Powered</span>
+  <h1 class="float">Unlock the Power of AI</h1>
+  <p>Revolutionize your workflow with our cutting-edge, next-generation platform. Seamless. Effortless. Game-changer.</p>
+  <a class="cta z2" href="#">🚀 Get Started Free</a>
+  <button class="glow-btn">✨ Watch Demo</button>
+</section>
+<section class="features">
+  <div class="card glass">
+    <h3>⚡ Lightning Fast</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Supercharge your productivity.</p>
+    <div class="card"><p>Elevate your team with best-in-class collaboration.</p></div>
+  </div>
+  <div class="card glass">
+    <h3>🔒 Secure</h3>
+    <p>State-of-the-art security that empowers your business to take your growth to the next level.</p>
+    <div class="card"><p>Feature 1 · Feature 2 · Feature 3</p></div>
+  </div>
+  <div class="card glass">
+    <h3>🤖 AI Magic</h3>
+    <p>Harness the power of AI with our innovative solution. Streamline your everything.</p>
+    <div class="card"><p>Lorem ipsum dolor sit amet.</p></div>
+  </div>
+</section>
+<div class="pill-row">
+  <span class="badge">Fast</span><span class="badge">Secure</span><span class="badge">Scalable</span><span class="badge">Smart</span><span class="badge">Modern</span>
+  <span class="badge">Cloud</span><span class="badge">AI</span><span class="badge">ML</span><span class="badge">API</span><span class="badge">SaaS</span><span class="badge">B2B</span>
+  <span class="badge">Enterprise</span><span class="badge">Startup</span><span class="badge">Growth</span><span class="badge">10x</span><span class="badge">Pro</span><span class="badge">Fast</span><span class="badge">Beta</span><span class="badge">2.0</span>
+</div>
+<section class="stats">
+  <div class="stat">10x<small>Faster</small></div><div class="stat">99.9%<small>Uptime</small></div><div class="stat">1M+<small>Users</small></div>
+</section>
+<section class="testimonial">
+  <img src="https://via.placeholder.com/64" alt="User">
+  <p class="t1 c1">"This product is a total game-changer for our team!"</p>
+  <p class="t4 c3">- John Doe, CEO at Your Company Name</p>
+</section>
+<footer class="footer fancy">© 2026 NexaFlow AI. All rights reserved. <span class="fancy2 t2 c2">Made with 💜</span><span class="fancy3 t3 c4"> </span><span class="t5 c5 t6 c6"></span></footer>
+</body>
+</html>

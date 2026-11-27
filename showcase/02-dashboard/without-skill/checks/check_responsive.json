@@ -1,0 +1,164 @@
+{
+ "tool": "check_responsive",
+ "target": "02-dashboard\\without-skill\\index.html",
+ "viewports": [
+  {
+   "viewport": "320x568",
+   "documentWidth": 852,
+   "viewportWidth": 320,
+   "counts": {
+    "horizontal-overflow": 3
+   }
+  },
+  {
+   "viewport": "375x812",
+   "documentWidth": 852,
+   "viewportWidth": 375,
+   "counts": {
+    "horizontal-overflow": 3
+   }
+  },
+  {
+   "viewport": "390x844",
+   "documentWidth": 852,
+   "viewportWidth": 390,
+   "counts": {
+    "horizontal-overflow": 3
+   }
+  },
+  {
+   "viewport": "768x1024",
+   "documentWidth": 852,
+   "viewportWidth": 768,
+   "counts": {
+    "horizontal-overflow": 2
+   }
+  },
+  {
+   "viewport": "1024x768",
+   "documentWidth": 1024,
+   "viewportWidth": 1024,
+   "counts": {}
+  },
+  {
+   "viewport": "1280x800",
+   "documentWidth": 1280,
+   "viewportWidth": 1280,
+   "counts": {}
+  },
+  {
+   "viewport": "1440x900",
+   "documentWidth": 1440,
+   "viewportWidth": 1440,
+   "counts": {}
+  },
+  {
+   "viewport": "1920x1080",
+   "documentWidth": 1920,
+   "viewportWidth": 1920,
+   "counts": {}
+  }
+ ],
+ "findings": [
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "320x568",
+   "count": 3,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 852px wide in a 320px viewport"
+    },
+    {
+     "selector": "html > body > div.main",
+     "detail": "532px past the right edge (width 612px)"
+    },
+    {
+     "selector": "div.main > div.panels:nth-of-type(3) > div.panel:nth-of-type(2) > div.progress:nth-of-type(1) > div",
+     "detail": "448px past the right edge (width 100px)"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "375x812",
+   "count": 3,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 852px wide in a 375px viewport"
+    },
+    {
+     "selector": "html > body > div.main",
+     "detail": "477px past the right edge (width 612px)"
+    },
+    {
+     "selector": "div.main > div.panels:nth-of-type(3) > div.panel:nth-of-type(2) > div.progress:nth-of-type(1) > div",
+     "detail": "393px past the right edge (width 100px)"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "390x844",
+   "count": 3,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 852px wide in a 390px viewport"
+    },
+    {
+     "selector": "html > body > div.main",
+     "detail": "462px past the right edge (width 612px)"
+    },
+    {
+     "selector": "div.main > div.panels:nth-of-type(3) > div.panel:nth-of-type(2) > div.progress:nth-of-type(1) > div",
+     "detail": "378px past the right edge (width 100px)"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-overflow",
+   "severity": "major",
+   "title": "Horizontal overflow",
+   "message": "The page scrolls sideways; content is wider than the viewport.",
+   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
+   "wcag": "1.4.10",
+   "viewport": "768x1024",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "html",
+     "detail": "document 852px wide in a 768px viewport"
+    },
+    {
+     "selector": "html > body > div.main",
+     "detail": "84px past the right edge (width 612px)"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 4,
+  "minor": 0,
+  "info": 0
+ },
+ "screenshots": [],
+ "note": "Geometric checks only: they detect broken layouts, not whether a layout is well composed at each width."
+}

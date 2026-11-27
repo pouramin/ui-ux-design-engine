@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote - field data your whole team can trust</title>
+<meta name="description" content="Fieldnote replaces paper field sheets and scattered spreadsheets with one shared sample log, offline-first on phones.">
+<!--
+  Layout template: marketing landing page.
+  Structure follows the visitor's questions: what is it -> for whom -> how it works -> proof -> cost -> act.
+  Direction used here: "lab notebook" (precise / warm / candid) - hairline rules, mono annotations,
+  real product UI as the hero visual. Replace tokens, fonts and content for your product.
+  Everything marked data-placeholder must be replaced with real, permitted content before launch.
+-->
+<link rel="stylesheet" href="../design-tokens/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light dark; scroll-padding-block-start: 5rem; }
+  body { margin: 0; background: var(--color-bg-canvas); color: var(--color-text-primary); font-family: var(--font-family-sans); font-size: var(--font-size-lg); line-height: var(--font-line-height-relaxed); }
+  a { color: var(--color-accent-text); text-underline-offset: 0.18em; }
+  :focus-visible { outline: var(--border-width-focus) solid var(--color-focus-ring); outline-offset: 2px; }
+  .wrap { max-inline-size: var(--layout-page-max); margin-inline: auto; padding-inline: var(--layout-gutter); }
+  .mono { font-family: var(--font-family-mono); font-size: var(--font-size-sm); letter-spacing: 0; color: var(--color-text-secondary); }
+  .btn { display: inline-flex; align-items: center; min-block-size: var(--control-height-lg); padding-inline: var(--control-padding-inline-lg); border-radius: var(--radius-md); font-weight: var(--font-weight-600); text-decoration: none; border: 1px solid var(--color-border-control); color: var(--color-text-primary); }
+  .btn--primary { background: var(--color-accent-default); color: var(--color-text-on-accent); border-color: transparent; }
+  .btn--primary:hover { background: var(--color-accent-hover); }
+
+  header { border-block-end: 1px solid var(--color-border-subtle); }
+  header .wrap { display: flex; align-items: center; gap: var(--space-6); min-block-size: 4rem; }
+  header nav ul { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; font-size: var(--font-size-base); }
+  header nav a { color: var(--color-text-secondary); text-decoration: none; }
+  header nav a:hover { color: var(--color-text-primary); }
+  .brand { font-weight: var(--font-weight-700); color: var(--color-text-primary); text-decoration: none; }
+  header .btn { margin-inline-start: auto; min-block-size: var(--control-height-md); font-size: var(--font-size-base); }
+  @media (max-width: 44rem) { header nav { display: none; } }
+
+  /* hero: asymmetric 5/7, proof on the right */
+  .hero { display: grid; gap: var(--space-10); padding-block: var(--space-16) var(--space-20); align-items: center; }
+  @media (min-width: 64rem) { .hero { grid-template-columns: 1fr 1fr; } }
+  .hero h1 { font-size: var(--font-size-4xl); line-height: var(--font-line-height-tight); letter-spacing: var(--font-tracking-tight); margin: var(--space-3) 0 var(--space-5); text-wrap: balance; }
+  .hero p { max-inline-size: 34rem; margin: 0 0 var(--space-8); color: var(--color-text-secondary); }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .shot { font-size: var(--font-size-base); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-surface); box-shadow: var(--elevation-3); overflow: hidden; font-size: var(--font-size-sm); }
+  .shot__bar { display: flex; justify-content: space-between; padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--color-border-subtle); }
+  .shot table { inline-size: 100%; border-collapse: collapse; }
+  .shot th, .shot td { text-align: start; padding: var(--space-2) var(--space-4); border-block-end: 1px solid var(--color-border-subtle); }
+  .shot th { color: var(--color-text-secondary); font-weight: var(--font-weight-600); }
+  .shot .num { text-align: end; font-variant-numeric: tabular-nums; }
+  .shot .flag { color: var(--color-status-warning-fg); font-weight: var(--font-weight-600); }
+  .shot-wrap { overflow-x: auto; }
+
+  section { padding-block: var(--space-20); border-block-start: 1px solid var(--color-border-subtle); }
+  h2 { font-size: var(--font-size-3xl); line-height: var(--font-line-height-snug); letter-spacing: var(--font-tracking-tight); margin: 0 0 var(--space-4); max-inline-size: 24ch; text-wrap: balance; }
+  .lede { color: var(--color-text-secondary); max-inline-size: 40rem; margin: 0; }
+
+  /* how it works: numbered, ruled steps (no icon cards) */
+  .steps { display: grid; gap: var(--space-8); margin: var(--space-12) 0 0; padding: 0; list-style: none; counter-reset: s; }
+  @media (min-width: 56rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { counter-increment: s; border-block-start: 2px solid var(--color-text-primary); padding-block-start: var(--space-4); }
+  .steps li::before { content: "0" counter(s); display: block; font-family: var(--font-family-mono); font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-block-end: var(--space-2); }
+  .steps h3 { font-size: var(--font-size-xl); margin: 0 0 var(--space-2); }
+  .steps p { margin: 0; color: var(--color-text-secondary); }
+
+  /* capability: alternating text / evidence */
+  .cap { display: grid; gap: var(--space-8); align-items: center; margin-block-start: var(--space-12); }
+  @media (min-width: 56rem) { .cap { grid-template-columns: 1fr 1fr; } .cap:nth-of-type(even) > :first-child { order: 2; } }
+  .cap h3 { font-size: var(--font-size-2xl); margin: 0 0 var(--space-3); }
+  .cap p { margin: 0; color: var(--color-text-secondary); }
+  .evidence { border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-6); background: var(--color-bg-surface); aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; }
+
+  blockquote { margin: var(--space-10) 0 0; padding-inline-start: var(--space-6); border-inline-start: 3px solid var(--color-accent-default); font-size: var(--font-size-2xl); line-height: var(--font-line-height-snug); max-inline-size: 40rem; }
+  blockquote footer { font-size: var(--font-size-base); color: var(--color-text-secondary); margin-block-start: var(--space-3); }
+  [data-placeholder] { outline: 2px dashed var(--color-status-warning-border); outline-offset: 6px; }
+
+  .pricing { display: grid; gap: var(--space-6); margin-block-start: var(--space-10); }
+  @media (min-width: 56rem) { .pricing { grid-template-columns: repeat(3, 1fr); } }
+  .plan { border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-6); display: grid; gap: var(--space-3); align-content: start; background: var(--color-bg-surface); }
+  .plan--rec { border: 2px solid var(--color-accent-default); }
+  .plan h3 { margin: 0; font-size: var(--font-size-xl); }
+  .plan .price { font-size: var(--font-size-3xl); font-weight: var(--font-weight-700); font-variant-numeric: tabular-nums; }
+  .plan ul { margin: 0; padding-inline-start: 1.1em; color: var(--color-text-secondary); font-size: var(--font-size-base); }
+  details { border-block-end: 1px solid var(--color-border-subtle); padding-block: var(--space-4); max-inline-size: 48rem; }
+  summary { cursor: pointer; font-weight: var(--font-weight-600); }
+  details p { margin: var(--space-2) 0 0; color: var(--color-text-secondary); }
+  footer.site { padding-block: var(--space-10); border-block-start: 1px solid var(--color-border-subtle); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Fieldnote</a>
+    <nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+    <a class="btn btn--primary" href="#pricing">Start free</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="mono">For ecology, geology &amp; environmental survey teams</p>
+      <h1>Field data your whole team can trust by the time you're back at the van.</h1>
+      <p>Fieldnote replaces paper sheets and scattered spreadsheets with one shared sample log that works offline on any phone, flags gaps on site, and syncs when you have signal.</p>
+      <div class="actions"><a class="btn btn--primary" href="#pricing">Start free for 30 days</a><a href="#how">See how a survey day works</a></div>
+    </div>
+    <figure class="shot" style="margin:0" aria-label="Fieldnote sample log showing four samples and one flagged gap">
+      <div class="shot__bar"><strong>Coastal erosion survey</strong><span class="mono">synced 12:04</span></div>
+      <div class="shot-wrap">
+        <table>
+          <thead><tr><th scope="col">Sample</th><th scope="col">Site</th><th scope="col" class="num">Depth</th><th scope="col">Check</th></tr></thead>
+          <tbody>
+            <tr><td>CE-0128</td><td>North dune</td><td class="num">42 cm</td><td>OK</td></tr>
+            <tr><td>CE-0127</td><td>Harbour wall</td><td class="num">15 cm</td><td>OK</td></tr>
+            <tr><td>CE-0126</td><td>Estuary mouth</td><td class="num">-</td><td class="flag">Depth missing</td></tr>
+            <tr><td>CE-0125</td><td>North dune</td><td class="num">38 cm</td><td>OK</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>One survey day, without the re-typing</h2>
+      <p class="lede">The same log is used in the field, in the lab and in the report.</p>
+      <ol class="steps">
+        <li><h3>Plan sites on the map</h3><p>Import transects from GPX or draw them. Every member gets the plan offline.</p></li>
+        <li><h3>Log samples on site</h3><p>Photos, depth, GPS and notes in one form. Missing fields are flagged before you leave.</p></li>
+        <li><h3>Hand over to the lab</h3><p>Sample IDs and chain of custody carry through to lab results and the final export.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Built around how field work actually goes wrong</h2>
+      <div class="cap">
+        <div><h3>No signal, no problem</h3><p>Everything works offline. Conflicts from two people editing the same sample are shown side by side for a human to resolve.</p></div>
+        <div class="evidence" data-placeholder><p class="mono">Placeholder - product screenshot: conflict resolution view, 4:3.</p></div>
+      </div>
+      <div class="cap">
+        <div><h3>Gaps caught on site</h3><p>Required fields and photo checks run before the sample is saved, so you never find a missing depth reading a week later.</p></div>
+        <div class="evidence" data-placeholder><p class="mono">Placeholder - product screenshot: validation on the phone form, 9:16 crop.</p></div>
+      </div>
+      <blockquote data-placeholder>"Placeholder: a real, attributed customer quote about a concrete outcome."
+        <footer>- Name, role, organisation (with permission)</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Priced per active field member</h2>
+      <p class="lede">Viewers and lab staff are free. Prices exclude VAT.</p>
+      <div class="pricing">
+        <div class="plan"><h3>Pilot</h3><div class="price">€0</div><p class="mono">up to 3 members · 1 project</p><ul><li>Offline logging</li><li>CSV export</li></ul><a class="btn" href="#">Start pilot</a></div>
+        <div class="plan plan--rec"><h3>Team</h3><div class="price">€12 <span class="mono">/ member / month</span></div><p class="mono">Recommended for seasonal survey teams</p><ul><li>Unlimited projects</li><li>Lab hand-over &amp; chain of custody</li><li>Conflict resolution</li></ul><a class="btn btn--primary" href="#">Start 30-day trial</a></div>
+        <div class="plan"><h3>Institution</h3><div class="price">Custom</div><p class="mono">SSO, data residency, audit log</p><ul><li>Everything in Team</li><li>Procurement &amp; DPA support</li></ul><a class="btn" href="#">Talk to us</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions teams ask</h2>
+      <details><summary>Does it work without any signal for a full day?</summary><p>Yes. Data is stored on the device and syncs when a connection returns.</p></details>
+      <details><summary>Can we import last season's spreadsheets?</summary><p>Yes, from CSV or Excel. Columns are mapped once and saved as a template.</p></details>
+      <details><summary>Where is our data stored?</summary><p>In the EU by default. Institution plans can choose a region.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">Fieldnote · template content - replace before use</div></footer>
+</body>
+</html>

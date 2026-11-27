@@ -1,0 +1,56 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ui-ux-design-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: pip install pytest
+      - run: npm test
+  showcase:
+    # Re-measures the with-skill showcase pages: no critical/major findings allowed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+        working-directory: ui-ux-design-engine
+      - run: npx playwright install --with-deps chromium
+        working-directory: ui-ux-design-engine
+      - name: Measure with-skill pages
+        run: |
+          python showcase/_tools/measure.py showcase/01-landing/with-skill
+          python showcase/_tools/measure.py showcase/02-dashboard/with-skill
+          python showcase/_tools/measure.py showcase/03-persian-checkout/with-skill --rtl
+          python - <<'PY'
+          import json, glob, sys
+          bad = 0
+          for f in glob.glob("showcase/*/with-skill/checks/summary.json"):
+              for tool, s in json.load(open(f)).items():
+                  n = s["by_severity"].get("critical", 0) + s["by_severity"].get("major", 0)
+                  if n:
+                      print(f, tool, s["by_severity"]); bad += n
+          sys.exit(1 if bad else 0)
+          PY

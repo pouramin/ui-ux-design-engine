@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component reference - ui-ux-design-engine</title>
+  <!-- Swap this file for your project's generated tokens (scripts/generate_tokens.py --out ...). -->
+  <link rel="stylesheet" href="../design-tokens/tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <script src="components.js" defer></script>
+  <style>
+    /* page layout for the reference only */
+    .shell { display: grid; grid-template-columns: auto 1fr; min-block-size: calc(100dvh - 4rem); }
+    main { padding: var(--space-6) var(--layout-gutter) var(--space-16); display: grid; gap: var(--space-8); align-content: start; min-inline-size: 0; max-inline-size: 72rem; }
+    .page-head { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; }
+    .page-head > div:first-child { display: grid; gap: var(--space-2); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+    .stack { display: grid; gap: var(--space-4); }
+    section > h2 { margin-block-end: var(--space-3); }
+    @media (max-width: 60rem) { .shell { grid-template-columns: 1fr; } .sidebar { display: none; } }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-chevron-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 13h5l1.5 2.5h5L16 13h5M5 5h14l2 8v6H3v-6z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="navbar">
+  <a class="navbar__brand" href="#">Fieldnote</a>
+  <nav aria-label="Main">
+    <ul class="navbar__links" id="main-links">
+      <li><a href="#" aria-current="page">Projects</a></li>
+      <li><a href="#">Samples</a></li>
+      <li><a href="#">Reports</a></li>
+      <li><a href="#">Team</a></li>
+    </ul>
+  </nav>
+  <div class="navbar__end">
+    <form class="search" role="search" onsubmit="event.preventDefault()">
+      <label class="sr-only" for="q">Search projects</label>
+      <svg class="icon search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="input" id="q" type="search" placeholder="Search projects" autocomplete="off">
+    </form>
+    <button class="btn btn--icon navbar__menu-btn" type="button" aria-expanded="false" aria-controls="main-links" aria-label="Menu">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" aria-label="Workspace">
+    <div class="sidebar__group">
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="#" aria-current="page">Coastal erosion survey <span class="count">128</span></a></li>
+        <li><a href="#">Wetland birds 2026 <span class="count">54</span></a></li>
+        <li><a href="#">Soil carbon pilot <span class="count">9</span></a></li>
+      </ul>
+    </div>
+    <div class="sidebar__group">
+      <h2>Workspace</h2>
+      <ul>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Billing</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="row t-caption" aria-label="Reference page controls" role="group">
+      Reference controls:
+      <button class="btn btn--sm" type="button" data-toggle-theme aria-pressed="false">Dark theme</button>
+      <button class="btn btn--sm" type="button" data-toggle-dir aria-pressed="false">Right-to-left</button>
+    </div>
+    <div class="page-head">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol><li><a href="#">Projects</a></li><li><a href="#">Coastal</a></li><li><span aria-current="page">Erosion survey</span></li></ol>
+        </nav>
+        <h1 class="t-h1">Coastal erosion survey</h1>
+        <p class="t-secondary" style="margin:0">128 samples · 6 sites · updated 12 minutes ago</p>
+      </div>
+      <div class="row">
+        <button class="btn btn--primary" type="button" data-open-dialog="new-sample">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg><span class="btn__label">New sample</span>
+        </button>
+        <div class="menu" data-menu>
+          <button class="btn btn--icon" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="proj-menu" aria-label="More project actions">
+            <svg class="icon" aria-hidden="true"><use href="#i-more"/></svg>
+          </button>
+          <ul class="menu__list" id="proj-menu" role="menu" hidden>
+            <li class="menu__item" role="menuitem" tabindex="-1">Export CSV</li>
+            <li class="menu__item" role="menuitem" tabindex="-1">Duplicate project</li>
+            <li class="menu__item" role="menuitem" tabindex="-1" data-open-dialog="filters">Open filters</li>
+            <li class="menu__sep" role="separator"></li>
+            <li class="menu__item menu__item--danger" role="menuitem" tabindex="-1" data-open-dialog="confirm-archive">Archive project…</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Project sections">
+        <button class="tabs__tab" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
+        <button class="tabs__tab" role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false">Settings</button>
+        <button class="tabs__tab" role="tab" id="t-states" aria-controls="p-states" aria-selected="false">States</button>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+        <div class="stack">
+          <div class="grid">
+            <article class="card">
+              <div class="card__media" aria-hidden="true">Site photo · 16:9 placeholder</div>
+              <h3 class="card__title"><a class="card__link" href="#">North dune transect</a></h3>
+              <p class="t-secondary" style="margin:0">Retreat of 1.8 m since March; two markers lost.</p>
+              <div class="card__meta"><span class="status status--warning">Needs review</span><span>34 samples</span></div>
+            </article>
+            <article class="card">
+              <div class="card__media" aria-hidden="true">Site photo · 16:9 placeholder</div>
+              <h3 class="card__title"><a class="card__link" href="#">Harbour wall</a></h3>
+              <p class="t-secondary" style="margin:0">Stable. Last visit logged by Ana Ruiz.</p>
+              <div class="card__meta"><span class="status status--success">Up to date</span><span>21 samples</span></div>
+            </article>
+            <article class="card">
+              <div class="card__media" aria-hidden="true">Site photo · 16:9 placeholder</div>
+              <h3 class="card__title"><a class="card__link" href="#">Estuary mouth</a></h3>
+              <p class="t-secondary" style="margin:0">Sensor offline for 3 days; data gap flagged.</p>
+              <div class="card__meta"><span class="status status--danger">Sensor offline</span><span>17 samples</span></div>
+            </article>
+          </div>
+
+          <div class="table-wrap" role="region" aria-labelledby="samples-caption" tabindex="0">
+            <table class="table" data-sortable>
+              <caption id="samples-caption">Latest samples</caption>
+              <thead><tr>
+                <th scope="col" aria-sort="none"><button type="button">Sample <svg class="icon icon--sm" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                <th scope="col">Site</th>
+                <th scope="col">Collected by</th>
+                <th scope="col" class="num" aria-sort="none"><button type="button">Depth (cm) <svg class="icon icon--sm" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                <th scope="col" class="num" aria-sort="descending"><button type="button">Collected <svg class="icon icon--sm" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+              </tr></thead>
+              <tbody>
+                <tr><td>CE-0128</td><td>North dune</td><td>Ana Ruiz</td><td class="num" data-value="42">42</td><td class="num" data-value="20261124">24 Nov 2026</td></tr>
+                <tr><td>CE-0127</td><td>Harbour wall</td><td>Kofi Mensah</td><td class="num" data-value="15">15</td><td class="num" data-value="20261123">23 Nov 2026</td></tr>
+                <tr><td>CE-0126</td><td>Estuary mouth</td><td>Lena Fischer</td><td class="num" data-value="120">120</td><td class="num" data-value="20261121">21 Nov 2026</td></tr>
+                <tr><td>CE-0125</td><td>North dune</td><td>Ana Ruiz</td><td class="num" data-value="38">38</td><td class="num" data-value="20261119">19 Nov 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sr-only" role="status" data-sort-status></p>
+
+          <nav class="pagination" aria-label="Pagination">
+            <ul>
+              <li><a href="#" aria-label="Previous page"><svg class="icon icon--sm icon--directional" aria-hidden="true"><use href="#i-chevron-start"/></svg></a></li>
+              <li><a href="#" aria-current="page" aria-label="Page 1">1</a></li>
+              <li><a href="#" aria-label="Page 2">2</a></li>
+              <li><a href="#" aria-label="Page 3">3</a></li>
+              <li><span aria-hidden="true">…</span></li>
+              <li><a href="#" aria-label="Page 32">32</a></li>
+              <li><a href="#" aria-label="Next page"><svg class="icon icon--sm icon--directional" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="p-settings" aria-labelledby="t-settings" hidden>
+        <form class="stack" data-validate-form novalidate style="max-inline-size: 40rem">
+          <div class="error-summary" tabindex="-1" hidden aria-labelledby="err-title">
+            <p class="alert__title" id="err-title">Fix 2 problems to save</p>
+            <ul></ul>
+          </div>
+          <ol class="steps" aria-label="Setup progress">
+            <li data-done>Details</li><li aria-current="step">Notifications</li><li>Sharing</li>
+          </ol>
+          <div class="field">
+            <label class="field__label" for="pname">Project name</label>
+            <input class="input" id="pname" required data-validate aria-describedby="pname-error" autocomplete="off" value="">
+            <p class="field__error" id="pname-error" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"/></svg>Enter a project name</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="email">Report recipient</label>
+            <p class="field__hint" id="email-hint">Weekly summaries go to this address.</p>
+            <input class="input" id="email" type="email" required data-validate dir="ltr" aria-describedby="email-hint email-error" autocomplete="email" placeholder="e.g. lab@university.edu">
+            <p class="field__error" id="email-error" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"/></svg>Enter an email address like lab@university.edu</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="freq">Summary frequency</label>
+            <select class="select" id="freq"><option>Weekly</option><option>Daily</option><option>Monthly</option></select>
+          </div>
+          <fieldset>
+            <legend>Notify me when</legend>
+            <label class="choice"><input type="checkbox" checked> A sensor goes offline</label>
+            <label class="choice"><input type="checkbox"> A sample is added</label>
+          </fieldset>
+          <div class="field">
+            <span class="field__label" id="upload-label">Site photos</span>
+            <div class="dropzone" data-upload data-list="files" data-max-bytes="5242880" aria-labelledby="upload-label">
+              <p class="t-secondary" style="margin:0">JPG or PNG, up to 5 MB each. Drop files here or</p>
+              <label class="btn btn--sm">Choose files<input class="sr-only" type="file" accept=".jpg,.jpeg,.png" multiple></label>
+            </div>
+            <ul class="file-list" id="files"></ul>
+            <p class="sr-only" role="status" data-upload-status></p>
+          </div>
+          <div class="row"><button class="btn btn--primary" type="submit">Save settings</button><button class="btn btn--ghost" type="reset">Discard</button></div>
+        </form>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="p-states" aria-labelledby="t-states" hidden>
+        <div class="grid">
+          <div class="state">
+            <svg class="state__icon" aria-hidden="true"><use href="#i-inbox"/></svg>
+            <h3 class="t-h3">No samples yet</h3>
+            <p>Samples logged in the field app appear here. Add one manually or import a CSV.</p>
+            <div class="row"><button class="btn btn--primary btn--sm" type="button">Add sample</button><button class="btn btn--sm" type="button">Import CSV</button></div>
+          </div>
+          <div class="stack" aria-busy="true" aria-label="Loading samples">
+            <div class="skeleton" style="block-size:1.25rem; inline-size:60%"></div>
+            <div class="skeleton" style="block-size:0.875rem"></div>
+            <div class="skeleton" style="block-size:0.875rem; inline-size:80%"></div>
+            <div class="skeleton" style="block-size:8rem"></div>
+          </div>
+          <div class="stack">
+            <div class="alert alert--danger" role="alert">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+              <div><p class="alert__title">Couldn't load samples</p><p>The server didn't respond. Your filters are kept. <a href="#">Try again</a> · Ref 5F2A</p></div>
+            </div>
+            <div class="alert alert--success" role="status">
+              <div><p class="alert__title">Report sent</p><p>November summary sent to 4 recipients.</p></div>
+            </div>
+            <div class="row">
+              <span class="tip"><button class="btn btn--icon" type="button" aria-describedby="tip-dup" aria-label="Duplicate"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button><span class="tip__bubble" role="tooltip" id="tip-dup">Duplicate sample</span></span>
+              <button class="btn" type="button" data-toast-demo>Show toast</button>
+              <button class="btn" type="button" aria-busy="true"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Saving…</span></button>
+              <button class="btn btn--primary" type="button" disabled>Disabled</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog class="dialog" id="new-sample" aria-labelledby="ns-title">
+  <form method="dialog">
+    <div class="dialog__header"><h2 class="t-h3" id="ns-title">New sample</h2>
+      <button class="btn btn--ghost btn--icon" value="cancel" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dialog__body stack">
+      <div class="field"><label class="field__label" for="ns-site">Site</label><select class="select" id="ns-site" autofocus><option>North dune</option><option>Harbour wall</option><option>Estuary mouth</option></select></div>
+      <div class="field"><label class="field__label" for="ns-depth">Depth (cm)</label><input class="input" id="ns-depth" inputmode="decimal"></div>
+    </div>
+    <div class="dialog__footer"><button class="btn" value="cancel">Cancel</button><button class="btn btn--primary" value="save">Add sample</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="confirm-archive" role="alertdialog" aria-labelledby="ca-title" aria-describedby="ca-desc">
+  <form method="dialog">
+    <div class="dialog__header"><h2 class="t-h3" id="ca-title">Archive "Coastal erosion survey"?</h2></div>
+    <div class="dialog__body"><p id="ca-desc" style="margin:0">Members lose edit access. You can restore it from Archived projects for 90 days.</p></div>
+    <div class="dialog__footer"><button class="btn" value="cancel" autofocus>Keep project</button><button class="btn btn--danger" value="archive">Archive project</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog drawer" id="filters" aria-labelledby="f-title">
+  <form method="dialog" class="stack" style="block-size:100%; align-content:start">
+    <div class="dialog__header"><h2 class="t-h3" id="f-title">Filters</h2>
+      <button class="btn btn--ghost btn--icon" value="cancel" aria-label="Close filters"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dialog__body stack">
+      <fieldset><legend>Status</legend>
+        <label class="choice"><input type="checkbox" checked> Needs review</label>
+        <label class="choice"><input type="checkbox"> Up to date</label>
+        <label class="choice"><input type="checkbox"> Sensor offline</label>
+      </fieldset>
+    </div>
+    <div class="dialog__footer"><button class="btn" value="clear">Clear</button><button class="btn btn--primary" value="apply">Show 34 samples</button></div>
+  </form>
+</dialog>
+
+<div class="toast-region" data-toast-region role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tidewatch - berth booking and billing for small marinas</title>
+<meta name="description" content="Tidewatch replaces the paper berth chart, the spreadsheet and the card reader for marinas with 20 to 150 berths.">
+<style>
+/*@@TOKENS@@*/
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--font-line-height-relaxed);
+  text-wrap: pretty;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--color-accent-text); text-underline-offset: 0.2em; }
+a:hover { color: var(--color-accent-hover); }
+:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 3px; border-radius: var(--radius-sm); }
+.skip { position: absolute; inset-inline-start: var(--space-4); inset-block-start: -4rem; background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: var(--space-3) var(--space-4); z-index: 10; }
+.skip:focus { inset-block-start: var(--space-4); }
+.wrap { width: min(100% - 2 * var(--space-5), 72rem); margin-inline: auto; }
+
+/* typography roles */
+.display { font-family: var(--font-family-display); font-weight: var(--font-weight-500); letter-spacing: var(--font-tracking-tight); line-height: var(--font-line-height-tight); text-wrap: balance; }
+.mono { font-family: var(--font-family-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-sm); letter-spacing: var(--font-tracking-wider); text-transform: uppercase; color: var(--color-text-secondary); }
+
+/* controls */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-block-size: var(--size-target-comfortable); padding-inline: var(--space-6);
+  background: var(--color-accent-default); color: var(--color-text-on-accent);
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  font: inherit; font-weight: var(--font-weight-600); text-decoration: none;
+  transition: background var(--motion-feedback);
+}
+.btn:hover { background: var(--color-accent-hover); color: var(--color-text-on-accent); }
+.btn:active { background: var(--color-accent-active); }
+.link-quiet { display: inline-flex; align-items: center; min-block-size: var(--size-target-comfortable); font-weight: var(--font-weight-600); }
+
+/* header */
+.top { border-block-end: 1px solid var(--color-border-subtle); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); min-block-size: 4.5rem; }
+.brand { min-block-size: var(--size-target-comfortable); display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-family-display); font-size: var(--font-size-xl); font-weight: var(--font-weight-600); color: var(--color-text-primary); text-decoration: none; }
+.brand svg { inline-size: 1.5rem; block-size: 1.5rem; color: var(--color-accent-default); }
+.nav { display: flex; align-items: center; gap: var(--space-6); }
+.nav a:not(.btn) { color: var(--color-text-secondary); text-decoration: none; min-block-size: var(--size-target-comfortable); display: inline-flex; align-items: center; }
+.nav a:not(.btn):hover { color: var(--color-text-primary); text-decoration: underline; }
+@media (max-width: 40rem) { .nav a:not(.btn) { display: none; } .nav .btn { padding-inline: var(--space-4); } }
+
+/* hero */
+.hero { padding-block: var(--space-16) var(--space-20); }
+.hero-grid { display: grid; gap: var(--space-12); align-items: start; }
+@media (min-width: 62rem) { .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16); } }
+.hero h1 { font-size: var(--font-size-4xl); margin-block: var(--space-4) var(--space-6); }
+.hero .lede { font-size: var(--font-size-lg); color: var(--color-text-secondary); max-inline-size: var(--size-measure-narrow); }
+.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-block-start: var(--space-8); }
+.hero .fine { margin-block-start: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+
+/* berth chart (product evidence) */
+.chart { background: var(--color-bg-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--color-border-default); font-size: var(--font-size-sm); }
+.chart-head strong { font-weight: var(--font-weight-600); }
+.chart-head span { color: var(--color-text-secondary); }
+.chart-body { padding: var(--space-4); display: grid; gap: var(--space-5); }
+.pier-name { font-family: var(--font-family-mono); font-size: var(--font-size-sm); font-weight: var(--font-weight-600); color: var(--color-text-secondary); margin-block-end: var(--space-2); letter-spacing: var(--font-tracking-wide); }
+.slips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+@media (min-width: 30rem) { .slips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.slip { display: grid; gap: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); background: var(--color-bg-subtle); min-inline-size: 0; }
+.slip-id { font-family: var(--font-family-mono); font-size: var(--font-size-sm); font-weight: var(--font-weight-700); }
+.slip-boat { font-size: var(--font-size-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slip-note { font-size: var(--font-size-sm); color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slip--free { background: transparent; border-style: dashed; }
+.slip--arr { background: var(--color-accent-subtle); border-color: var(--color-accent-default); }
+.slip--arr .slip-note, .slip--arr .slip-id { color: var(--color-accent-subtle-fg); }
+.slip--dep { background: var(--color-bg-surface); border-color: var(--color-border-strong); border-inline-start-width: 4px; }
+.slip--due { background: var(--color-status-warning-bg); border-color: var(--color-status-warning-border); border-inline-start: 4px solid var(--color-status-warning-solid); }
+.slip--due .slip-note { color: var(--color-status-warning-fg); font-weight: var(--font-weight-600); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-4); border-block-start: 1px solid var(--color-border-default); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.key { inline-size: 1rem; block-size: 0.75rem; border: 1px solid var(--color-border-strong); border-radius: 2px; background: var(--color-bg-subtle); }
+.key--free { background: transparent; border-style: dashed; }
+.key--arr { background: var(--color-accent-subtle); border-color: var(--color-accent-default); }
+.key--dep { background: var(--color-bg-surface); border-inline-start-width: 4px; }
+.key--due { background: var(--color-status-warning-bg); border-inline-start: 4px solid var(--color-status-warning-solid); }
+.sample { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-block-start: var(--space-3); }
+
+/* sections */
+.section { padding-block: var(--space-20); border-block-start: 1px solid var(--color-border-default); }
+.section-head { display: grid; gap: var(--space-3); margin-block-end: var(--space-12); max-inline-size: var(--size-measure-base); }
+.section-head h2 { font-size: var(--font-size-3xl); }
+.section-head p { color: var(--color-text-secondary); font-size: var(--font-size-lg); }
+
+/* three jobs - asymmetric rows, not identical cards */
+.jobs { display: grid; gap: 0; }
+.job { display: grid; gap: var(--space-3) var(--space-8); padding-block: var(--space-8); border-block-start: 1px solid var(--color-border-subtle); }
+.job:first-child { border-block-start: 0; padding-block-start: 0; }
+@media (min-width: 52rem) { .job { grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; } }
+.job h3 { font-size: var(--font-size-2xl); font-family: var(--font-family-display); font-weight: var(--font-weight-500); line-height: var(--font-line-height-snug); }
+.job p { color: var(--color-text-secondary); max-inline-size: var(--size-measure-narrow); }
+.job .stub { font-family: var(--font-family-mono); font-size: var(--font-size-sm); color: var(--color-text-primary); background: var(--color-bg-subtle); border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); }
+
+/* before / after table */
+.compare { display: grid; gap: var(--space-6); }
+@media (min-width: 52rem) { .compare { grid-template-columns: 1fr 1fr; } }
+.compare section { padding: var(--space-6); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); }
+.compare section.now { border-color: var(--color-accent-default); background: var(--color-bg-surface); }
+.compare h3 { font-size: var(--font-size-lg); margin-block-end: var(--space-4); }
+.compare li { padding-block: var(--space-3); border-block-start: 1px solid var(--color-border-subtle); }
+.compare li:first-child { border-block-start: 0; }
+
+/* faq */
+.faq { display: grid; max-inline-size: var(--size-measure-wide); }
+.faq details { border-block-start: 1px solid var(--color-border-default); }
+.faq details:last-child { border-block-end: 1px solid var(--color-border-default); }
+.faq summary { cursor: pointer; padding-block: var(--space-4); min-block-size: var(--size-target-comfortable); font-weight: var(--font-weight-600); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--font-family-mono); font-size: var(--font-size-xl); color: var(--color-text-secondary); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-block-end: var(--space-5); color: var(--color-text-secondary); max-inline-size: var(--size-measure-base); }
+
+/* closing CTA */
+.closing { background: var(--color-bg-inverse); color: var(--color-text-inverse); padding-block: var(--space-20); }
+.closing .wrap { display: grid; gap: var(--space-6); justify-items: start; }
+.closing h2 { font-size: var(--font-size-3xl); max-inline-size: 22ch; }
+.closing p { color: inherit; opacity: 0.8; max-inline-size: var(--size-measure-narrow); }
+.closing .btn { background: var(--color-text-inverse); color: var(--color-bg-inverse); }
+.closing .btn:hover { background: var(--color-bg-subtle); color: var(--color-text-primary); }
+.closing :focus-visible { outline-color: var(--color-text-inverse); }
+
+footer { padding-block: var(--space-8); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--space-6); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Tidewatch home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.2 0 2.2-2 4.5-2S9.8 15 12 15s2.2-2 4.5-2S18.8 15 21 15"/><path d="M3 20c2.2 0 2.2-2 4.5-2S9.8 20 12 20s2.2-2 4.5-2S18.8 20 21 20"/><path d="M12 3v8M12 3l4 5h-4"/></svg>
+      Tidewatch
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#before-after">Before and after</a>
+      <a href="#faq">Questions</a>
+      <a class="btn" href="#book">Book a walkthrough</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">For marinas with 20 to 150 berths</p>
+        <h1 id="h1" class="display">Every berth booked, billed and accounted for.</h1>
+        <p class="lede">Tidewatch replaces the paper chart, the spreadsheet and the card reader with one live berth chart. Boaters book and pay online; you see who is arriving, who is leaving and who owes you, at a glance.</p>
+        <div class="actions">
+          <a class="btn" href="#book">Book a 20-minute walkthrough</a>
+          <a class="link-quiet" href="#how">See how it works</a>
+        </div>
+        <p class="fine">No card needed. We import your current berth list for you.</p>
+      </div>
+
+      <figure class="chart" aria-labelledby="chart-cap">
+        <div class="chart-head">
+          <strong>Harbour Point Marina</strong>
+          <span class="mono">Thu 14 Aug &middot; 10:42</span>
+        </div>
+        <div class="chart-body">
+          <!--@@BERTHS@@-->
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="key"></span>Occupied, paid</li>
+          <li><span class="key key--arr"></span>Arriving today</li>
+          <li><span class="key key--dep"></span>Leaving today</li>
+          <li><span class="key key--due"></span>Payment overdue</li>
+          <li><span class="key key--free"></span>Free</li>
+        </ul>
+        <figcaption id="chart-cap" class="sample" style="padding-inline: var(--space-4); padding-block-end: var(--space-4); margin: 0;">Sample data, for illustration. Boat names and marina are fictional.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how" class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">&sect; 01 / What it does</p>
+        <h2 id="how-h" class="display">Three jobs that eat your week, done once.</h2>
+      </div>
+      <div class="jobs">
+        <article class="job">
+          <p class="eyebrow">Bookings</p>
+          <div>
+            <h3>Visitors reserve a berth that fits their boat.</h3>
+          </div>
+          <p>Length, beam and draught are checked against the slip before a booking is accepted, so nobody arrives to find a berth they cannot enter. Seasonal holders stay protected.</p>
+        </article>
+        <article class="job">
+          <p class="eyebrow">Billing</p>
+          <div>
+            <h3>Invoices go out on their own and reminders chase the late ones.</h3>
+          </div>
+          <p>Seasonal fees, nightly rates, electricity and fuel land on one account per boat. Overdue slips turn amber on the chart so you see them before you walk the pier.</p>
+        </article>
+        <article class="job">
+          <p class="eyebrow">Arrivals</p>
+          <div>
+            <h3>The day sheet writes itself.</h3>
+          </div>
+          <p>Expected arrivals and departures, with times, in the order you will meet them. Print it for the dock office or read it on a phone on the pier.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="before-after" class="section" aria-labelledby="ba-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">&sect; 02 / A normal Tuesday</p>
+        <h2 id="ba-h" class="display">What changes at the dock office.</h2>
+      </div>
+      <div class="compare">
+        <section aria-labelledby="ba-before">
+          <h3 id="ba-before">With the paper chart</h3>
+          <ul>
+            <li>Berth chart on the wall, updated when someone remembers.</li>
+            <li>Phone bookings written on a pad, double-booked twice a season.</li>
+            <li>Overdue fees found at year end, or when the boat leaves.</li>
+            <li>Card payments reconciled by hand on Sunday night.</li>
+          </ul>
+        </section>
+        <section class="now" aria-labelledby="ba-after">
+          <h3 id="ba-after">With Tidewatch</h3>
+          <ul>
+            <li>One chart, current for everybody, readable on a phone.</li>
+            <li>Online bookings blocked when a slip is already taken.</li>
+            <li>Overdue accounts flagged on the chart and reminded automatically.</li>
+            <li>Payments matched to invoices as they arrive.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">&sect; 03 / Before you book</p>
+        <h2 id="faq-h" class="display">Questions harbour masters ask first.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Can we keep our existing berth numbering?</summary><p>Yes. You send us the current list, in any format, and we load it with your own slip names, piers and dimensions.</p></details>
+        <details><summary>What if the internet is down at the dock office?</summary><p>The day sheet can be printed the evening before, and bookings made online are held until you reconnect. Offline editing is on the roadmap, not shipped.</p></details>
+        <details><summary>Do boaters need an account?</summary><p>No. A visiting boater books with an email address and pays at the time of booking. Seasonal holders get a login to see their account.</p></details>
+        <details><summary>What does it cost?</summary><p>Pricing is not published on this draft page. Ask during the walkthrough and we will quote by berth count.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="closing" aria-labelledby="book-h">
+    <div class="wrap">
+      <h2 id="book-h" class="display">See your own berths on the chart.</h2>
+      <p>Send us your berth list before the call and we will have it loaded when we meet.</p>
+      <a class="btn" href="mailto:hello@tidewatch.example?subject=Walkthrough">Book a 20-minute walkthrough</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Tidewatch (placeholder brand for this demo)</span>
+    <span>Draft copy. Sample data. Contact address is a placeholder.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders - Depot Admin</title>
+<style>
+  :root {
+    --bg: #ffffff; --head: #f3f4f6; --stripe: #f9fafb; --sel: #e8f0fb; --text: #111418; --text-2: #4b5360; --border: #d9dde3; --control: #868e99;
+    --accent: #1d5fb0; --on-accent: #fff; --ok: #1b6b3a; --warn: #8a4b00; --bad: #a3231f;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font: 0.875rem/1.45 var(--sans); color: var(--text); background: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .shell { display: grid; grid-template-rows: auto auto 1fr auto; grid-template-columns: minmax(0, 1fr); min-block-size: 100dvh; }
+  .appbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding: 0.25rem 1rem; min-block-size: 3rem; background: #1b2028; color: #f1f3f5; }
+  .appbar strong { font-size: 0.9375rem; }
+  .appbar nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .appbar a { color: #c9cfd6; text-decoration: none; padding: 0.375rem 0.625rem; border-radius: 4px; display: inline-block; }
+  .appbar a:hover { color: #fff; background: #2b323d; }
+  .appbar a[aria-current] { color: #fff; background: #333b47; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; padding: 0.75rem 1rem; border-block-end: 1px solid var(--border); }
+  .toolbar h1 { font-size: 1rem; margin: 0; margin-inline-end: 1rem; align-self: center; }
+  .field { display: grid; gap: 0.125rem; font-size: 0.75rem; color: var(--text-2); }
+  .field input, .field select { font: 0.875rem var(--sans); color: var(--text); min-block-size: 2rem; padding-inline: 0.5rem; border: 1px solid var(--control); border-radius: 3px; background: #fff; }
+  .btn { font: 600 0.8125rem var(--sans); min-block-size: 2rem; padding-inline: 0.75rem; border-radius: 3px; border: 1px solid var(--control); background: #fff; color: var(--text); cursor: pointer; }
+  .btn:hover { background: var(--head); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .btn-primary:hover { background: #174d90; }
+  .spacer { flex: 1; }
+  .bulk { font-size: 0.8125rem; color: var(--text-2); align-self: center; }
+  .scroller { overflow: auto; }
+  table { border-collapse: separate; border-spacing: 0; inline-size: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.375rem 0.75rem; border-block-end: 1px solid var(--border); text-align: start; white-space: nowrap; }
+  thead th { position: sticky; inset-block-start: 0; background: var(--head); font-weight: 600; font-size: 0.75rem; color: var(--text-2); z-index: 1; }
+  th button { font: inherit; color: inherit; background: none; border: 0; padding: 0.25rem 0; cursor: pointer; display: inline-flex; gap: 0.25rem; align-items: center; min-block-size: 1.5rem; }
+  th button:hover { color: var(--text); }
+  tbody tr:nth-child(even) { background: var(--stripe); }
+  tbody tr:hover { background: var(--sel); }
+  td.num, th.num { text-align: end; }
+  td.mono { font-family: var(--mono); font-size: 0.8125rem; }
+  td input[type=checkbox], th input[type=checkbox] { inline-size: 1rem; block-size: 1rem; margin: 0; accent-color: var(--accent); }
+  .cb { inline-size: 2.5rem; }
+  .cb label { display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; cursor: pointer; }
+  .s { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; font-size: 0.8125rem; }
+  .s::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: currentColor; }
+  .s-ok { color: var(--ok); } .s-warn { color: var(--warn); } .s-bad { color: var(--bad); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 1rem; border-block-start: 1px solid var(--border); font-size: 0.8125rem; color: var(--text-2); flex-wrap: wrap; }
+  .pages { display: flex; gap: 0.25rem; }
+  .pages .btn { min-inline-size: 2rem; }
+  .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="appbar"><strong>Depot Admin</strong>
+    <nav aria-label="Sections"><a href="#" aria-current="page">Orders</a><a href="#">Returns</a><a href="#">Stock</a><a href="#">Carriers</a></nav></header>
+  <div class="toolbar" role="search">
+    <h1>Orders</h1>
+    <label class="field">Order or customer<input type="search" value="" placeholder="e.g. 10482 or Novak"></label>
+    <label class="field">Status<select><option>All</option><option>Awaiting pick</option><option>Shipped</option><option>Exception</option></select></label>
+    <label class="field">Warehouse<select><option>All</option><option>Brno</option><option>Rotterdam</option></select></label>
+    <label class="field">From<input type="date" value="2026-05-01"></label>
+    <span class="spacer"></span>
+    <span class="bulk" aria-live="polite">2 selected</span>
+    <button class="btn" type="button">Print labels</button>
+    <button class="btn btn-primary" type="button">Mark shipped</button>
+  </div>
+  <main class="scroller">
+    <table>
+      <caption class="sr">Orders, 1,284 results, sorted by created date descending</caption>
+      <thead><tr>
+        <th class="cb" scope="col"><label><input type="checkbox" aria-label="Select all orders on this page"></label></th>
+        <th scope="col"><button type="button">Order</button></th><th scope="col" aria-sort="descending"><button type="button">Created &#8595;</button></th>
+        <th scope="col">Customer</th><th scope="col">Warehouse</th><th scope="col" class="num">Items</th><th scope="col" class="num">Total</th>
+        <th scope="col">Carrier</th><th scope="col">Status</th><th scope="col">SLA</th></tr></thead>
+      <tbody>
+        <tr><td class="cb"><label><input type="checkbox" checked aria-label="Select order 10491"></label></td><td class="mono">10491</td><td>21 May 09:12</td><td>Jana Novak</td><td>Brno</td><td class="num">3</td><td class="num">€148.20</td><td>PPL</td><td><span class="s s-warn">Awaiting pick</span></td><td>4 h left</td></tr>
+        <tr><td class="cb"><label><input type="checkbox" checked aria-label="Select order 10490"></label></td><td class="mono">10490</td><td>21 May 08:57</td><td>Pieter de Vries</td><td>Rotterdam</td><td class="num">1</td><td class="num">€39.00</td><td>PostNL</td><td><span class="s s-warn">Awaiting pick</span></td><td>4 h left</td></tr>
+        <tr><td class="cb"><label><input type="checkbox" aria-label="Select order 10489"></label></td><td class="mono">10489</td><td>21 May 08:40</td><td>Marta Kowalska</td><td>Brno</td><td class="num">6</td><td class="num">€312.75</td><td>DPD</td><td><span class="s s-bad">Address exception</span></td><td>Overdue 1 h</td></tr>
+        <tr><td class="cb"><label><input type="checkbox" aria-label="Select order 10488"></label></td><td class="mono">10488</td><td>21 May 08:02</td><td>Lukas Huber</td><td>Rotterdam</td><td class="num">2</td><td class="num">€74.10</td><td>DHL</td><td><span class="s s-ok">Shipped</span></td><td>Met</td></tr>
+        <tr><td class="cb"><label><input type="checkbox" aria-label="Select order 10487"></label></td><td class="mono">10487</td><td>20 May 22:31</td><td>Sofia Rossi</td><td>Brno</td><td class="num">1</td><td class="num">€18.90</td><td>PPL</td><td><span class="s s-ok">Shipped</span></td><td>Met</td></tr>
+        <tr><td class="cb"><label><input type="checkbox" aria-label="Select order 10486"></label></td><td class="mono">10486</td><td>20 May 21:15</td><td>Ahmed Karimi</td><td>Rotterdam</td><td class="num">4</td><td class="num">€205.40</td><td>PostNL</td><td><span class="s s-ok">Shipped</span></td><td>Met</td></tr>
+        <tr><td class="cb"><label><input type="checkbox" aria-label="Select order 10485"></label></td><td class="mono">10485</td><td>20 May 19:48</td><td>Elena Petrova</td><td>Brno</td><td class="num">2</td><td class="num">€61.00</td><td>DPD</td><td><span class="s s-warn">Awaiting carrier</span></td><td>Met</td></tr>
+      </tbody>
+    </table>
+  </main>
+  <footer class="foot"><span>Showing 1-7 of 1,284</span>
+    <nav class="pages" aria-label="Pagination"><button class="btn" type="button" aria-label="Previous page" disabled>&lsaquo;</button><button class="btn" type="button" aria-current="page">1</button><button class="btn" type="button">2</button><button class="btn" type="button">3</button><button class="btn" type="button" aria-label="Next page">&rsaquo;</button></nav></footer>
+</div>
+</body>
+</html>

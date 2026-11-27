@@ -1,0 +1,170 @@
+{
+  "$comment": "Starting points for generate_tokens.py --preset <id>. A preset sets token defaults only; it is not an art direction by itself. Override brand colour and fonts from the actual product. Font families listed are open-licensed (SIL OFL) unless noted; verify licences before shipping. See references/visual-styles.md for when each direction fits.",
+  "presets": {
+    "minimal": {
+      "label": "Minimal / quiet utility",
+      "summary": "Few colours, generous but purposeful space, hairline structure, one accent.",
+      "tokens": {
+        "color": {"brand": "#2b4a6f", "neutralChroma": 0.006, "canvas": "white"},
+        "typography": {"sans": ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"], "scaleRatio": 1.2},
+        "spacing": {"base": 4, "density": "comfortable"},
+        "shape": {"radius": "soft", "borderWidth": 1},
+        "elevation": {"style": "flat"}, "motion": {"style": "minimal"}
+      }
+    },
+    "swiss": {
+      "label": "Swiss / International Typographic Style",
+      "summary": "Grid-led, asymmetric, flush-left grotesque type, strong scale contrast, colour as signal.",
+      "tokens": {
+        "color": {"brand": "#d0021b", "neutralChroma": 0.0, "canvas": "white"},
+        "typography": {"sans": ["Inter Tight", "Helvetica Neue", "Arial", "sans-serif"], "scaleRatio": 1.333, "heading": "sans"},
+        "spacing": {"base": 8, "density": "comfortable"},
+        "shape": {"radius": "sharp", "borderWidth": 1},
+        "elevation": {"style": "flat"}, "motion": {"style": "minimal"}
+      }
+    },
+    "editorial": {
+      "label": "Editorial",
+      "summary": "Serif display, readable measure, rules and hierarchy from typography rather than boxes.",
+      "tokens": {
+        "color": {"brand": "#9a3412", "neutralHue": 60, "neutralChroma": 0.01, "canvas": "tinted"},
+        "typography": {"serif": ["Newsreader", "Source Serif 4", "Iowan Old Style", "Georgia", "serif"], "sans": ["Public Sans", "system-ui", "Segoe UI", "Arial", "sans-serif"], "heading": "serif", "body": "serif", "scaleRatio": 1.333},
+        "spacing": {"base": 4, "density": "spacious"},
+        "shape": {"radius": "sharp", "borderWidth": 1},
+        "elevation": {"style": "flat"}, "motion": {"style": "minimal"}
+      }
+    },
+    "neo-brutalist": {
+      "label": "Neo-brutalism",
+      "summary": "Thick borders, hard offset shadows, raw grotesque type, saturated flat fills.",
+      "tokens": {
+        "color": {"brand": "#1d4ed8", "neutralChroma": 0.0, "canvas": "white"},
+        "typography": {"sans": ["Space Grotesk", "Archivo", "Arial", "sans-serif"], "mono": ["JetBrains Mono", "ui-monospace", "monospace"], "scaleRatio": 1.25},
+        "spacing": {"base": 4, "density": "comfortable"},
+        "shape": {"radius": "sharp", "borderWidth": 2},
+        "elevation": {"style": "crisp"}, "motion": {"style": "minimal"}
+      }
+    },
+    "bauhaus": {
+      "label": "Bauhaus-inspired",
+      "summary": "Primary colour blocks, geometric shapes, strong figure/ground, geometric sans.",
+      "tokens": {
+        "color": {"brand": "#c8102e", "neutralChroma": 0.004, "canvas": "tinted", "status": {"info": "#00539c", "warning": "#b8860b"}},
+        "typography": {"sans": ["Jost", "Futura", "Century Gothic", "Arial", "sans-serif"], "scaleRatio": 1.333},
+        "spacing": {"base": 8, "density": "comfortable"},
+        "shape": {"radius": "sharp", "borderWidth": 2},
+        "elevation": {"style": "flat"}, "motion": {"style": "standard"}
+      }
+    },
+    "corporate": {
+      "label": "Modern corporate",
+      "summary": "Trustworthy blue-to-teal range, clear components, restrained motion, accessible defaults.",
+      "tokens": {
+        "color": {"brand": "#0b5cab", "neutralChroma": 0.01, "canvas": "tinted"},
+        "typography": {"sans": ["Source Sans 3", "Segoe UI", "Roboto", "Arial", "sans-serif"], "scaleRatio": 1.25},
+        "spacing": {"base": 4, "density": "comfortable"},
+        "shape": {"radius": "soft", "borderWidth": 1},
+        "elevation": {"style": "soft"}, "motion": {"style": "standard"}
+      }
+    },
+    "luxury": {
+      "label": "Luxury / premium",
+      "summary": "High-contrast serif display, near-black and warm neutrals, slow motion, very few elements.",
+      "tokens": {
+        "color": {"brand": "#5b4636", "neutralHue": 70, "neutralChroma": 0.008, "canvas": "tinted"},
+        "typography": {"serif": ["Cormorant Garamond", "EB Garamond", "Garamond", "Georgia", "serif"], "sans": ["Jost", "Avenir Next", "Arial", "sans-serif"], "heading": "serif", "scaleRatio": 1.414, "baseSize": 17},
+        "spacing": {"base": 8, "density": "spacious"},
+        "shape": {"radius": "sharp", "borderWidth": 1},
+        "elevation": {"style": "flat"}, "motion": {"style": "expressive"}
+      }
+    },
+    "retro-print": {
+      "label": "Retro / vintage print",
+      "summary": "Warm paper, ink colours with slight misregistration feel, slab or rounded display type.",
+      "tokens": {
+        "color": {"brand": "#b2452c", "neutralHue": 75, "neutralChroma": 0.02, "canvas": "tinted", "status": {"success": "#3f6b3a"}},
+        "typography": {"serif": ["Roboto Slab", "Rockwell", "Georgia", "serif"], "sans": ["Work Sans", "Arial", "sans-serif"], "heading": "serif", "scaleRatio": 1.25},
+        "spacing": {"base": 4, "density": "comfortable"},
+        "shape": {"radius": 6, "borderWidth": 2},
+        "elevation": {"style": "crisp"}, "motion": {"style": "standard"}
+      }
+    },
+    "scandinavian": {
+      "label": "Scandinavian",
+      "summary": "Soft natural neutrals, muted accent, rounded humanist sans, calm density.",
+      "tokens": {
+        "color": {"brand": "#476a6f", "neutralHue": 90, "neutralChroma": 0.008, "canvas": "tinted"},
+        "typography": {"sans": ["Nunito Sans", "Avenir Next", "Segoe UI", "Arial", "sans-serif"], "scaleRatio": 1.2},
+        "spacing": {"base": 4, "density": "spacious"},
+        "shape": {"radius": "round", "borderWidth": 1},
+        "elevation": {"style": "soft"}, "motion": {"style": "standard"}
+      }
+    },
+    "bento-product": {
+      "label": "Bento product showcase",
+      "summary": "Modular tiles of unequal size, each tile one idea with real product evidence.",
+      "tokens": {
+        "color": {"brand": "#0f766e", "neutralChroma": 0.008, "canvas": "tinted"},
+        "typography": {"sans": ["Geist", "Inter", "system-ui", "Arial", "sans-serif"], "scaleRatio": 1.25},
+        "spacing": {"base": 4, "density": "comfortable"},
+        "shape": {"radius": "round", "borderWidth": 1},
+        "elevation": {"style": "flat"}, "motion": {"style": "standard"}
+      }
+    },
+    "material": {
+      "label": "Material-style app",
+      "summary": "Tonal surfaces, clear state layers, 4dp grid, motion that explains spatial change.",
+      "tokens": {
+        "color": {"brand": "#6750a4", "neutralChroma": 0.012, "canvas": "tinted"},
+        "typography": {"sans": ["Roboto Flex", "Roboto", "system-ui", "Arial", "sans-serif"], "scaleRatio": 1.2},
+        "spacing": {"base": 4, "density": "comfortable"},
+        "shape": {"radius": "round", "borderWidth": 1},
+        "elevation": {"style": "soft"}, "motion": {"style": "expressive"}
+      }
+    },
+    "dark-pro": {
+      "label": "Dark professional tool",
+      "summary": "For dark-first tools (editors, trading, media). Generate, then use the dark theme as default.",
+      "tokens": {
+        "color": {"brand": "#3b82f6", "neutralHue": 255, "neutralChroma": 0.012, "canvas": "tinted"},
+        "typography": {"sans": ["IBM Plex Sans", "system-ui", "Segoe UI", "Arial", "sans-serif"], "mono": ["IBM Plex Mono", "ui-monospace", "Menlo", "monospace"], "scaleRatio": 1.2, "baseSize": 14},
+        "spacing": {"base": 4, "density": "compact"},
+        "shape": {"radius": "soft", "borderWidth": 1},
+        "elevation": {"style": "flat"}, "motion": {"style": "minimal"}
+      }
+    },
+    "data-dense": {
+      "label": "Data-dense professional",
+      "summary": "Compact rows, tabular numerals, mono for identifiers, colour reserved for status.",
+      "tokens": {
+        "color": {"brand": "#1d5fb0", "neutralChroma": 0.008, "canvas": "white"},
+        "typography": {"sans": ["IBM Plex Sans", "system-ui", "Segoe UI", "Arial", "sans-serif"], "mono": ["IBM Plex Mono", "ui-monospace", "Menlo", "monospace"], "scaleRatio": 1.125, "baseSize": 14, "fluid": false},
+        "spacing": {"base": 4, "density": "compact"},
+        "shape": {"radius": "soft", "borderWidth": 1},
+        "elevation": {"style": "flat"}, "motion": {"style": "minimal"}
+      }
+    },
+    "persian-modern": {
+      "label": "Persian modern (RTL)",
+      "summary": "Vazirmatn with Latin companion, taller leading, zero tracking, logical-property layouts.",
+      "tokens": {
+        "color": {"brand": "#7a3412", "neutralHue": 60, "neutralChroma": 0.01, "canvas": "tinted"},
+        "typography": {"sans": ["Vazirmatn", "Inter", "Tahoma", "system-ui", "sans-serif"], "script": "arabic", "scaleRatio": 1.2, "baseSize": 16},
+        "spacing": {"base": 4, "density": "comfortable"},
+        "shape": {"radius": "soft", "borderWidth": 1},
+        "elevation": {"style": "soft"}, "motion": {"style": "standard"}
+      }
+    },
+    "experimental": {
+      "label": "Experimental / expressive",
+      "summary": "For portfolios and cultural work: oversized type, unusual grids, expressive motion. Keep controls conventional.",
+      "tokens": {
+        "color": {"brand": "#ff4f00", "neutralChroma": 0.0, "canvas": "white"},
+        "typography": {"sans": ["Bricolage Grotesque", "Arial", "sans-serif"], "scaleRatio": 1.5},
+        "spacing": {"base": 8, "density": "spacious"},
+        "shape": {"radius": "sharp", "borderWidth": 2},
+        "elevation": {"style": "flat"}, "motion": {"style": "expressive"}
+      }
+    }
+  }
+}

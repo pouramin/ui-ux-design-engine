@@ -1,0 +1,656 @@
+{
+  "$comment": "Starting palettes with measured WCAG 2.x contrast for their intended pairs (tests re-verify every pair). Use as references for a brand-specific palette, not as finished identities. 'measured' is the ratio at time of writing.",
+  "palettes": [
+    {
+      "id": "editorial-ink",
+      "label": "Editorial ink on paper",
+      "useFor": "Publishing, long-form, research products",
+      "description": "Warm paper and near-black ink; a single rust accent used for links and the primary action only.",
+      "colors": {
+        "canvas": "#f7f4ee",
+        "surface": "#ffffff",
+        "text": "#1f2420",
+        "text-2": "#4a524c",
+        "rule": "#d9d3c7",
+        "accent": "#9a3412",
+        "accent-ink": "#ffffff"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 14.37
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 15.77
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 7.35
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 8.07
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 7.31
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 7.31
+        }
+      ]
+    },
+    {
+      "id": "swiss-signal",
+      "label": "Swiss signal red",
+      "useFor": "Cultural institutions, transport, information design",
+      "description": "Black, white and one signal colour; hierarchy from scale and position, not tints.",
+      "colors": {
+        "canvas": "#ffffff",
+        "surface": "#f2f2f2",
+        "text": "#111111",
+        "text-2": "#555555",
+        "rule": "#cccccc",
+        "accent": "#c8102e",
+        "accent-ink": "#ffffff"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 18.88
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 16.87
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 7.46
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 6.66
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 5.88
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 5.26
+        }
+      ]
+    },
+    {
+      "id": "nordic-calm",
+      "label": "Nordic calm",
+      "useFor": "Wellbeing, home, public services",
+      "description": "Desaturated natural greens and greys; soft contrast in surfaces, firm contrast in text.",
+      "colors": {
+        "canvas": "#f5f3ee",
+        "surface": "#ffffff",
+        "text": "#22302f",
+        "text-2": "#4f5e5c",
+        "rule": "#dcd8cf",
+        "accent": "#3f6466",
+        "accent-ink": "#ffffff"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 12.36
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 13.71
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 6.13
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 6.8
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 6.51
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 6.51
+        }
+      ]
+    },
+    {
+      "id": "luxury-noir",
+      "label": "Luxury noir",
+      "useFor": "Fashion, hospitality, premium retail",
+      "description": "Near-black with warm ivory text and a muted brass accent; no pure black or pure white.",
+      "colors": {
+        "canvas": "#0e0d0c",
+        "surface": "#1a1817",
+        "text": "#f3efe8",
+        "text-2": "#b9b1a6",
+        "rule": "#3a3633",
+        "accent": "#c9a96e",
+        "accent-ink": "#0e0d0c"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 16.94
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 15.44
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 9.16
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 8.34
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 8.68
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 7.91
+        }
+      ]
+    },
+    {
+      "id": "clinical-trust",
+      "label": "Clinical trust",
+      "useFor": "Healthcare, finance, insurance",
+      "description": "Cool neutral base, confident blue for action, status colours reserved for status.",
+      "colors": {
+        "canvas": "#f6f8fa",
+        "surface": "#ffffff",
+        "text": "#14202b",
+        "text-2": "#4a5866",
+        "rule": "#d5dde4",
+        "accent": "#0b5cab",
+        "accent-ink": "#ffffff"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 15.52
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 16.52
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 6.85
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 7.29
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 6.7
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 6.7
+        }
+      ]
+    },
+    {
+      "id": "terminal-data",
+      "label": "Terminal data (dark)",
+      "useFor": "Developer tools, monitoring, trading",
+      "description": "Dark blue-grey surfaces stepped by lightness; one bright accent; semantic colours for data.",
+      "colors": {
+        "canvas": "#0d1117",
+        "surface": "#161b22",
+        "text": "#e6edf3",
+        "text-2": "#9aa6b2",
+        "rule": "#30363d",
+        "accent": "#58a6ff",
+        "accent-ink": "#0d1117"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 16.02
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 14.64
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 7.63
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 6.98
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 7.49
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 6.85
+        }
+      ]
+    },
+    {
+      "id": "warm-commerce",
+      "label": "Warm commerce",
+      "useFor": "Food, crafts, lifestyle retail",
+      "description": "Clay and cream; product photography carries colour, UI stays warm and quiet.",
+      "colors": {
+        "canvas": "#fbfaf8",
+        "surface": "#ffffff",
+        "text": "#221f1c",
+        "text-2": "#5a534c",
+        "rule": "#e3ddd5",
+        "accent": "#8a3b12",
+        "accent-ink": "#ffffff"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 15.72
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 16.4
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 7.25
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 7.56
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 7.73
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 7.73
+        }
+      ]
+    },
+    {
+      "id": "bauhaus-primary",
+      "label": "Bauhaus primary",
+      "useFor": "Education, events, playful brands",
+      "description": "Primary red, blue and yellow as blocks on cream; yellow never carries text.",
+      "colors": {
+        "canvas": "#f4efe6",
+        "surface": "#ffffff",
+        "text": "#111111",
+        "text-2": "#444444",
+        "rule": "#111111",
+        "accent": "#c8102e",
+        "accent-ink": "#ffffff",
+        "blue": "#00539c",
+        "yellow": "#f2b705"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 16.49
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 18.88
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 8.5
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 9.74
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 5.88
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 5.88
+        },
+        {
+          "fg": "text",
+          "bg": "yellow",
+          "min": 7.0,
+          "measured": 10.39
+        },
+        {
+          "fg": "surface",
+          "bg": "blue",
+          "min": 4.5,
+          "measured": 7.73
+        }
+      ]
+    },
+    {
+      "id": "retro-print",
+      "label": "Retro print",
+      "useFor": "Craft beverages, music, independent media",
+      "description": "Faded paper, brown ink, tomato red and olive green; slightly rough, never neon.",
+      "colors": {
+        "canvas": "#f3ead8",
+        "surface": "#fbf6ea",
+        "text": "#2b2118",
+        "text-2": "#5c4b3b",
+        "rule": "#d8c7a8",
+        "accent": "#b2452c",
+        "accent-ink": "#fbf6ea",
+        "green": "#3f6b3a"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 13.18
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 14.6
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 6.96
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 7.71
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 5.15
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 5.15
+        },
+        {
+          "fg": "surface",
+          "bg": "green",
+          "min": 4.5,
+          "measured": 5.77
+        }
+      ]
+    },
+    {
+      "id": "neo-brutal",
+      "label": "Neo-brutalist",
+      "useFor": "Creative tools, campaigns, developer marketing",
+      "description": "Pure black outlines, flat saturated fills, hard shadows; pop yellow only behind black text.",
+      "colors": {
+        "canvas": "#fffdf5",
+        "surface": "#ffffff",
+        "text": "#000000",
+        "text-2": "#333333",
+        "rule": "#000000",
+        "accent": "#1d4ed8",
+        "accent-ink": "#ffffff",
+        "pop": "#ffd400"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 20.62
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 21.0
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 12.41
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 12.63
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 6.7
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 6.7
+        },
+        {
+          "fg": "text",
+          "bg": "pop",
+          "min": 7.0,
+          "measured": 14.67
+        }
+      ]
+    },
+    {
+      "id": "persian-tile",
+      "label": "Persian tile",
+      "useFor": "Persian/RTL products, culture, hospitality",
+      "description": "Turquoise-blue and lapis tones from tilework with warm gold details; restrained, not ornamental.",
+      "colors": {
+        "canvas": "#f7f5f0",
+        "surface": "#ffffff",
+        "text": "#1b2330",
+        "text-2": "#4c5666",
+        "rule": "#d9d6cc",
+        "accent": "#0f5f7a",
+        "accent-ink": "#ffffff",
+        "gold": "#a8741a"
+      },
+      "pairs": [
+        {
+          "fg": "text",
+          "bg": "canvas",
+          "min": 7.0,
+          "measured": 14.5
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "min": 7.0,
+          "measured": 15.79
+        },
+        {
+          "fg": "text-2",
+          "bg": "canvas",
+          "min": 4.5,
+          "measured": 6.81
+        },
+        {
+          "fg": "text-2",
+          "bg": "surface",
+          "min": 4.5,
+          "measured": 7.42
+        },
+        {
+          "fg": "accent-ink",
+          "bg": "accent",
+          "min": 4.5,
+          "measured": 7.15
+        },
+        {
+          "fg": "accent",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 7.15
+        },
+        {
+          "fg": "gold",
+          "bg": "surface",
+          "min": 3.0,
+          "measured": 4.06
+        }
+      ]
+    }
+  ],
+  "dataviz": {
+    "sequential-blue": [
+      "#e8f0f9",
+      "#c5d9ef",
+      "#94b9e1",
+      "#5f94cf",
+      "#3271b5",
+      "#1a5294",
+      "#0d356b"
+    ],
+    "diverging-brown-teal": [
+      "#7a3e10",
+      "#b2692f",
+      "#dcae86",
+      "#f2efe9",
+      "#8cc5bd",
+      "#3c8f86",
+      "#105c55"
+    ],
+    "categorical-5": {
+      "colors": [
+        "#0072b2",
+        "#d55e00",
+        "#009e73",
+        "#cc79a7",
+        "#000000"
+      ],
+      "background": "#ffffff",
+      "source": "Okabe & Ito (2008) colour-universal-design set, darkened where needed to reach 3:1 on white.",
+      "check": "python3 scripts/check_contrast.py palette \"#0072b2\" \"#d55e00\" \"#009e73\" \"#cc79a7\" \"#000000\" --background \"#fff\" --min-delta 7.5",
+      "note": "Minimum pairwise OKLab distance ~7.6 across normal, protan, deutan and tritan vision. Beyond 5 categories, no palette stays reliably distinguishable: use direct labels, small multiples or grouping instead of more hues."
+    }
+  }
+}

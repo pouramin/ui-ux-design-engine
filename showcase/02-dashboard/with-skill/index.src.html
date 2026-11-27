@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Today - Harbour Point Marina - Tidewatch</title>
+<style>
+/*@@TOKENS@@*/
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg-canvas); color: var(--color-text-primary); font-family: var(--font-family-sans); font-size: var(--font-size-base); line-height: var(--font-line-height-normal); }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+.mono, td.num, .num { font-family: var(--font-family-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+.skip { position: absolute; inset-inline-start: var(--space-3); inset-block-start: -4rem; background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: var(--space-3) var(--space-4); z-index: 10; }
+.skip:focus { inset-block-start: var(--space-3); }
+
+/* app bar */
+.bar { background: var(--color-bg-surface); border-block-end: 1px solid var(--color-border-default); }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); padding: var(--space-2) var(--space-5); max-inline-size: 90rem; margin-inline: auto; }
+.brand { font-weight: var(--font-weight-700); font-size: var(--font-size-lg); display: inline-flex; align-items: center; gap: var(--space-2); }
+.brand svg { inline-size: 1.25rem; block-size: 1.25rem; color: var(--color-accent-default); }
+.bar nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.bar nav a { display: inline-flex; align-items: center; min-block-size: var(--size-target-comfortable); padding-inline: var(--space-3); color: var(--color-text-secondary); text-decoration: none; border-block-end: 2px solid transparent; }
+.bar nav a:hover { color: var(--color-text-primary); }
+.bar nav a[aria-current="page"] { color: var(--color-text-primary); font-weight: var(--font-weight-600); border-block-end-color: var(--color-accent-default); }
+.who { color: var(--color-text-secondary); }
+
+main { max-inline-size: 90rem; margin-inline: auto; padding: var(--space-5); display: grid; gap: var(--space-5); }
+
+/* page head: the answer to "what is my day" */
+.head { display: grid; gap: var(--space-3); }
+.head h1 { font-size: var(--font-size-2xl); font-weight: var(--font-weight-650); line-height: var(--font-line-height-snug); }
+.head .date { color: var(--color-text-secondary); }
+.summary { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); padding-block: var(--space-3); border-block: 1px solid var(--color-border-default); }
+.summary div { display: flex; align-items: baseline; gap: var(--space-2); }
+.summary dt { color: var(--color-text-secondary); order: 2; }
+.summary dd { font-size: var(--font-size-xl); font-weight: var(--font-weight-650); order: 1; font-family: var(--font-family-mono); font-variant-numeric: tabular-nums; }
+.summary .warn dd { color: var(--color-status-warning-fg); }
+
+.grid { display: grid; gap: var(--space-5); align-items: start; }
+@media (min-width: 64rem) { .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+.stack { display: grid; gap: var(--space-5); }
+
+.panel { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); min-inline-size: 0; }
+.panel-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--color-border-default); }
+.panel-h h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-650); }
+.panel-h .hint { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+
+/* day sheet table */
+.scroll { overflow-x: auto; }
+table { inline-size: 100%; border-collapse: collapse; }
+caption { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+th, td { padding: var(--space-3) var(--space-4); text-align: start; vertical-align: middle; border-block-end: 1px solid var(--color-border-subtle); }
+thead th { font-size: var(--font-size-sm); font-weight: var(--font-weight-600); color: var(--color-text-primary); background: var(--color-bg-subtle); border-block-end-color: var(--color-border-default); white-space: nowrap; }
+tbody tr:last-child > * { border-block-end: 0; }
+td.num, th.num { text-align: end; }
+.vessel { font-weight: var(--font-weight-600); }
+.vessel small { display: block; font-weight: var(--font-weight-400); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.tag { display: inline-flex; align-items: center; gap: var(--space-1); padding: 1px var(--space-2); border-radius: var(--radius-sm); font-size: var(--font-size-sm); font-weight: var(--font-weight-600); border: 1px solid var(--color-border-default); white-space: nowrap; }
+.tag::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; background: currentColor; border-radius: 50%; }
+.tag--in { color: var(--color-accent-subtle-fg); background: var(--color-accent-subtle); border-color: var(--color-accent-default); }
+.tag--out::before { border-radius: 0; }
+.tag--late { color: var(--color-status-warning-fg); background: var(--color-status-warning-bg); border-color: var(--color-status-warning-border); }
+.tag--late::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+
+/* occupancy */
+.occ { display: grid; gap: var(--space-4); padding: var(--space-4); }
+.occ-total { display: flex; align-items: baseline; gap: var(--space-2); }
+.occ-total .big { font-size: var(--font-size-3xl); font-weight: var(--font-weight-650); font-family: var(--font-family-mono); line-height: 1; }
+.occ-total span:not(.big) { color: var(--color-text-secondary); }
+.pier { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 5rem; align-items: center; gap: var(--space-3); }
+.pier .meter { block-size: 0.75rem; background: var(--color-bg-muted); border-radius: var(--radius-sm); overflow: hidden; }
+.pier .meter > span { display: block; block-size: 100%; background: var(--color-accent-default); }
+.pier .n { text-align: end; color: var(--color-text-secondary); }
+
+/* overdue */
+.owed li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--color-border-subtle); }
+.owed li:last-child { border-block-end: 0; }
+.owed .who-b { font-weight: var(--font-weight-600); }
+.owed .detail { grid-column: 1; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.owed .amt { font-family: var(--font-family-mono); font-variant-numeric: tabular-nums; font-weight: var(--font-weight-650); color: var(--color-status-warning-fg); text-align: end; }
+.owed .act { grid-column: 2; grid-row: 2; justify-self: end; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--size-target-comfortable); padding-inline: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border-control); background: var(--color-bg-surface); color: var(--color-text-primary); font: inherit; font-weight: var(--font-weight-600); cursor: pointer; }
+.btn:hover { background: var(--color-bg-subtle); }
+.btn[aria-disabled="true"], .btn:disabled { color: var(--color-text-secondary); border-style: dashed; cursor: default; background: transparent; }
+.owed-total { display: flex; justify-content: space-between; padding: var(--space-3) var(--space-4); background: var(--color-bg-subtle); border-block-start: 1px solid var(--color-border-default); border-radius: 0 0 var(--radius-lg) var(--radius-lg); font-weight: var(--font-weight-600); }
+.note { padding: var(--space-4); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <span class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.2 0 2.2-2 4.5-2S9.8 15 12 15s2.2-2 4.5-2S18.8 15 21 15"/><path d="M3 20c2.2 0 2.2-2 4.5-2S9.8 20 12 20s2.2-2 4.5-2S18.8 20 21 20"/><path d="M12 3v8M12 3l4 5h-4"/></svg>
+      Tidewatch
+    </span>
+    <nav aria-label="Primary">
+      <a href="#" aria-current="page">Today</a>
+      <a href="#">Berth chart</a>
+      <a href="#">Bookings</a>
+      <a href="#">Accounts</a>
+    </nav>
+    <span class="who">Harbour Point &middot; M. Okafor</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="head">
+    <h1>Today at Harbour Point</h1>
+    <p class="date mono">Thursday 14 August &middot; high water 12:48</p>
+    <dl class="summary" aria-label="Today in numbers">
+      <div><dt>arriving</dt><dd>4</dd></div>
+      <div><dt>leaving</dt><dd>3</dd></div>
+      <div><dt>berths occupied</dt><dd>38 / 48</dd></div>
+      <div class="warn"><dt>accounts overdue</dt><dd>3</dd></div>
+    </dl>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="sheet-h">
+      <div class="panel-h">
+        <h2 id="sheet-h">Day sheet</h2>
+        <span class="hint">In the order you will meet them</span>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="sheet-h">
+        <table>
+          <caption>Arrivals and departures today, by time</caption>
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Vessel</th><th scope="col">Berth</th><th scope="col">Movement</th><th scope="col" class="num">Length</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">09:15</td><td class="vessel">Petrel<small>Seasonal holder</small></td><td class="mono">B4</td><td><span class="tag tag--out">Leaving</span></td><td class="num">9.4 m</td><td>Back Sunday</td></tr>
+            <tr><td class="mono">10:30</td><td class="vessel">Skylark<small>Visitor, 2 nights</small></td><td class="mono">A6</td><td><span class="tag tag--in">Arriving</span></td><td class="num">11.2 m</td><td>Needs shore power</td></tr>
+            <tr><td class="mono">11:00</td><td class="vessel">Marlin II<small>Visitor, 1 night</small></td><td class="mono">B2</td><td><span class="tag tag--in">Arriving</span></td><td class="num">8.8 m</td><td>&mdash;</td></tr>
+            <tr><td class="mono">12:20</td><td class="vessel">Dunlin<small>Seasonal holder</small></td><td class="mono">A5</td><td><span class="tag tag--late">Leaving, owes fee</span></td><td class="num">10.1 m</td><td>Settle before departure</td></tr>
+            <tr><td class="mono">14:10</td><td class="vessel">Wren<small>Visitor, 3 nights</small></td><td class="mono">A3</td><td><span class="tag tag--in">Arriving</span></td><td class="num">7.6 m</td><td>Fuel dock first</td></tr>
+            <tr><td class="mono">15:30</td><td class="vessel">Kittiwake<small>Visitor</small></td><td class="mono">C5</td><td><span class="tag tag--out">Leaving</span></td><td class="num">12.0 m</td><td>&mdash;</td></tr>
+            <tr><td class="mono">16:45</td><td class="vessel">Eider<small>Visitor, 4 nights</small></td><td class="mono">C6</td><td><span class="tag tag--in">Arriving</span></td><td class="num">9.9 m</td><td>Late, tide permitting</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Sample data for illustration. Boat names and marina are fictional.</p>
+    </section>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="owed-h">
+        <div class="panel-h">
+          <h2 id="owed-h">Overdue accounts</h2>
+          <span class="hint">Oldest first</span>
+        </div>
+        <ul class="owed">
+          <li><span class="who-b">Dunlin &middot; A5</span><span class="amt">&pound;1,260</span><span class="detail">Seasonal fee, 14 days late</span><button class="btn act" type="button" data-remind>Send reminder</button></li>
+          <li><span class="who-b">Plover &middot; C4</span><span class="amt">&pound;540</span><span class="detail">Nightly rate + electricity, 6 days late</span><button class="btn act" type="button" data-remind>Send reminder</button></li>
+          <li><span class="who-b">Gannet &middot; B6</span><span class="amt">&pound;215</span><span class="detail">Fuel account, 3 days late</span><button class="btn act" type="button" data-remind>Send reminder</button></li>
+        </ul>
+        <p class="owed-total"><span>Total overdue</span><span class="num">&pound;2,015</span></p>
+        <p class="live" role="status" aria-live="polite" id="live"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="occ-h">
+        <div class="panel-h">
+          <h2 id="occ-h">Occupancy by pier</h2>
+          <span class="hint">Right now</span>
+        </div>
+        <div class="occ">
+          <p class="occ-total"><span class="big">79%</span><span>38 of 48 berths occupied</span></p>
+          <div class="pier"><span>Pier A</span><span class="meter" role="img" aria-label="Pier A, 11 of 16 occupied"><span style="inline-size:69%"></span></span><span class="n num">11 / 16</span></div>
+          <div class="pier"><span>Pier B</span><span class="meter" role="img" aria-label="Pier B, 14 of 16 occupied"><span style="inline-size:88%"></span></span><span class="n num">14 / 16</span></div>
+          <div class="pier"><span>Pier C</span><span class="meter" role="img" aria-label="Pier C, 13 of 16 occupied"><span style="inline-size:81%"></span></span><span class="n num">13 / 16</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+document.querySelectorAll('[data-remind]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var name = b.closest('li').querySelector('.who-b').textContent;
+    b.textContent = 'Reminder sent';
+    b.disabled = true;
+    document.getElementById('live').textContent = 'Reminder sent to ' + name;
+  });
+});
+</script>
+</body>
+</html>

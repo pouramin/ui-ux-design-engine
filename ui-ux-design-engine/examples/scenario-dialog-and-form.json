@@ -1,0 +1,7 @@
+[{"action":"checkDialog","selector":"[data-open-dialog=new-sample]"},
+ {"action":"click","selector":"#t-settings"},{"action":"click","selector":"button[type=submit]"},
+ {"action":"expectFocusInside","selector":".error-summary"},{"action":"expectVisible","selector":"#pname-error"},
+ {"action":"screenshot","name":"form-errors"},
+ {"action":"fill","selector":"#pname","value":"Dune survey"},{"action":"fill","selector":"#email","value":"lab@uni.edu"},
+ {"action":"click","selector":"button[type=submit]"},{"action":"expectText","selector":".toast","text":"Settings saved"},
+ {"action":"screenshot","name":"saved"}]

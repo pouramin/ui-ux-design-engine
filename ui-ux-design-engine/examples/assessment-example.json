@@ -1,0 +1,160 @@
+{
+  "assessor": "agent - visual review of rendered screenshots (worked example)",
+  "basis": "rendered-screenshots",
+  "evidence_base": [
+    "/tmp/poor/index-html-1280-light.png",
+    "/tmp/poor/index-html-375-light.png"
+  ],
+  "criteria": [
+    {
+      "id": "visual-identity",
+      "rating": 1,
+      "evidence": "Indigo-violet gradient hero, glass cards and emoji icons; nothing ties the page to a logistics-analytics product.",
+      "findings": [
+        {
+          "severity": "major",
+          "issue": "No product-specific visual language",
+          "recommendation": "Define a direction board (references/art-direction.md); derive accent from brand.",
+          "evidence": "index-html-1280-light.png, whole page"
+        }
+      ]
+    },
+    {
+      "id": "originality",
+      "rating": 1,
+      "evidence": "Centred hero + gradient text + three identical glass feature cards + logo strip: the template stack. Swap test fails.",
+      "findings": [
+        {
+          "severity": "major",
+          "issue": "Template composition",
+          "recommendation": "Hero built around a real product view; vary section layouts.",
+          "evidence": "hero and features sections"
+        }
+      ]
+    },
+    {
+      "id": "typography",
+      "rating": 1,
+      "evidence": "17 distinct sizes (audit DS02) with no scale; 15.5px body; badges at 11px.",
+      "findings": [
+        {
+          "severity": "major",
+          "issue": "No type scale",
+          "recommendation": "1.25 scale from 16px with 5 named roles.",
+          "evidence": "audit.json DS02; features section"
+        }
+      ]
+    },
+    {
+      "id": "color-harmony",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "composition",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "visual-hierarchy",
+      "rating": 1,
+      "evidence": "At 1280px the CTA is the fourth most prominent element after the gradient, glowing badges and emoji row.",
+      "findings": [
+        {
+          "severity": "major",
+          "issue": "Primary action does not lead",
+          "recommendation": "Flat background, one primary CTA, remove decorative badges.",
+          "evidence": "index-html-1280-light.png, hero"
+        }
+      ]
+    },
+    {
+      "id": "spacing-consistency",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "component-consistency",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "information-architecture",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "usability",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "interaction-quality",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "responsiveness",
+      "rating": 2,
+      "evidence": "Horizontal overflow at 320px from fixed-width cards; text below 12px at all widths.",
+      "findings": [
+        {
+          "severity": "major",
+          "issue": "Overflow at 320px",
+          "recommendation": "Intrinsic grid with minmax(min(16rem,100%),1fr).",
+          "evidence": "resp.json horizontal-overflow"
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "rating": 1,
+      "evidence": "Focus outlines removed (A11Y05); body text 2.54:1; motion without reduced-motion support.",
+      "findings": [
+        {
+          "severity": "critical",
+          "issue": "No visible focus indicator",
+          "recommendation": ":focus-visible ring token, >=3:1.",
+          "evidence": "index.html:32"
+        }
+      ]
+    },
+    {
+      "id": "localization",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "visual-assets",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "functional-completeness",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "performance",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    },
+    {
+      "id": "polish",
+      "rating": null,
+      "evidence": "",
+      "findings": []
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>تکمیل خرید - چای ساحل</title>
+<style>
+@font-face { font-family: "Vazirmatn"; src: url("@@VAZIRMATN@@") format("woff2"); font-weight: 100 900; font-display: swap; }
+/*@@TOKENS@@*/
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg-canvas); color: var(--color-text-primary); font-family: var(--font-family-sans); font-size: var(--font-size-base); line-height: 1.8; letter-spacing: 0; }
+:lang(fa) { letter-spacing: 0; font-style: normal; }
+h1, h2, p, ul, fieldset, legend { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { line-height: 1.45; }
+:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+.skip { position: absolute; inset-inline-start: var(--space-4); inset-block-start: -4rem; background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: var(--space-3) var(--space-4); z-index: 10; }
+.skip:focus { inset-block-start: var(--space-4); }
+.ltr { direction: ltr; text-align: end; unicode-bidi: isolate; }
+
+.top { background: var(--color-bg-surface); border-block-end: 1px solid var(--color-border-default); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); max-inline-size: 66rem; margin-inline: auto; padding: var(--space-3) var(--space-5); min-block-size: 4rem; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--font-weight-700); font-size: var(--font-size-xl); color: var(--color-text-primary); text-decoration: none; }
+.brand svg { inline-size: 1.75rem; block-size: 1.75rem; color: var(--color-accent-default); }
+.secure { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+
+.steps { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); max-inline-size: 66rem; margin-inline: auto; padding: var(--space-4) var(--space-5) 0; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.steps [aria-current="step"] { color: var(--color-text-primary); font-weight: var(--font-weight-700); }
+
+main { max-inline-size: 66rem; margin-inline: auto; padding: var(--space-5); display: grid; gap: var(--space-6); align-items: start; }
+@media (min-width: 60rem) { main { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-8); } .aside { position: sticky; inset-block-start: var(--space-5); } }
+h1 { font-size: var(--font-size-2xl); font-weight: var(--font-weight-700); grid-column: 1 / -1; }
+
+form { display: grid; gap: var(--space-6); }
+fieldset { border: 0; padding: 0; display: grid; gap: var(--space-4); min-inline-size: 0; }
+legend { font-size: var(--font-size-lg); font-weight: var(--font-weight-700); padding: var(--space-5) 0 0; margin-block-end: var(--space-3); inline-size: 100%; border-block-start: 1px solid var(--color-border-default); }
+.row { display: grid; gap: var(--space-4); }
+@media (min-width: 36rem) { .row--2 { grid-template-columns: 1fr 1fr; } .row--3 { grid-template-columns: 2fr 3fr; } }
+.field { display: grid; gap: var(--space-1); min-inline-size: 0; }
+.field label { font-weight: var(--font-weight-600); }
+.field .hint { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.field input, .field select, .field textarea { inline-size: 100%; min-block-size: var(--size-target-comfortable); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-control); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-text-primary); font: inherit; line-height: 1.6; }
+.field textarea { min-block-size: 6rem; resize: vertical; }
+.field input[dir="ltr"] { text-align: end; }
+.field [aria-invalid="true"] { border-color: var(--color-status-danger-solid); border-width: 2px; }
+.err { display: none; color: var(--color-status-danger-fg); font-size: var(--font-size-sm); font-weight: var(--font-weight-600); }
+.err::before { content: "\26A0\FE0E "; }
+[aria-invalid="true"] ~ .err { display: block; }
+
+.choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-control); border-radius: var(--radius-md); background: var(--color-bg-surface); cursor: pointer; min-block-size: var(--size-target-comfortable); }
+.choice input { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--color-accent-default); margin: 0; }
+.choice:has(input:checked) { border-color: var(--color-accent-default); box-shadow: inset 0 0 0 1px var(--color-accent-default); background: var(--color-accent-subtle); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+.choice .t { font-weight: var(--font-weight-600); display: block; }
+.choice .d { font-size: var(--font-size-sm); color: var(--color-text-secondary); display: block; }
+.choice:has(input:checked) .d { color: var(--color-accent-subtle-fg); }
+.choice .p { font-weight: var(--font-weight-600); white-space: nowrap; }
+.choices { display: grid; gap: var(--space-2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.25rem; padding-inline: var(--space-8); background: var(--color-accent-default); color: var(--color-text-on-accent); border: 0; border-radius: var(--radius-md); font: inherit; font-weight: var(--font-weight-700); font-size: var(--font-size-lg); cursor: pointer; inline-size: 100%; }
+.btn:hover { background: var(--color-accent-hover); }
+.btn:active { background: var(--color-accent-active); }
+
+.paybar { display: flex; justify-content: space-between; align-items: baseline; margin-block-end: var(--space-3); font-size: var(--font-size-lg); }
+.errsum { display: none; padding: var(--space-4); border: 2px solid var(--color-status-danger-solid); border-radius: var(--radius-md); background: var(--color-status-danger-bg); color: var(--color-status-danger-fg); }
+.errsum.show { display: block; }
+.errsum h2 { font-size: var(--font-size-base); font-weight: var(--font-weight-700); margin-block-end: var(--space-2); }
+.errsum a { color: inherit; font-weight: var(--font-weight-600); }
+.errsum ul { padding-inline-start: var(--space-5); list-style: disc; }
+
+.aside { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-5); display: grid; gap: var(--space-4); }
+.aside h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-700); }
+.line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding-block: var(--space-3); border-block-end: 1px solid var(--color-border-subtle); }
+.swatch { border: 1px solid var(--color-border-strong); inline-size: 3.5rem; block-size: 3.5rem; border-radius: var(--radius-md); display: grid; place-items: center; font-weight: var(--font-weight-700); font-size: var(--font-size-sm); }
+.swatch--black { background: var(--color-neutral-900); color: var(--color-neutral-50); }
+.swatch--green { background: var(--color-brand-100); color: var(--color-brand-800); border-color: var(--color-brand-300); }
+.line .n { font-weight: var(--font-weight-600); }
+.line .m { color: var(--color-text-secondary); font-size: var(--font-size-sm); display: block; }
+.sum { display: grid; gap: var(--space-2); }
+.sum div { display: flex; justify-content: space-between; gap: var(--space-4); }
+.sum .grand { padding-block-start: var(--space-3); border-block-start: 1px solid var(--color-border-strong); font-size: var(--font-size-xl); font-weight: var(--font-weight-700); }
+.assure { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.done { display: none; padding: var(--space-4); border: 2px solid var(--color-status-success-solid); border-radius: var(--radius-md); background: var(--color-status-success-bg); color: var(--color-status-success-fg); font-weight: var(--font-weight-600); }
+.done.show { display: block; }
+.live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" aria-label="چای ساحل، صفحه اصلی">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h13v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3Z"/><path d="M17 12h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg>
+      چای ساحل
+    </a>
+    <span class="secure">پرداخت امن از طریق درگاه بانکی</span>
+  </div>
+</header>
+<ol class="steps" aria-label="مراحل خرید" style="list-style:none;margin-block:0">
+  <li>۱. سبد خرید</li>
+  <li aria-current="step">۲. آدرس و پرداخت</li>
+  <li>۳. پایان سفارش</li>
+</ol>
+
+<main id="main">
+  <h1>تکمیل خرید</h1>
+
+  <form id="f" novalidate aria-labelledby="f-h">
+    <h2 id="f-h" class="live">اطلاعات سفارش</h2>
+    <div class="errsum" id="errsum" role="alert" tabindex="-1">
+      <h2>لطفاً این موارد را اصلاح کنید:</h2>
+      <ul id="errlist"></ul>
+    </div>
+
+    <fieldset>
+      <legend>آدرس تحویل</legend>
+      <div class="row row--2">
+        <div class="field"><label for="fn">نام</label><input id="fn" name="fn" autocomplete="given-name" required><span class="err" id="fn-e">نام را وارد کنید.</span></div>
+        <div class="field"><label for="ln">نام خانوادگی</label><input id="ln" name="ln" autocomplete="family-name" required><span class="err" id="ln-e">نام خانوادگی را وارد کنید.</span></div>
+      </div>
+      <div class="field">
+        <label for="mob">شماره موبایل</label>
+        <input id="mob" name="mob" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel-national" placeholder="09123456789" required aria-describedby="mob-h mob-e">
+        <span class="hint" id="mob-h">برای هماهنگی با پیک یا پست، ۱۱ رقم با صفر اول.</span>
+        <span class="err" id="mob-e">شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.</span>
+      </div>
+      <div class="row row--2">
+        <div class="field"><label for="prov">استان</label>
+          <select id="prov" name="prov" autocomplete="address-level1"><option>تهران</option><option>گیلان</option><option>مازندران</option><option>اصفهان</option><option>فارس</option></select></div>
+        <div class="field"><label for="city">شهر</label><input id="city" name="city" autocomplete="address-level2" required><span class="err" id="city-e">شهر را وارد کنید.</span></div>
+      </div>
+      <div class="field"><label for="addr">نشانی کامل</label><textarea id="addr" name="addr" autocomplete="street-address" required aria-describedby="addr-h addr-e"></textarea><span class="hint" id="addr-h">خیابان، کوچه، پلاک و واحد.</span><span class="err" id="addr-e">نشانی را وارد کنید.</span></div>
+      <div class="field"><label for="zip">کد پستی</label><input id="zip" name="zip" inputmode="numeric" dir="ltr" autocomplete="postal-code" placeholder="1234567890" required aria-describedby="zip-e"><span class="err" id="zip-e">کد پستی باید ۱۰ رقم باشد.</span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>روش ارسال</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="ship" value="65000" checked><span><span class="t">پست پیشتاز</span><span class="d">تحویل ۳ تا ۵ روز کاری، به سراسر کشور</span></span><span class="p">۶۵٬۰۰۰ تومان</span></label>
+        <label class="choice"><input type="radio" name="ship" value="90000"><span><span class="t">پیک موتوری</span><span class="d">همان روز، فقط داخل تهران (سفارش تا ساعت ۱۴)</span></span><span class="p">۹۰٬۰۰۰ تومان</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>روش پرداخت</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="pay" value="online" checked><span><span class="t">پرداخت آنلاین</span><span class="d">انتقال به درگاه بانکی، همین حالا</span></span><span class="p"></span></label>
+        <label class="choice"><input type="radio" name="pay" value="cod"><span><span class="t">پرداخت در محل</span><span class="d">هنگام تحویل، فقط برای پیک موتوری در تهران</span></span><span class="p"></span></label>
+      </div>
+    </fieldset>
+
+    <div>
+      <p class="paybar"><span>مبلغ قابل پرداخت</span><strong id="btn-total"></strong></p>
+      <button class="btn" type="submit">ثبت سفارش و پرداخت</button>
+    </div>
+    <p class="done" id="done" role="status">نمونه نمایشی: فرم معتبر است. در محصول واقعی اینجا به درگاه پرداخت منتقل می‌شوید.</p>
+  </form>
+
+  <aside class="aside" aria-labelledby="sum-h">
+    <h2 id="sum-h">خلاصه سفارش</h2>
+    <ul>
+      <li class="line"><span class="swatch swatch--black" aria-hidden="true">سیاه</span><span><span class="n">چای سیاه لاهیجان</span><span class="m">بسته ۲۵۰ گرمی، تعداد: ۲</span></span><span class="n">۴۸۰٬۰۰۰ تومان</span></li>
+      <li class="line"><span class="swatch swatch--green" aria-hidden="true">سبز</span><span><span class="n">چای سبز بهاره</span><span class="m">بسته ۱۰۰ گرمی، تعداد: ۱</span></span><span class="n">۲۴۵٬۰۰۰ تومان</span></li>
+    </ul>
+    <div class="sum">
+      <div><span>جمع کالاها</span><span>۷۲۵٬۰۰۰ تومان</span></div>
+      <div><span>هزینه ارسال</span><span id="ship-cost">۶۵٬۰۰۰ تومان</span></div>
+      <div class="grand"><span>مبلغ قابل پرداخت</span><span id="grand">۷۹۰٬۰۰۰ تومان</span></div>
+    </div>
+    <p class="assure">نمونه نمایشی با داده‌های ساختگی. قیمت‌ها و محصولات واقعی نیستند.</p>
+  </aside>
+</main>
+
+<script>
+(function () {
+  var fa = '۰۱۲۳۴۵۶۷۸۹';
+  function toFa(n) { return String(n).replace(/\d/g, function (d) { return fa[d]; }).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'); }
+  function toFaDigits(n) { return String(n).replace(/\d/g, function (d) { return fa[d]; }); }
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',').replace(/\d|,/g, function (c) { return c === ',' ? '٬' : fa[c]; }) + ' تومان'; }
+  function fromFa(s) { return s.replace(/[۰-۹]/g, function (d) { return fa.indexOf(d); }).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
+  var goods = 725000;
+  function update() {
+    var ship = +document.querySelector('input[name=ship]:checked').value;
+    document.getElementById('ship-cost').textContent = money(ship);
+    document.getElementById('grand').textContent = money(goods + ship);
+    document.getElementById('btn-total').textContent = money(goods + ship);
+  }
+  document.querySelectorAll('input[name=ship]').forEach(function (r) { r.addEventListener('change', update); });
+  update();
+
+  var rules = [
+    ['fn', function (v) { return v.trim().length > 0; }, 'نام'],
+    ['ln', function (v) { return v.trim().length > 0; }, 'نام خانوادگی'],
+    ['mob', function (v) { return /^09\d{9}$/.test(fromFa(v.trim())); }, 'شماره موبایل'],
+    ['city', function (v) { return v.trim().length > 0; }, 'شهر'],
+    ['addr', function (v) { return v.trim().length > 0; }, 'نشانی کامل'],
+    ['zip', function (v) { return /^\d{10}$/.test(fromFa(v.trim())); }, 'کد پستی']
+  ];
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = [], list = document.getElementById('errlist');
+    list.innerHTML = '';
+    rules.forEach(function (r) {
+      var el = document.getElementById(r[0]);
+      var ok = r[1](el.value);
+      if (ok) { el.removeAttribute('aria-invalid'); } else {
+        el.setAttribute('aria-invalid', 'true'); bad.push(r);
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + r[0]; a.textContent = document.getElementById(r[0] + '-e').textContent;
+        a.addEventListener('click', function (ev) { ev.preventDefault(); el.focus(); });
+        li.appendChild(a); list.appendChild(li);
+      }
+    });
+    var box = document.getElementById('errsum'), done = document.getElementById('done');
+    done.classList.remove('show');
+    if (bad.length) { box.classList.add('show'); box.focus(); } else { box.classList.remove('show'); done.classList.add('show'); }
+  });
+})();
+</script>
+</body>
+</html>

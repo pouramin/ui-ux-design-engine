@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سفارش‌ها</title>
+<!-- Test fixture with deliberate RTL / Persian defects:
+     no dir="rtl" on <html>, physical CSS, letter-spacing on Persian, Arabic yeh/kaf,
+     mixed digit systems, no Persian font, unmirrored arrows, LTR fields without dir="ltr", missing ZWNJ. -->
+<style>
+  body { margin: 0; font-family: Georgia, serif; text-align: right; }
+  .bar { display: flex; padding-left: 24px; padding-right: 8px; border-bottom: 1px solid #ccc; }
+  .bar .logo { margin-right: auto; font-weight: bold; }
+  h1 { letter-spacing: 2px; font-size: 26px; margin-left: 32px; }
+  .card { float: left; width: 46%; margin-right: 4%; border-left: 4px solid #a40; padding-left: 12px; text-align: left; }
+  .back { position: relative; left: 0; }
+  .tiny { font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="bar"><span class="logo">فروشگاه</span><a href="#">سفارش‌ها</a></div>
+<h1>سفارش هاي شما</h1>
+<div class="card">
+  <p>شماره سفارش: ۱۲3۴ — تاریخ ٤ آذر ۱۴۰۵</p>
+  <p>مبلغ: 2,400,000 تومان و ۱۲۵ هزار ريال</p>
+  <p class="tiny">این سفارش ظرف دو روز کاري ارسال مي شود و پیگیری آن از طریق پیامک ممکن است. لطفا شماره همراه خود را بررسی کنید تا پیامک ارسال را دریافت کنید.</p>
+  <a class="back" href="#"><span class="icon arrow-left" aria-hidden="true">&#8592;</span> بازگشت</a>
+</div>
+<form>
+  <label for="em">ایمیل</label> <input id="em" type="email" name="email">
+  <label for="ph">تلفن</label> <input id="ph" type="tel" name="phone">
+</form>
+</body>
+</html>

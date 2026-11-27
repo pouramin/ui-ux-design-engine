@@ -1,0 +1,64 @@
+{
+ "tool": "check_interactions",
+ "target": "01-landing\\with-skill\\index.html",
+ "viewport": "1280x800",
+ "focusWalk": {
+  "tabbable": 13,
+  "visited": 13,
+  "sequence": [
+   "html > body > a.skip",
+   "html > body > header.top > div.wrap > a.brand",
+   "body > header.top > div.wrap > nav.nav > a:nth-of-type(1)",
+   "body > header.top > div.wrap > nav.nav > a:nth-of-type(2)",
+   "body > header.top > div.wrap > nav.nav > a:nth-of-type(3)",
+   "body > header.top > div.wrap > nav.nav > a.btn:nth-of-type(4)",
+   "section.hero:nth-of-type(1) > div.wrap.hero-grid > div > div.actions > a.btn:nth-of-type(1)",
+   "section.hero:nth-of-type(1) > div.wrap.hero-grid > div > div.actions > a.link-quiet:nth-of-type(2)",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(1) > summary",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(2) > summary",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(3) > summary",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(4) > summary",
+   "#book > div.wrap > a.btn"
+  ]
+ },
+ "hoverTested": 13,
+ "links": null,
+ "scenarioSteps": 0,
+ "screenshots": [],
+ "findings": [
+  {
+   "id": "no-hover-feedback",
+   "severity": "info",
+   "title": "No hover feedback",
+   "viewport": "1280x800",
+   "message": "4/13 sampled controls do not change on hover.",
+   "recommendation": "Give controls a hover state (background, underline, colour) distinct from focus and pressed states.",
+   "count": 4,
+   "evidence": [
+    {
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(1) > summary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(2) > summary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(3) > summary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(4) > summary",
+     "detail": "cursor:pointer"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 1
+ },
+ "note": "Automated keyboard walk approximates real use. Complete primary tasks by keyboard and with a screen reader before sign-off."
+}

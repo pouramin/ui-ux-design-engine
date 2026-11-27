@@ -1,0 +1,26 @@
+{
+ "audit_design": {
+  "by_severity": {},
+  "total": 0,
+  "ids": {}
+ },
+ "check_responsive": {
+  "by_severity": {},
+  "total": 0,
+  "ids": {}
+ },
+ "check_accessibility": {
+  "by_severity": {},
+  "total": 0,
+  "ids": {}
+ },
+ "check_interactions": {
+  "by_severity": {
+   "info": 1
+  },
+  "total": 1,
+  "ids": {
+   "no-hover-feedback": 1
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "tool": "check_interactions",
+ "target": "01-landing\\without-skill\\index.html",
+ "viewport": "1280x800",
+ "focusWalk": {
+  "tabbable": 10,
+  "visited": 10,
+  "sequence": [
+   "div.container > nav > ul > li:nth-of-type(1) > a",
+   "div.container > nav > ul > li:nth-of-type(2) > a",
+   "div.container > nav > ul > li:nth-of-type(3) > a",
+   "html > body > div.container > nav > a.btn",
+   "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn:nth-of-type(1)",
+   "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn.btn-outline:nth-of-type(2)",
+   "#pricing > div.container > div.grid > div.card.plan:nth-of-type(1) > a.btn.btn-outline",
+   "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2) > a.btn",
+   "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
+   "html > body > section.cta:nth-of-type(5) > div.container > a.btn"
+  ]
+ },
+ "hoverTested": 10,
+ "links": null,
+ "scenarioSteps": 0,
+ "screenshots": [],
+ "findings": [
+  {
+   "id": "no-hover-feedback",
+   "severity": "info",
+   "title": "No hover feedback",
+   "viewport": "1280x800",
+   "message": "10/10 sampled controls do not change on hover.",
+   "recommendation": "Give controls a hover state (background, underline, colour) distinct from focus and pressed states.",
+   "count": 10,
+   "evidence": [
+    {
+     "selector": "div.container > nav > ul > li:nth-of-type(1) > a",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "div.container > nav > ul > li:nth-of-type(2) > a",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "div.container > nav > ul > li:nth-of-type(3) > a",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "html > body > div.container > nav > a.btn",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn:nth-of-type(1)",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn.btn-outline:nth-of-type(2)",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(1) > a.btn.btn-outline",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2) > a.btn",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "html > body > section.cta:nth-of-type(5) > div.container > a.btn",
+     "detail": "cursor:pointer"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 1
+ },
+ "note": "Automated keyboard walk approximates real use. Complete primary tasks by keyboard and with a screen reader before sign-off."
+}
