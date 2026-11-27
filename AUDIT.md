@@ -57,7 +57,7 @@ Severity is my estimate of the cost to a user, not a tool-reported value.
 | 10 | **Claims not reproducible from the repo.** `VALIDATION_REPORT` describes a Linux run with specific versions; nothing in the repo lets a reader confirm it, and CI did not exist. | Added a Windows section and a Linux+Windows CI workflow. | Low |
 | 11 | **Non-ASCII/Latin-first defaults.** Presets and docs default to Latin type stacks and `python3 scripts/...` examples; fonts in non-Persian templates fall back to system fonts unless self-hosted (acknowledged in the report). | Landing page here rendered Georgia, not Newsreader. | Low |
 | 12 | **Opinionated style catalogue can itself become a template.** 15 presets / 16 styles are starting points, but a model that picks the first matching preset repeatedly will converge. | Judgement, not measured. | Low |
-| 13 | **Placeholders left in metadata.** `author` and the LICENSE holder are "ui-ux-design-engine contributors". | `SKILL.md`, `LICENSE`. | Cosmetic; set your name before publishing. |
+| 13 | **Placeholder author/licence holder** ("ui-ux-design-engine contributors"). | Set to the repository owner (pouramin) in v1.0.2. | Resolved |
 
 ## What was not tested
 
