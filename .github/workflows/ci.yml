@@ -27,7 +27,18 @@ jobs:
         run: |
           npm install --no-save typescript@5 @types/node@22
           npx tsc -p .
-      - run: npm test
+      - name: Test
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test.log
+      - name: Show the end of the test log as an annotation on failure
+        if: failure()
+        shell: bash
+        run: |
+          msg=$(tail -c 3500 test.log | sed -e 's/%/%25/g' -e ':a;N;$!ba;s///g;s/
+/%0A/g')
+          echo "::error title=npm test failed::${msg}"
   showcase:
     # Re-measures the with-skill showcase pages: no critical/major findings allowed.
     runs-on: ubuntu-latest
