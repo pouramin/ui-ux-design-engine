@@ -74,7 +74,9 @@ function prepare() {
     if (!U.visible(el) || el.closest(native) || el.matches(native)) continue;
     const cs = getComputedStyle(el);
     const parentPointer = el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer';
+    // @ts-ignore DOM narrowing inside page.evaluate
     if ((cs.cursor === 'pointer' && !parentPointer) || el.onclick || el.hasAttribute('onclick')) {
+      // @ts-ignore DOM narrowing inside page.evaluate
       if (!el.hasAttribute('role') || el.getAttribute('tabindex') === null) pointerOnly.push({ selector: U.selector(el), detail: `<${el.localName}> cursor:${cs.cursor}${el.onclick || el.hasAttribute('onclick') ? ' onclick' : ''} "${U.text(el).slice(0, 30)}"` });
     }
   }
@@ -110,6 +112,7 @@ function inspectFocus() {
     }
   }
   const dialog = !!document.querySelector('dialog[open], [role=dialog][aria-modal=true], [role=alertdialog]');
+  // @ts-ignore DOM narrowing inside page.evaluate
   return { selector: U.selector(el), idx: el.getAttribute('data-uiux-idx'), tag: el.localName, type: el.type || '', y: r.top + scrollY, x: r.left, w: r.width,
     rtl: getComputedStyle(el).direction === 'rtl',
     visible: vis, changed, indicator: changed.length > 0 || visibleOutline || shadow, covered, coveredBy, inDialog: dialog,
@@ -123,6 +126,7 @@ async function focusWalk(page, maxTabs, findings, vp) {
   const noIndicator = []; const hidden = []; const obscured = []; const partial = [];
   let stuck = 0; let last = null; let trap = null;
   const n = Math.min(maxTabs, info.tabbable + 5);
+  // @ts-ignore DOM narrowing inside page.evaluate
   await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0, 0); });
   for (let i = 0; i < n; i++) {
     await page.keyboard.press('Tab');
@@ -314,6 +318,7 @@ async function main() {
           const raw = a.getAttribute('href');
           if (/^(mailto|tel|javascript):/i.test(raw)) continue;
           if (raw.startsWith('#') && raw.length > 1) { if (!document.getElementById(decodeURIComponent(raw.slice(1)))) out.anchors.push(raw); continue; }
+          // @ts-ignore DOM narrowing inside page.evaluate
           const u = new URL(a.href, location.href);
           if (u.origin === origin) { u.hash = ''; out.pages.add(u.href); }
         }

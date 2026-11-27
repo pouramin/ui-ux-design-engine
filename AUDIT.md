@@ -34,7 +34,7 @@ out of the way) on a one-line CSS fix unless you scale the gates down yourself.
 6. **Token generator is contrast-measured.** Colour roles are chosen by measurement, in
    light and dark, with a report; 62/62 pairs passed for every preset tried.
 7. **No network, no telemetry, stdlib-only Python**, MIT, tests for everything shipped
-   (160 tests, all green on Windows after the fixes below; the included CI workflow has not been run yet).
+   (161 tests, all green on Windows after the fixes below; the included CI workflow has not been run yet).
 8. **Workflow fits a real agent loop**: brief -> direction board -> tokens -> build -> render ->
    look -> measure -> fix. Every with-skill page here went through at least two fix iterations
    driven by it.
@@ -53,7 +53,7 @@ Severity is my estimate of the cost to a user, not a tool-reported value.
 | 6 | **Redundant / degenerate tokens.** `text.tertiary` equals `text.secondary`; editorial `elevation-1..4` are identical (`0 0 0 0`). | `tokens.css` of the editorial preset. | Low |
 | 7 | **Tools cannot see taste or layout feel.** Several visible defects passed all tools and were found only by looking: big gap under fieldset legends, a 3-line wrapped CTA on mobile, an invisible black swatch in dark mode, an orphaned 6th grid cell. | Fixed here after reading screenshots. Confirms the skill's own rule 4, and means the loop depends on the agent really viewing images. | Low (by design) |
 | 8 | **Windows portability bugs in v1.0.0.** (a) `audit_design.py` and `generate_report.py` crashed with `ValueError` when file and cwd are on different drives; (b) `npm run test:py` hard-coded `python3`, which on many Windows machines is absent or a different interpreter without pytest; (c) docs only show `python3`. | Reproduced: 1 pytest failure. Fixed in this package (see changelog). | Was High on Windows, now fixed |
-| 9 | **One intermittent browser test failure** (`interactions: mobile-responsive`, no JSON output) in 1 of 3 full runs; 4/4 isolated reruns passed. Not root-caused; a retry was added for transient browser-launch failures (exit 3), but the failing run's exit code was never captured, so the retry may not cover it. | Test log. | Low |
+| 9 | **Intermittent browser-tool failures** (~1 in 3 full runs here; different tests each time, always within ~1.5 s). Root cause found in v1.0.3: the static server's random port could be one Chromium blocks (`ERR_UNSAFE_PORT`, port 5061 captured). Fixed with a port retry and a test. | Captured error in the test log; the first failure's error was not captured, so attributing it to the same cause is likely but unproven. | Was Medium for users; fixed |
 | 10 | **Claims not reproducible from the repo.** `VALIDATION_REPORT` describes a Linux run with specific versions; nothing in the repo lets a reader confirm it, and CI did not exist. | Added a Windows section and a Linux+Windows CI workflow. | Low |
 | 11 | **Non-ASCII/Latin-first defaults.** Presets and docs default to Latin type stacks and `python3 scripts/...` examples; fonts in non-Persian templates fall back to system fonts unless self-hosted (acknowledged in the report). | Landing page here rendered Georgia, not Newsreader. | Low |
 | 12 | **Opinionated style catalogue can itself become a template.** 15 presets / 16 styles are starting points, but a model that picks the first matching preset repeatedly will converge. | Judgement, not measured. | Low |

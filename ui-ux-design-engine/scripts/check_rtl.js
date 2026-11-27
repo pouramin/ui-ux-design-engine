@@ -165,6 +165,7 @@ function analyse() {
   if (dir === 'rtl') {
     for (const inp of document.querySelectorAll('input[type=email], input[type=url], input[type=tel], input[type=number], input[name*=email i], input[name*=phone i], input[name*=card i]')) {
       if (!U.visible(inp)) continue;
+      // @ts-ignore DOM narrowing inside page.evaluate
       if (getComputedStyle(inp).direction === 'rtl' && inp.getAttribute('dir') !== 'auto') push('ltr-field-direction', { selector: U.selector(inp), detail: `type=${inp.type}` });
     }
     // ---- direction-sensitive icons

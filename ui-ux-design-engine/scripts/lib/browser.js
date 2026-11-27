@@ -27,8 +27,12 @@ function fail(msg, code = EXIT.USAGE) {
 
 /**
  * Parse CLI arguments. `spec` = { name, summary, usage, options: {key: {type, short, default, desc, multiple}} }
+ * @param {any} spec
+ * @param {string[]} [argv]
+ * @returns {{ values: Record<string, any>, positionals: string[] }}
  */
 function cli(spec, argv = process.argv.slice(2)) {
+  /** @type {any} */
   const options = { help: { type: 'boolean', short: 'h' }, json: { type: 'boolean' }, out: { type: 'string' } };
   for (const [k, v] of Object.entries(spec.options || {})) {
     options[k] = { type: v.type, ...(v.short ? { short: v.short } : {}), ...(v.multiple ? { multiple: true } : {}) };
@@ -65,7 +69,13 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=
   '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',
   '.ttf': 'font/ttf', '.otf': 'font/otf', '.txt': 'text/plain; charset=utf-8', '.map': 'application/json' };
 
-/** Serve `root` on 127.0.0.1:<random>. Resolves to { origin, close }. */
+/** Ports Chromium blocks (net/base/port_util.cc, abridged to those an ephemeral port could hit). */
+const UNSAFE_PORTS = new Set([1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667,
+  6668, 6669, 6679, 6697, 10080, 1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95,
+  101, 102, 103, 104, 109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161, 179, 389, 427, 465, 512, 513,
+  514, 515, 526, 530, 531, 532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995]);
+
+/** Serve `root` on 127.0.0.1:<random safe port>. Resolves to { origin, close }. */
 function serveStatic(root) {
   const base = path.resolve(root);
   const server = http.createServer((req, res) => {
@@ -79,12 +89,20 @@ function serveStatic(root) {
       fs.createReadStream(file).pipe(res);
     } catch (e) { res.writeHead(500); res.end(String(e)); }
   });
+  // Chromium refuses to navigate to "unsafe" ports (ERR_UNSAFE_PORT), e.g. 5060/5061, 6000, 6665-6669.
+  // An OS-assigned random port can land on one, which made rendered checks fail intermittently.
+  // Keep asking the OS for another port until it is not on the list.
   return new Promise((resolve, reject) => {
+    let tries = 0;
     server.on('error', reject);
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
-      resolve({ origin: `http://127.0.0.1:${port}`, close: () => new Promise((r) => server.close(() => r())) });
-    });
+    const attempt = () => {
+      server.listen(0, '127.0.0.1', () => {
+        const { port } = /** @type {import('node:net').AddressInfo} */ (server.address());
+        if (UNSAFE_PORTS.has(port) && tries++ < 50) { server.close(attempt); return; }
+        resolve({ origin: `http://127.0.0.1:${port}`, close: () => new Promise((r) => server.close(() => r())) });
+      });
+    };
+    attempt();
   });
 }
 
@@ -112,6 +130,7 @@ function loadPlaywright() {
   try {
     return require('playwright');
   } catch (e1) {
+    // @ts-ignore optional fallback package, may not be installed
     try { return require('@playwright/test'); } catch (e2) {
       fail('Playwright is not installed. Run `npm install` in the skill directory (installs playwright and axe-core), '
         + 'then `npx playwright install chromium`.', EXIT.ENV);
@@ -148,7 +167,11 @@ function parseViewports(spec) {
   });
 }
 
-/** Create a context+page with diagnostics collection. */
+/**
+ * Create a context+page with diagnostics collection.
+ * @param {any} browser
+ * @param {{viewport?: any, colorScheme?: string, reducedMotion?: string, locale?: string, dsf?: number}} [opts]
+ */
 async function newPage(browser, { viewport, colorScheme = 'light', reducedMotion = 'no-preference', locale, dsf = 1 } = {}) {
   const mobile = viewport && viewport.width < 768;
   const context = await browser.newContext({
@@ -170,6 +193,11 @@ async function newPage(browser, { viewport, colorScheme = 'light', reducedMotion
   return { context, page, diagnostics };
 }
 
+/**
+ * @param {any} page
+ * @param {string} url
+ * @param {{waitFor?: any, delay?: number, timeout?: number}} [opts]
+ */
 async function settle(page, url, { waitFor, delay = 0, timeout = 30000 } = {}) {
   const resp = await page.goto(url, { waitUntil: 'load', timeout });
   try { await page.waitForLoadState('networkidle', { timeout: 3000 }); } catch (_) { /* long-polling apps never idle */ }
@@ -293,6 +321,6 @@ function slug(s) {
   return String(s).replace(/^https?:\/\/[^/]+/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'index';
 }
 
-module.exports = { EXIT, SEVERITIES, DEFAULT_VIEWPORTS, cli, fail, resolveTarget, serveStatic, launch, parseViewports,
+module.exports = { UNSAFE_PORTS, EXIT, SEVERITIES, DEFAULT_VIEWPORTS, cli, fail, resolveTarget, serveStatic, launch, parseViewports,
   newPage, settle, freezeAnimations, setDirection, IN_PAGE_HELPERS, writeJson, countBySeverity, atOrAbove, emit,
   exitFor, humanFindings, run, slug };

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.3 - 2026-11-27
+
+- Added type checking of the JavaScript tools with `tsc --checkJs` (`tsconfig.json`,
+  `types/globals.d.ts`, JSDoc annotations); no build step, runtime unchanged, TypeScript is not a
+  dependency (CI installs it with `--no-save`). 8 lines carry `// @ts-ignore` for DOM narrowing
+  inside `page.evaluate`. The check found one harmless extra argument in `check_responsive.js`
+  (removed).
+- Author and licence holder set to `pouramin`.
+- **Fixed an intermittent failure of every rendered tool.** The built-in static server listened
+  on an OS-assigned random port, which could land on a port Chromium blocks
+  (`net::ERR_UNSAFE_PORT`, e.g. 5060/5061, 6000, 6665-6669). The server now retries until the port
+  is allowed (`scripts/lib/browser.js`); `tests/js/serve.test.js` covers it. This was the cause of
+  the intermittent test failures seen in v1.0.0 and v1.0.2 runs (confirmed for one failure with the
+  captured error; the other earlier failure matched the same symptom but its error was not captured).
+
 ## 1.0.2 - 2026-11-27
 
 Token-cost work (see `AUDIT.md` weakness 1).

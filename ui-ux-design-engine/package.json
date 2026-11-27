@@ -1,6 +1,6 @@
 {
   "name": "ui-ux-design-engine",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Agent Skill: UI/UX design engineering - research, art direction, design tokens, components, responsive, accessibility, Persian/RTL, and screenshot-driven visual refinement.",
   "private": true,
   "license": "MIT",
@@ -11,6 +11,7 @@
     "test": "npm run test:py && npm run test:js",
     "test:js": "node --test --test-concurrency=1 \"tests/js/*.test.js\"",
     "test:py": "node tests/run-pytest.js",
+    "typecheck": "tsc -p .",
     "browsers": "playwright install chromium"
   },
   "dependencies": {

@@ -56,6 +56,7 @@ async function compareInPage([aUrl, bUrl, threshold, sideBySide]) {
   const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('decode failed')); i.src = src; });
   const [ia, ib] = await Promise.all([load(aUrl), load(bUrl)]);
   const w = Math.max(ia.width, ib.width); const h = Math.max(ia.height, ib.height);
+  /** @returns {[HTMLCanvasElement, any]} */
   const ctx = (img) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); if (img) x.drawImage(img, 0, 0); return [c, x]; };
   const [, xa] = ctx(ia); const [, xb] = ctx(ib);
   const da = xa.getImageData(0, 0, w, h).data; const db = xb.getImageData(0, 0, w, h).data;

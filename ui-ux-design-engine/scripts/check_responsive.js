@@ -91,7 +91,7 @@ function analyse(opts) {
     if (parentBeyond && !ca) continue; // report the outermost culprit only
     over.push({ selector: U.selector(el), detail: `${Math.round(rtl ? -r.left : r.right - vw)}px past the ${rtl ? 'left' : 'right'} edge (width ${Math.round(r.width)}px)` });
   }
-  if (de.scrollWidth > vw + 1) push('horizontal-overflow', { selector: 'html', detail: `document ${de.scrollWidth}px wide in a ${vw}px viewport` }, over);
+  if (de.scrollWidth > vw + 1) push('horizontal-overflow', { selector: 'html', detail: `document ${de.scrollWidth}px wide in a ${vw}px viewport` });
   if (de.scrollWidth > vw + 1) over.forEach((o) => push('horizontal-overflow', o));
   else if (masked && over.length) over.forEach((o) => push('hidden-overflow', o));
 

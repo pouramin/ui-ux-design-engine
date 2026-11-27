@@ -98,3 +98,9 @@ directory on `C:\`.
 
 The Linux numbers in section 1 were not re-run here. CI (`.github/workflows/ci.yml` in the
 GitHub package) runs the suites on ubuntu and windows so both can be re-checked.
+
+### v1.0.3 update
+After finding that the static server could pick a Chromium-blocked port (`ERR_UNSAFE_PORT`), a retry
+and `tests/js/serve.test.js` were added: 116 Python + 45 Node = **161 tests**. Three consecutive
+full Node runs passed on Windows (before the fix roughly one in three runs had a failure). The
+JavaScript tools also pass `tsc --checkJs` with 0 errors (`tsconfig.json`).

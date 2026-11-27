@@ -9,6 +9,7 @@
   npx playwright install chromium
   pip install pytest
   npm test
+  npm install --no-save typescript@5 @types/node@22 && npm run typecheck
   ```
 - Tool changes need a test in `tests/`. Do not add network calls or telemetry.
 - Visual claims need screenshots you have actually looked at. Never invent scores or data.
