@@ -49,9 +49,9 @@ stretched input in the Persian checkout, and Persian text below 14 px.
 |---|---|
 | Core/agent-agnostic, progressive disclosure | `SKILL.md` (108 lines) → `workflows/`, `references/` loaded on demand |
 | UX research & product understanding | `references/ux-research.md`, `information-architecture.md`, `interaction-design.md`, `ux-writing.md` |
-| Visual design & art direction (16 styles) | `references/design-principles.md`, `visual-styles.md`, `art-direction.md`, `typography.md`, `color-theory.md`; `assets/visual-references/`, `color-palettes/`, `typography-pairings/` |
+| Visual design & art direction (17 styles) | `references/design-principles.md`, `visual-styles.md`, `art-direction.md`, `typography.md`, `color-theory.md`; `assets/visual-references/`, `color-palettes/`, `typography-pairings/` |
 | Design system engineering + executable tools | `references/design-systems.md`, `workflows/design-system.md`, `generate_tokens.py`, `validate_tokens.py` (DTCG 2025.10, CSS/SCSS/JS/JSON) |
-| Component library (35 patterns) | `references/component-patterns.md`, `assets/component-library/` |
+| Component library (33 patterns) | `references/component-patterns.md`, `assets/component-library/` |
 | Layout & wireframing | `references/layout-patterns.md`, `assets/layout-templates/`, `assets/wireframes/` |
 | Responsive (320-1920 px) | `references/responsive-design.md`, `check_responsive.js` |
 | Motion | `references/motion-design.md` |

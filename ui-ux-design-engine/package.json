@@ -1,9 +1,31 @@
 {
   "name": "ui-ux-design-engine",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Agent Skill: UI/UX design engineering - research, art direction, design tokens, components, responsive, accessibility, Persian/RTL, and screenshot-driven visual refinement.",
-  "private": true,
+  "author": "pouramin",
   "license": "MIT",
+  "homepage": "https://github.com/pouramin/ui-ux-design-engine#readme",
+  "bugs": {
+    "url": "https://github.com/pouramin/ui-ux-design-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pouramin/ui-ux-design-engine.git"
+  },
+  "keywords": [
+    "agent-skill",
+    "claude-code",
+    "ui-ux",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "wcag",
+    "rtl",
+    "persian",
+    "playwright",
+    "axe-core"
+  ],
+  "private": true,
   "engines": {
     "node": ">=18.18"
   },

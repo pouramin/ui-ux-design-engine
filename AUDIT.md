@@ -59,7 +59,7 @@ Severity is my estimate of the cost to a user, not a tool-reported value.
 | 9 | **Intermittent browser-tool failures** (~1 in 3 full runs here; different tests each time, always within ~1.5 s). Root cause found in v1.0.3: the static server's random port could be one Chromium blocks (`ERR_UNSAFE_PORT`, port 5061 captured). Fixed with a port retry and a test. | Captured error in the test log; the first failure's error was not captured, so attributing it to the same cause is likely but unproven. | Was Medium for users; fixed |
 | 10 | **Claims not reproducible from the repo.** `VALIDATION_REPORT` describes a Linux run with specific versions; nothing in the repo lets a reader confirm it, and CI did not exist. | Added a Windows section and a Linux+Windows CI workflow. | Low |
 | 11 | **Non-ASCII/Latin-first defaults.** Presets and docs default to Latin type stacks and `python3 scripts/...` examples; fonts in non-Persian templates fall back to system fonts unless self-hosted (acknowledged in the report). | Landing page here rendered Georgia, not Newsreader. | Low |
-| 12 | **Opinionated style catalogue can itself become a template.** 15 presets / 16 styles are starting points, but a model that picks the first matching preset repeatedly will converge. | Judgement, not measured. | Low |
+| 12 | **Opinionated style catalogue can itself become a template.** 15 presets / 17 styles are starting points, but a model that picks the first matching preset repeatedly will converge. | Judgement, not measured. | Low |
 | 13 | **Placeholder author/licence holder** ("ui-ux-design-engine contributors"). | Set to the repository owner (pouramin) in v1.0.2. | Resolved |
 
 ## What was not tested

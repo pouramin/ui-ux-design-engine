@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.6 - 2026-11-29
+
+Repository completion; the skill's behaviour is unchanged.
+
+- README rewritten: what it does, quick start, example prompts, verification tiers, token cost,
+  layout, limitations, roadmap; CI/licence badges.
+- Release automation: pushing a `v*` tag builds the skill zip (`tools/make_zip.py`) and creates a
+  GitHub release with this changelog section as the notes.
+- Added `SECURITY.md`, issue templates (bug, feature, activation/tier report), a pull request
+  template, Dependabot config (npm, GitHub Actions), `CODEOWNERS`, `.editorconfig`.
+- `package.json` metadata (author, repository, bugs, homepage, keywords).
+- Corrected counts in the docs: 17 style recipes and 33 component patterns (previously 16 and 35).
+
 ## 1.0.5 - 2026-11-28
 
 - **Token generator:** the type scale no longer emits sizes below 12 px (`xs`) and 13 px (`sm`)

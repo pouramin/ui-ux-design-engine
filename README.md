@@ -1,17 +1,63 @@
 # ui-ux-design-engine
 
 [![ci](https://github.com/pouramin/ui-ux-design-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/pouramin/ui-ux-design-engine/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-agentskills.io-6b4fbb.svg)](https://agentskills.io)
 
-An [Agent Skill](https://agentskills.io) that makes a coding agent work like a senior product
-designer and design engineer: understand the product, choose an art direction on purpose, build
-a token-based design system, then **render the result, look at it, and measure it** before
-calling the work done. Framework-agnostic, no network calls, no telemetry, MIT.
+**An Agent Skill that makes a coding agent design and build UI like a senior product designer and
+design engineer, then check the result in a real browser.** It works with Claude Code, Codex, Cursor,
+Gemini CLI, GitHub Copilot and other agents that read `SKILL.md` skills. No network calls, no
+telemetry, no paid services.
 
+[What it does](#what-it-does) · [Quick start](#quick-start) · [Does it help?](#does-it-help-a-small-honest-comparison) ·
+[Verification tiers](#verification-tiers) · [Token cost](#token-cost) · [Layout](#repository-layout) ·
+[Limitations](#limitations) · [Contributing](#contributing)
+
+## What it does
+
+- **Designs on purpose.** Product brief, art direction (17 style recipes, 15 token presets), anti-"generic AI look"
+  checks, 33 component patterns, layout and responsive guidance.
+- **Builds a system.** Contrast-verified design tokens (DTCG JSON, CSS, SCSS, JS; light and dark) from
+  one brand colour, plus a validator.
+- **Handles accessibility and RTL.** WCAG 2.2 AA guidance, axe-core checks, and first-class
+  Persian/Arabic RTL (structure, bidi, typography, digits) with a bundled OFL font.
+- **Looks at the result.** Playwright screenshots, responsive, accessibility, keyboard/interaction and
+  RTL checks, and before/after visual diffs.
+- **Reports honestly.** It separates what tools measured from what it saw, never invents scores or
+  data, and says so when it could not render something.
+- **Stays cheap.** About 1,950 tokens when triggered; references load only when a decision needs
+  them; three verification tiers so a small edit does not pay for a full audit.
+
+## Quick start
+
+```bash
+git clone https://github.com/pouramin/ui-ux-design-engine.git
+cp -r ui-ux-design-engine/ui-ux-design-engine ~/.claude/skills/      # or your agent's skills folder
+cd ~/.claude/skills/ui-ux-design-engine && npm install && npx playwright install chromium
 ```
-ui-ux-design-engine/   the skill (copy this folder into your agent's skills directory)
-tools/                 token_budget.py: tokens loaded per workflow
-showcase/              before/after pages built with and without the skill, with measured results
-AUDIT.md               strengths and weaknesses, with evidence
+
+Or download `ui-ux-design-engine.zip` from the [latest release](https://github.com/pouramin/ui-ux-design-engine/releases/latest)
+and unzip it into the skills folder. Folder locations per agent, and every tool command, are in
+[`ui-ux-design-engine/README.md`](ui-ux-design-engine/README.md).
+
+- Requirements: Python 3.9+ (standard library only), Node.js 18.18+ and Chromium for the rendered
+  checks. The guidance itself works without any of them (Lite tier).
+- On Windows write `python` or `py -3` where the docs say `python3`.
+
+Then just ask your agent for UI work:
+
+> Redesign the pricing page; it looks like a generic template.
+> Generate a design system with light and dark themes from brand colour `#9a3412`.
+> Audit the admin dashboard and fix the worst usability issues.
+> Add Persian (RTL) support to the checkout.
+
+Tools also run on their own, for example:
+
+```bash
+python scripts/generate_tokens.py --preset editorial --brand "#9a3412" --out tokens/
+python scripts/check_contrast.py pair "#6b7280" "#ffffff"
+node scripts/check_responsive.js http://localhost:3000
+node scripts/check_accessibility.js http://localhost:3000
 ```
 
 ## Does it help? A small, honest comparison
@@ -46,25 +92,65 @@ or per check; the full table is in `RESULTS.md`):
   wrapped CTA, a swatch invisible in dark mode) passed every tool and were found only by looking.
 - An earlier version of this table used weaker baselines I wrote myself; see `showcase/BRIEFS.md`.
 
-## Install
+## Verification tiers
 
-```bash
-git clone https://github.com/pouramin/ui-ux-design-engine.git
-cp -r ui-ux-design-engine/ui-ux-design-engine ~/.claude/skills/     # or your agent's skills folder
-cd ~/.claude/skills/ui-ux-design-engine && npm install && npx playwright install chromium
+The skill scales its checking to the task, so small edits stay cheap:
+
+| Tier | For | What the agent does |
+|---|---|---|
+| **Lite** (default) | Small edits, bug fixes, no browser available | Follows the design rules, runs the static audit and contrast check. No screenshots. |
+| **Standard** | A new page, screen or component | Responsive + accessibility checks, looks at screenshots at 375 and 1280 px. |
+| **Full** | Redesigns, public sites, design systems, RTL, final delivery | All viewports and themes, interaction and RTL checks, before/after comparison. |
+
+## Token cost
+
+Measured with [`tools/token_budget.py`](tools/token_budget.py) (about 4 characters per token):
+
+| | Tokens |
+|---|---|
+| `SKILL.md`, loaded when the skill triggers | ~1,950 |
+| Mean per workflow (SKILL.md + workflow + cited references) | ~8,600 |
+| Same, reading the three large references by section (estimate) | ~7,500 |
+| All 22 references together (never loaded at once) | ~42,000 |
+
+The saving from the Lite and Standard tiers (fewer screenshots and tool runs) is an estimate, not a
+measurement; see [`AUDIT.md`](AUDIT.md).
+
+## Repository layout
+
+```
+ui-ux-design-engine/   the skill: SKILL.md, workflows/, references/, scripts/, assets/, examples/, tests/
+showcase/              before/after pages with and without the skill, briefs, measured results
+tools/                 token_budget.py, make_zip.py (builds the release zip)
+AUDIT.md               strengths and weaknesses with evidence, and what was not tested
+CHANGELOG.md           release history
+.github/               CI (Linux + Windows), release automation, issue and PR templates
 ```
 
-Per-agent folders, usage examples and the tool list are in
-[`ui-ux-design-engine/README.md`](ui-ux-design-engine/README.md). On Windows write `python` or
-`py -3` where the docs say `python3`.
+## Limitations
 
-## Status
+- Automatic activation was not verified in every agent; use the
+  [activation report](https://github.com/pouramin/ui-ux-design-engine/issues/new?template=activation_report.md)
+  template if it does not trigger as expected.
+- Rendered checks use Chromium only; screen readers, real devices and other browsers are manual.
+- The tools measure specific defects, not taste. Several real layout issues in the showcase passed
+  every tool and were found only by looking at screenshots.
+- Fonts other than the bundled Vazirmatn fall back to system fonts unless you self-host them.
 
-v1.0.5. 162 tests (117 Python + 45 Node) pass locally on Windows. CI (Linux + Windows,
-`.github/workflows/ci.yml`) was green at v1.0.4; its first Windows runs found a real encoding bug
-that is fixed there. Check the Actions tab for the current result. Not tested: automatic activation in each
-agent, screen readers, real devices, non-Chromium browsers. See [`AUDIT.md`](AUDIT.md).
+## Roadmap
+
+- Report back from live-agent testing (activation, tier choice, token use).
+- Optional second accent colour in the token generator.
+- `--brief` output mode for the tools.
+- More showcase briefs with clean baselines.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm test` (and `npm run typecheck` for JavaScript) in
+`ui-ux-design-engine/` before opening a pull request. Security notes: [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-MIT. Bundled Vazirmatn font: SIL OFL 1.1 (see its licence file).
+MIT, see [LICENSE](LICENSE). The bundled Vazirmatn font is under the SIL OFL 1.1 (licence file
+included). Built with [Playwright](https://playwright.dev) (Apache-2.0) and
+[axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0).
