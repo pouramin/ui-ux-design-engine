@@ -1,7 +1,7 @@
 {
   "tool": "generate_tokens",
   "config": {
-    "name": "example",
+    "name": "design-system",
     "color": {
       "brand": "#0f766e",
       "neutralHue": "brand",
@@ -107,18 +107,27 @@
     },
     {
       "role": "light:text.secondary",
-      "token": "neutral.600",
+      "token": "neutral.700",
       "against": "bg.canvas",
-      "ratio": 4.73,
+      "ratio": 6.66,
       "required": 4.5,
       "kind": "text",
       "pass": true
     },
     {
       "role": "light:text.secondary",
-      "token": "neutral.600",
+      "token": "neutral.700",
       "against": "bg.surface",
-      "ratio": 4.93,
+      "ratio": 6.94,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.secondary",
+      "token": "neutral.700",
+      "against": "bg.subtle",
+      "ratio": 5.93,
       "required": 4.5,
       "kind": "text",
       "pass": true
@@ -388,18 +397,27 @@
     },
     {
       "role": "dark:text.secondary",
-      "token": "neutral.400",
+      "token": "neutral.300",
       "against": "bg.canvas",
-      "ratio": 6.74,
+      "ratio": 9.57,
       "required": 4.5,
       "kind": "text",
       "pass": true
     },
     {
       "role": "dark:text.secondary",
-      "token": "neutral.400",
+      "token": "neutral.300",
       "against": "bg.surface",
-      "ratio": 5.4,
+      "ratio": 7.67,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.secondary",
+      "token": "neutral.300",
+      "against": "bg.subtle",
+      "ratio": 5.61,
       "required": 4.5,
       "kind": "text",
       "pass": true
@@ -651,7 +669,7 @@
     }
   ],
   "summary": {
-    "checks": 62,
+    "checks": 64,
     "failed": 0,
     "advisories": 0
   }

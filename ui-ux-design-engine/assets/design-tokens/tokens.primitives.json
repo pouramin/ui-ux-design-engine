@@ -841,13 +841,13 @@
       "$type": "dimension",
       "xs": {
         "$value": {
-          "value": 0.64,
+          "value": 0.75,
           "unit": "rem"
         }
       },
       "sm": {
         "$value": {
-          "value": 0.8,
+          "value": 0.8125,
           "unit": "rem"
         }
       },

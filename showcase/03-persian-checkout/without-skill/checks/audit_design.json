@@ -2,69 +2,71 @@
  "tool": "audit_design",
  "metrics": {
   "files": 1,
-  "declarations": 69,
+  "declarations": 406,
   "rtl_project": true,
-  "distinct_literal_colors": 9,
-  "custom_property_uses": 0,
-  "literal_color_uses": 13,
-  "distinct_font_sizes": 5,
-  "spacing_values": 18,
-  "off_scale_spacing": 0,
-  "distinct_radii": 3,
-  "distinct_shadows": 1,
-  "font_families": [
-   "Tahoma"
-  ],
+  "distinct_literal_colors": 2,
+  "custom_property_uses": 75,
+  "literal_color_uses": 6,
+  "distinct_font_sizes": 17,
+  "spacing_values": 66,
+  "off_scale_spacing": 1,
+  "distinct_radii": 4,
+  "distinct_shadows": 0,
+  "font_families": [],
   "physical_direction_declarations": 1
  },
  "findings": [
   {
-   "id": "A11Y04",
+   "id": "DS02",
    "severity": "major",
-   "category": "accessibility",
-   "title": "Form control without a label",
-   "message": "Placeholders are not labels; unlabeled fields are unusable with screen readers and lose context once typing starts.",
-   "recommendation": "Add a visible <label for>, or aria-labelledby pointing to visible text.",
+   "category": "tokens",
+   "title": "Font-size sprawl",
+   "message": "17 distinct literal font sizes: 12.5px, 12.8px, 13.1px, 13.4px, 14.1px, 14.4px, 14.7px, 15.2px, 15.4px, 16px, 16.8px, 17.6px, 17.9px, 20.8px, 21.6px, 22.4px, 25.6px.",
+   "recommendation": "Collapse sizes onto a modular type scale (6-9 steps) with named roles (body, h1-h4, caption).",
    "evidence": [
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 35,
-     "snippet": "<input type=\"text\" name=\"\" placeholder=\"نام\">"
+     "line": 66,
+     "snippet": "font-size: .78rem"
     },
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 36,
-     "snippet": "<input type=\"text\" name=\"\" placeholder=\"نام خانوادگی\">"
+     "line": 125,
+     "snippet": "font-size: .8rem"
     },
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 38,
-     "snippet": "<input type=\"text\" name=\"\" placeholder=\"09123456789\">"
+     "line": 78,
+     "snippet": "font-size: .82rem"
     },
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 40,
-     "snippet": "<select type=\"text\" name=\"\" placeholder=\"\">"
+     "line": 142,
+     "snippet": "font-size: .84rem"
     },
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 41,
-     "snippet": "<input type=\"text\" name=\"\" placeholder=\"شهر\">"
+     "line": 67,
+     "snippet": "font-size: .88rem"
     },
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 43,
-     "snippet": "<textarea type=\"text\" name=\"\" placeholder=\"خیابان، کوچه، پلاک\">"
+     "line": 107,
+     "snippet": "font-size: .9rem"
     },
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 44,
-     "snippet": "<input type=\"text\" name=\"\" placeholder=\"1234567890\">"
+     "line": 72,
+     "snippet": "font-size: .92rem"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 132,
+     "snippet": "font-size: .95rem"
     }
    ],
-   "count": 7,
-   "contextual": false,
-   "wcag": "1.3.1, 3.3.2, 4.1.2"
+   "count": 17,
+   "contextual": false
   },
   {
    "id": "I18N01",
@@ -76,43 +78,79 @@
    "evidence": [
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 21,
-     "snippet": ".opt input { margin: 0 0 0 8px } (asymmetric shorthand)"
+     "line": 124,
+     "snippet": ".ltr { text-align: right }"
     }
    ],
    "count": 1,
    "contextual": false
   },
   {
-   "id": "A11Y06",
-   "severity": "minor",
-   "category": "accessibility",
-   "title": "Very small text",
-   "message": "Text below 12px is hard to read for many users and often fails at 200% zoom expectations.",
-   "recommendation": "Use at least 12px for auxiliary text and 14-16px+ for body copy; Persian/Arabic body text usually needs 15-16px+.",
+   "id": "I18N02",
+   "severity": "major",
+   "category": "i18n",
+   "title": "Letter-spacing in an RTL/Arabic-script project",
+   "message": "Letter-spacing breaks the joining of Persian/Arabic letters.",
+   "recommendation": "Reset letter-spacing to 0 for :lang(fa), :lang(ar) and [dir=rtl] content.",
    "evidence": [
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 25,
-     "snippet": ".small { font-size: 11px }"
+     "line": 65,
+     "snippet": ".brand b { letter-spacing: -.2px }"
     }
    ],
    "count": 1,
-   "contextual": false,
-   "wcag": "1.4.4 (related)"
+   "contextual": false
   },
   {
-   "id": "R03",
-   "severity": "info",
-   "category": "responsive",
-   "title": "No responsive rules found",
-   "message": "No media queries, container queries or intrinsic (clamp/minmax/auto-fit) layout found.",
-   "recommendation": "Verify on 320-1920px with scripts/check_responsive.js; add intrinsic layouts or breakpoints.",
+   "id": "AG04",
+   "severity": "minor",
+   "category": "anti-generic",
+   "title": "Uniformly large corner radii",
+   "message": "5 declarations/utilities use radii of 24px or more.",
+   "recommendation": "Large radii everywhere flatten hierarchy and read as template default. Reserve them for elements where softness is part of the art direction; nested elements need smaller radii (inner = outer - padding).",
    "evidence": [
     {
      "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
-     "line": 1,
-     "snippet": "project-wide"
+     "line": 152,
+     "snippet": ".banks span { border-radius: 99px }"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 163,
+     "snippet": ".qty { border-radius: 99px }"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 198,
+     "snippet": ".free-bar .track { border-radius: 99px }"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 199,
+     "snippet": ".free-bar .fill { border-radius: 99px }"
+    },
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 222,
+     "snippet": ".success .code { border-radius: 99px }"
+    }
+   ],
+   "count": 5,
+   "contextual": true
+  },
+  {
+   "id": "P04",
+   "severity": "minor",
+   "category": "performance",
+   "title": "Animating layout properties",
+   "message": "Animating width/height/position/margins triggers layout on every frame.",
+   "recommendation": "Animate transform and opacity; for size changes consider grid-template-rows or the View Transitions API.",
+   "evidence": [
+    {
+     "file": "showcase\\03-persian-checkout\\without-skill\\index.html",
+     "line": 199,
+     "snippet": ".free-bar .fill { transition: width .3s }"
     }
    ],
    "count": 1,
@@ -121,9 +159,9 @@
  ],
  "summary": {
   "critical": 0,
-  "major": 2,
-  "minor": 1,
-  "info": 1
+  "major": 3,
+  "minor": 2,
+  "info": 0
  },
  "note": "Static heuristics only. They point at likely problems with evidence; they cannot measure visual quality. Confirm on rendered screenshots before changing code. 'contextual' findings are acceptable when the art direction intentionally uses the technique."
 }

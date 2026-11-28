@@ -79,8 +79,8 @@ $font-weight-600: 600;
 $font-weight-650: 650;
 $font-weight-700: 700;
 $font-weight-800: 800;
-$font-size-xs: 0.64rem;
-$font-size-sm: 0.8rem;
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.8125rem;
 $font-size-base: 1rem;
 $font-size-lg: 1.25rem;
 $font-size-xl: clamp(1.3687rem, 1.3042rem + 0.287vw, 1.5625rem);
@@ -183,7 +183,7 @@ $color-bg-subtle: #e6efee;
 $color-bg-muted: #d4dddc;
 $color-bg-inverse: #2a3130;
 $color-text-primary: #2a3130;
-$color-text-secondary: #6a7271;
+$color-text-secondary: #535b5a;
 $color-text-tertiary: #6a7271;
 $color-text-disabled: #9ea7a5;
 $color-text-inverse: #f6fbfb;
@@ -191,7 +191,7 @@ $color-text-on-accent: #ffffff;
 $color-border-subtle: #d4dddc;
 $color-border-default: #bdc6c5;
 $color-border-control: #838b8a;
-$color-border-strong: #6a7271;
+$color-border-strong: #535b5a;
 $color-accent-default: #0f766e;
 $color-accent-hover: #096760;
 $color-accent-active: #004f49;
@@ -235,7 +235,7 @@ $themes: (
     "bg.muted": #d4dddc,
     "bg.inverse": #2a3130,
     "text.primary": #2a3130,
-    "text.secondary": #6a7271,
+    "text.secondary": #535b5a,
     "text.tertiary": #6a7271,
     "text.disabled": #9ea7a5,
     "text.inverse": #f6fbfb,
@@ -243,7 +243,7 @@ $themes: (
     "border.subtle": #d4dddc,
     "border.default": #bdc6c5,
     "border.control": #838b8a,
-    "border.strong": #6a7271,
+    "border.strong": #535b5a,
     "accent.default": #0f766e,
     "accent.hover": #096760,
     "accent.active": #004f49,
@@ -279,7 +279,7 @@ $themes: (
     "bg.muted": #535b5a,
     "bg.inverse": #e6efee,
     "text.primary": #f6fbfb,
-    "text.secondary": #9ea7a5,
+    "text.secondary": #bdc6c5,
     "text.tertiary": #9ea7a5,
     "text.disabled": #6a7271,
     "text.inverse": #1b1f1e,
@@ -287,7 +287,7 @@ $themes: (
     "border.subtle": #3e4544,
     "border.default": #535b5a,
     "border.control": #838b8a,
-    "border.strong": #9ea7a5,
+    "border.strong": #bdc6c5,
     "accent.default": #6cb4ac,
     "accent.hover": #9dd0c9,
     "accent.active": #c4e2de,

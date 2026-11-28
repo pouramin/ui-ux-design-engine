@@ -3,17 +3,72 @@
  "target": "02-dashboard\\without-skill\\index.html",
  "viewport": "1280x800",
  "focusWalk": {
-  "tabbable": 5,
-  "visited": 5,
+  "tabbable": 69,
+  "visited": 69,
   "sequence": [
-   "html > body > aside.sidebar > a.active:nth-of-type(1)",
-   "html > body > aside.sidebar > a:nth-of-type(2)",
-   "html > body > aside.sidebar > a:nth-of-type(3)",
-   "html > body > aside.sidebar > a:nth-of-type(4)",
-   "html > body > aside.sidebar > a:nth-of-type(5)"
+   "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(1)",
+   "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(2)",
+   "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(3)",
+   "#sched > li.mv:nth-of-type(1) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(2) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(3) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(4) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(5) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(6) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(7) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(8) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(9) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(10) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(11) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(12) > div.act:nth-of-type(3) > button.btn.primary",
+   "#sched > li.mv:nth-of-type(13) > div.act:nth-of-type(3) > button.btn.primary",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(1)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(2)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(3)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.maintenance:nth-of-type(4)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(5)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.departing:nth-of-type(6)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.reserved:nth-of-type(7)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(8)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.vacant:nth-of-type(9)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(10)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(11)",
+   "#map > div.dock:nth-of-type(1) > div.pier > button.berth.reserved:nth-of-type(12)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(1)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(2)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(3)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.departing:nth-of-type(4)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(5)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(6)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.reserved:nth-of-type(7)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(8)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.departing:nth-of-type(9)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(10)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.occupied:nth-of-type(11)",
+   "#map > div.dock:nth-of-type(2) > div.pier > button.berth.maintenance:nth-of-type(12)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.occupied:nth-of-type(1)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.occupied:nth-of-type(2)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.departing:nth-of-type(3)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.occupied:nth-of-type(4)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.occupied:nth-of-type(5)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.reserved:nth-of-type(6)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.vacant:nth-of-type(7)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.occupied:nth-of-type(8)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.occupied:nth-of-type(9)",
+   "#map > div.dock:nth-of-type(3) > div.pier > button.berth.maintenance:nth-of-type(10)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.reserved:nth-of-type(1)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.departing:nth-of-type(2)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.occupied:nth-of-type(3)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.reserved:nth-of-type(4)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.departing:nth-of-type(5)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.reserved:nth-of-type(6)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.occupied:nth-of-type(7)",
+   "#map > div.dock:nth-of-type(4) > div.pier > button.berth.vacant:nth-of-type(8)",
+   "div.wrap > section.panel.full:nth-of-type(2) > header > div.seg.spacer > button:nth-of-type(1)",
+   "div.wrap > section.panel.full:nth-of-type(2) > header > div.seg.spacer > button:nth-of-type(2)"
   ]
  },
- "hoverTested": 5,
+ "hoverTested": 20,
  "links": null,
  "scenarioSteps": 0,
  "screenshots": [],
@@ -23,28 +78,48 @@
    "severity": "info",
    "title": "No hover feedback",
    "viewport": "1280x800",
-   "message": "5/5 sampled controls do not change on hover.",
+   "message": "20/20 sampled controls do not change on hover.",
    "recommendation": "Give controls a hover state (background, underline, colour) distinct from focus and pressed states.",
-   "count": 5,
+   "count": 20,
    "evidence": [
     {
-     "selector": "html > body > aside.sidebar > a.active:nth-of-type(1)",
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(1)",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "html > body > aside.sidebar > a:nth-of-type(2)",
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(2)",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "html > body > aside.sidebar > a:nth-of-type(3)",
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(3)",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "html > body > aside.sidebar > a:nth-of-type(4)",
+     "selector": "#sched > li.mv:nth-of-type(1) > div.act:nth-of-type(3) > button.btn.primary",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "html > body > aside.sidebar > a:nth-of-type(5)",
+     "selector": "#sched > li.mv:nth-of-type(2) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.act:nth-of-type(3) > button.btn.primary",
      "detail": "cursor:pointer"
     }
    ]

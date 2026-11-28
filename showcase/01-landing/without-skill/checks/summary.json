@@ -1,27 +1,31 @@
 {
  "audit_design": {
   "by_severity": {
-   "minor": 4,
-   "info": 2
+   "major": 2,
+   "minor": 3,
+   "info": 1
   },
   "total": 6,
   "ids": {
-   "AG01": 1,
-   "AG06": 1,
-   "DS01": 1,
+   "A11Y05": 1,
    "DS02": 1,
-   "AG11": 1,
-   "R03": 1
+   "A11Y06": 1,
+   "A11Y11": 1,
+   "DS04": 1,
+   "I18N01": 1
   }
  },
  "check_responsive": {
   "by_severity": {
-   "major": 6
+   "minor": 8,
+   "info": 3,
+   "major": 8
   },
-  "total": 6,
+  "total": 19,
   "ids": {
-   "horizontal-overflow": 3,
-   "offscreen-control": 3
+   "small-text": 8,
+   "touch-target-advisory": 3,
+   "offscreen-control": 8
   }
  },
  "check_accessibility": {

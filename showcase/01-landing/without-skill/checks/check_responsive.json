@@ -4,28 +4,31 @@
  "viewports": [
   {
    "viewport": "320x568",
-   "documentWidth": 672,
+   "documentWidth": 320,
    "viewportWidth": 320,
    "counts": {
-    "horizontal-overflow": 10,
-    "offscreen-control": 2
+    "small-text": 15,
+    "touch-target-advisory": 2,
+    "offscreen-control": 1
    }
   },
   {
    "viewport": "375x812",
-   "documentWidth": 672,
+   "documentWidth": 375,
    "viewportWidth": 375,
    "counts": {
-    "horizontal-overflow": 9,
+    "small-text": 15,
+    "touch-target-advisory": 2,
     "offscreen-control": 1
    }
   },
   {
    "viewport": "390x844",
-   "documentWidth": 672,
+   "documentWidth": 390,
    "viewportWidth": 390,
    "counts": {
-    "horizontal-overflow": 9,
+    "small-text": 15,
+    "touch-target-advisory": 3,
     "offscreen-control": 1
    }
   },
@@ -33,151 +36,202 @@
    "viewport": "768x1024",
    "documentWidth": 768,
    "viewportWidth": 768,
-   "counts": {}
+   "counts": {
+    "small-text": 15,
+    "offscreen-control": 1
+   }
   },
   {
    "viewport": "1024x768",
    "documentWidth": 1024,
    "viewportWidth": 1024,
-   "counts": {}
+   "counts": {
+    "small-text": 15,
+    "offscreen-control": 1
+   }
   },
   {
    "viewport": "1280x800",
    "documentWidth": 1280,
    "viewportWidth": 1280,
-   "counts": {}
+   "counts": {
+    "small-text": 15,
+    "offscreen-control": 1
+   }
   },
   {
    "viewport": "1440x900",
    "documentWidth": 1440,
    "viewportWidth": 1440,
-   "counts": {}
+   "counts": {
+    "small-text": 15,
+    "offscreen-control": 1
+   }
   },
   {
    "viewport": "1920x1080",
    "documentWidth": 1920,
    "viewportWidth": 1920,
-   "counts": {}
+   "counts": {
+    "small-text": 15,
+    "offscreen-control": 1
+   }
   }
  ],
  "findings": [
   {
-   "id": "horizontal-overflow",
-   "severity": "major",
-   "title": "Horizontal overflow",
-   "message": "The page scrolls sideways; content is wider than the viewport.",
-   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
-   "wcag": "1.4.10",
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
    "viewport": "320x568",
-   "count": 10,
+   "count": 15,
    "evidence": [
     {
-     "selector": "html",
-     "detail": "document 672px wide in a 320px viewport"
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
     },
     {
-     "selector": "html > body > div.container > nav > ul",
-     "detail": "22px past the right edge (width 202px)"
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
     },
     {
-     "selector": "html > body > div.container > nav > a.btn",
-     "detail": "130px past the right edge (width 109px)"
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
     },
     {
-     "selector": "body > section.trusted:nth-of-type(2) > div.container > div.logos > span:nth-of-type(4)",
-     "detail": "60px past the right edge (width 63px)"
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(2)",
-     "detail": "84px past the right edge (width 170px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(3)",
-     "detail": "262px past the right edge (width 154px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(5)",
-     "detail": "84px past the right edge (width 170px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(6)",
-     "detail": "262px past the right edge (width 154px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
     },
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2)",
-     "detail": "107px past the right edge (width 201px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
     },
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3)",
-     "detail": "352px past the right edge (width 222px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
     }
    ]
   },
   {
-   "id": "offscreen-control",
-   "severity": "major",
-   "title": "Control outside the viewport",
-   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
-   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
-   "wcag": "2.4.7, 2.1.1",
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
    "viewport": "320x568",
    "count": 2,
    "evidence": [
     {
-     "selector": "html > body > div.container > nav > a.btn",
-     "detail": "at x=342px"
+     "selector": "html > body > a.skip",
+     "detail": "142x43px"
     },
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
-     "detail": "at x=492px"
+     "selector": "html > body > header.nav > div.wrap > a.logo:nth-of-type(1)",
+     "detail": "151x33px"
     }
    ]
   },
   {
-   "id": "horizontal-overflow",
+   "id": "offscreen-control",
    "severity": "major",
-   "title": "Horizontal overflow",
-   "message": "The page scrolls sideways; content is wider than the viewport.",
-   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
-   "wcag": "1.4.10",
-   "viewport": "375x812",
-   "count": 9,
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "320x568",
+   "count": 1,
    "evidence": [
     {
-     "selector": "html",
-     "detail": "document 672px wide in a 375px viewport"
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "375x812",
+   "count": 15,
+   "evidence": [
+    {
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
     },
     {
-     "selector": "html > body > div.container > nav > a.btn",
-     "detail": "75px past the right edge (width 109px)"
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
     },
     {
-     "selector": "body > section.trusted:nth-of-type(2) > div.container > div.logos > span:nth-of-type(4)",
-     "detail": "33px past the right edge (width 63px)"
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(2)",
-     "detail": "29px past the right edge (width 170px)"
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(3)",
-     "detail": "207px past the right edge (width 154px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(5)",
-     "detail": "29px past the right edge (width 170px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(6)",
-     "detail": "207px past the right edge (width 154px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
     },
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2)",
-     "detail": "52px past the right edge (width 201px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
     },
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3)",
-     "detail": "297px past the right edge (width 222px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "375x812",
+   "count": 2,
+   "evidence": [
+    {
+     "selector": "html > body > a.skip",
+     "detail": "142x43px"
+    },
+    {
+     "selector": "html > body > header.nav > div.wrap > a.logo:nth-of-type(1)",
+     "detail": "151x33px"
     }
    ]
   },
@@ -192,56 +246,82 @@
    "count": 1,
    "evidence": [
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
-     "detail": "at x=492px"
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
     }
    ]
   },
   {
-   "id": "horizontal-overflow",
-   "severity": "major",
-   "title": "Horizontal overflow",
-   "message": "The page scrolls sideways; content is wider than the viewport.",
-   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
-   "wcag": "1.4.10",
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
    "viewport": "390x844",
-   "count": 9,
+   "count": 15,
    "evidence": [
     {
-     "selector": "html",
-     "detail": "document 672px wide in a 390px viewport"
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
     },
     {
-     "selector": "html > body > div.container > nav > a.btn",
-     "detail": "60px past the right edge (width 109px)"
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
     },
     {
-     "selector": "body > section.trusted:nth-of-type(2) > div.container > div.logos > span:nth-of-type(4)",
-     "detail": "25px past the right edge (width 63px)"
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(2)",
-     "detail": "14px past the right edge (width 170px)"
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(3)",
-     "detail": "192px past the right edge (width 154px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(5)",
-     "detail": "14px past the right edge (width 170px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
     },
     {
-     "selector": "#features > div.container > div.grid > div.card:nth-of-type(6)",
-     "detail": "192px past the right edge (width 154px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
     },
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2)",
-     "detail": "37px past the right edge (width 201px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
     },
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3)",
-     "detail": "282px past the right edge (width 222px)"
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "390x844",
+   "count": 3,
+   "evidence": [
+    {
+     "selector": "html > body > a.skip",
+     "detail": "142x43px"
+    },
+    {
+     "selector": "html > body > header.nav > div.wrap > a.logo:nth-of-type(1)",
+     "detail": "151x33px"
+    },
+    {
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(4) > summary",
+     "detail": "342x28px"
     }
    ]
   },
@@ -256,17 +336,352 @@
    "count": 1,
    "evidence": [
     {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
-     "detail": "at x=492px"
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "768x1024",
+   "count": 15,
+   "evidence": [
+    {
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "768x1024",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1024x768",
+   "count": 15,
+   "evidence": [
+    {
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "1024x768",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1280x800",
+   "count": 15,
+   "evidence": [
+    {
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "1280x800",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1440x900",
+   "count": 15,
+   "evidence": [
+    {
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "1440x900",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1920x1080",
+   "count": 15,
+   "evidence": [
+    {
+     "selector": "#marina > text:nth-of-type(1)",
+     "detail": "11px: \"SHORE\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(2)",
+     "detail": "11px: \"A\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(3)",
+     "detail": "11px: \"B\""
+    },
+    {
+     "selector": "#marina > text:nth-of-type(4)",
+     "detail": "11px: \"C\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(2)",
+     "detail": "11.52px: \"Mon\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(3)",
+     "detail": "11.52px: \"Tue\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(4)",
+     "detail": "11.52px: \"Wed\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(5)",
+     "detail": "11.52px: \"Thu\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(6)",
+     "detail": "11.52px: \"Fri\""
+    },
+    {
+     "selector": "section:nth-of-type(3) > div.wrap.split > div.split-art.panel:nth-of-type(2) > div.cal:nth-of-type(1) > span.d:nth-of-type(7)",
+     "detail": "11.52px: \"Sat\""
+    }
+   ]
+  },
+  {
+   "id": "offscreen-control",
+   "severity": "major",
+   "title": "Control outside the viewport",
+   "message": "An interactive element is positioned horizontally off-screen but still visible and focusable.",
+   "recommendation": "Hide inactive off-canvas UI with display:none/inert, or bring it into view.",
+   "wcag": "2.4.7, 2.1.1",
+   "viewport": "1920x1080",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "html > body > a.skip",
+     "detail": "at x=-999px"
     }
    ]
   }
  ],
  "summary": {
   "critical": 0,
-  "major": 6,
-  "minor": 0,
-  "info": 0
+  "major": 8,
+  "minor": 8,
+  "info": 3
  },
  "screenshots": [],
  "note": "Geometric checks only: they detect broken layouts, not whether a layout is well composed at each width."

@@ -1,40 +1,35 @@
 {
  "audit_design": {
   "by_severity": {
-   "major": 2,
-   "minor": 1,
-   "info": 1
+   "major": 3,
+   "minor": 2
   },
-  "total": 4,
+  "total": 5,
   "ids": {
-   "A11Y04": 1,
+   "DS02": 1,
    "I18N01": 1,
-   "A11Y06": 1,
-   "R03": 1
+   "I18N02": 1,
+   "AG04": 1,
+   "P04": 1
   }
  },
  "check_responsive": {
   "by_severity": {
-   "major": 1,
-   "minor": 8,
    "info": 3
   },
-  "total": 12,
+  "total": 3,
   "ids": {
-   "horizontal-overflow": 1,
-   "small-text": 8,
    "touch-target-advisory": 3
   }
  },
  "check_accessibility": {
   "by_severity": {
-   "major": 1,
-   "critical": 1
+   "major": 2
   },
   "total": 2,
   "ids": {
    "axe:color-contrast": 1,
-   "axe:select-name": 1
+   "axe:label-content-name-mismatch": 1
   }
  },
  "check_interactions": {
@@ -48,12 +43,13 @@
  },
  "check_rtl": {
   "by_severity": {
-   "major": 2,
+   "major": 4,
    "minor": 2
   },
-  "total": 4,
+  "total": 6,
   "ids": {
    "physical-css": 2,
+   "letter-spacing-arabic": 2,
    "small-persian-text": 2
   }
  }

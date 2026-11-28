@@ -14,29 +14,29 @@
    "viewport": "375x812",
    "colorScheme": "light",
    "violations": 1,
-   "incomplete": 1,
-   "passes": 11
+   "incomplete": 2,
+   "passes": 33
   },
   {
    "viewport": "375x812",
    "colorScheme": "dark",
-   "violations": 1,
-   "incomplete": 1,
-   "passes": 11
+   "violations": 0,
+   "incomplete": 2,
+   "passes": 33
   },
   {
    "viewport": "1280x800",
    "colorScheme": "light",
    "violations": 1,
-   "incomplete": 1,
-   "passes": 11
+   "incomplete": 2,
+   "passes": 33
   },
   {
    "viewport": "1280x800",
    "colorScheme": "dark",
-   "violations": 1,
-   "incomplete": 1,
-   "passes": 11
+   "violations": 0,
+   "incomplete": 2,
+   "passes": 33
   }
  ],
  "findings": [
@@ -45,60 +45,15 @@
    "severity": "major",
    "impact": "serious",
    "title": "Elements must meet minimum color contrast ratio thresholds",
-   "message": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds Seen in: 375x812/light, 375x812/dark, 1280x800/light, 1280x800/dark.",
+   "message": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds Seen in: 375x812/light, 1280x800/light.",
    "wcag": "1.4.3",
    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-   "count": 10,
+   "count": 1,
    "evidence": [
     {
-     "selector": ".trusted > .container",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<div class=\"container\">\n    Trusted by 500+ marinas worldwide\n    <div class=\"logos\"><span>HarborCo</span><span>BlueBay</span><span>Anchorage</span><span>SeaPort</span></div>\n  </div>"
-    },
-    {
-     "selector": "span:nth-child(2)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 1.47 (foreground color: #d1d5db, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<span>BlueBay</span>"
-    },
-    {
-     "selector": "span:nth-child(3)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 1.47 (foreground color: #d1d5db, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<span>Anchorage</span>"
-    },
-    {
-     "selector": "span:nth-child(4)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 1.47 (foreground color: #d1d5db, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<span>SeaPort</span>"
-    },
-    {
-     "selector": ".plan.card:nth-child(1) > .price > span",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1",
-     "html": "<span>/mo</span>"
-    },
-    {
-     "selector": ".plan.card:nth-child(1) > .btn-outline.btn[href=\"#\"]",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 4.46 (foreground color: #6366f1, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<a href=\"#\" class=\"btn btn-outline\">Choose Plan</a>"
-    },
-    {
-     "selector": ".popular > .price > span",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1",
-     "html": "<span>/mo</span>"
-    },
-    {
-     "selector": ".plan.card:nth-child(3) > .btn-outline.btn[href=\"#\"]",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 4.46 (foreground color: #6366f1, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<a href=\"#\" class=\"btn btn-outline\">Contact Us</a>"
-    },
-    {
-     "selector": "footer",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<footer>© 2026 Tidewatch. All rights reserved.</footer>"
-    },
-    {
-     "selector": ".logos > span:nth-child(1)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 1.47 (foreground color: #d1d5db, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<span>HarborCo</span>"
+     "selector": ".tag",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.05 (foreground color: #2f7d57, background color: #deeae4, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+     "html": "<span class=\"tag\">Deposit paid</span>"
     }
    ],
    "recommendation": "See https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
@@ -106,10 +61,22 @@
  ],
  "needsReview": [
   {
+   "id": "aria-prohibited-attr",
+   "help": "Elements must only use permitted ARIA attributes",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+   "nodes": 4,
+   "contexts": [
+    "375x812/light",
+    "375x812/dark",
+    "1280x800/light",
+    "1280x800/dark"
+   ]
+  },
+  {
    "id": "color-contrast",
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-   "nodes": 34,
+   "nodes": 48,
    "contexts": [
     "375x812/light",
     "375x812/dark",

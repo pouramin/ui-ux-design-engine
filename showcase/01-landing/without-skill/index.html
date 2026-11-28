@@ -1,115 +1,517 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tidewatch - Marina Management Software</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewatch | Berth booking and billing for small marinas</title>
+<meta name="description" content="Tidewatch is berth-booking and billing software built for marinas with 20 to 150 berths. Fill every slip, bill every metered kilowatt, and close the month in an afternoon.">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1f2937; line-height: 1.6; background: #fff; }
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
-  .logo { font-size: 24px; font-weight: 700; color: #4f46e5; }
-  nav ul { display: flex; list-style: none; gap: 32px; }
-  nav a { text-decoration: none; color: #6b7280; font-size: 15px; }
-  .btn { display: inline-block; padding: 12px 28px; border-radius: 9999px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 10px 25px rgba(99,102,241,.35); border: none; font-size: 16px; }
-  .btn-outline { background: transparent; color: #6366f1; border: 2px solid #6366f1; box-shadow: none; }
-  .hero { text-align: center; padding: 100px 0 80px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
-  .hero .badge { display: inline-block; background: #e0e7ff; color: #4f46e5; padding: 6px 16px; border-radius: 9999px; font-size: 14px; margin-bottom: 24px; }
-  .hero h1 { font-size: 56px; line-height: 1.1; margin-bottom: 24px; background: linear-gradient(135deg, #4f46e5, #9333ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p { font-size: 20px; color: #6b7280; max-width: 640px; margin: 0 auto 36px; }
-  .hero .actions { display: flex; gap: 16px; justify-content: center; }
-  .trusted { text-align: center; padding: 40px 0; color: #9ca3af; font-size: 14px; }
-  .trusted .logos { display: flex; justify-content: center; gap: 48px; margin-top: 16px; font-weight: 600; font-size: 18px; color: #d1d5db; }
-  .features { padding: 80px 0; }
-  .features h2, .pricing h2 { text-align: center; font-size: 36px; margin-bottom: 12px; }
-  .features .sub, .pricing .sub { text-align: center; color: #6b7280; margin-bottom: 48px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .card { background: #fff; border-radius: 24px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,.08); }
-  .card .icon { font-size: 36px; margin-bottom: 16px; }
-  .card h3 { margin-bottom: 8px; font-size: 20px; }
-  .card p { color: #6b7280; font-size: 15px; }
-  .pricing { padding: 80px 0; background: #f9fafb; }
-  .plan { text-align: center; }
-  .plan .price { font-size: 44px; font-weight: 700; margin: 16px 0; }
-  .plan .price span { font-size: 16px; color: #9ca3af; }
-  .plan ul { list-style: none; margin-bottom: 24px; color: #6b7280; }
-  .plan li { padding: 6px 0; }
-  .plan.popular { border: 2px solid #6366f1; }
-  .cta { text-align: center; padding: 100px 0; background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff; }
-  .cta h2 { font-size: 40px; margin-bottom: 16px; }
-  .cta p { margin-bottom: 32px; opacity: .85; }
-  .cta .btn { background: #fff; color: #4f46e5; box-shadow: none; }
-  footer { text-align: center; padding: 32px; color: #9ca3af; font-size: 14px; }
+:root{
+  --bg:#f6f3ec;
+  --surface:#ffffff;
+  --surface-2:#ece8dd;
+  --ink:#0d2a38;
+  --ink-2:#44606d;
+  --line:#d8d3c4;
+  --brand:#0b5d73;
+  --brand-ink:#ffffff;
+  --brand-deep:#08394a;
+  --accent:#c9822b;
+  --ok:#2f7d57;
+  --warn:#c9822b;
+  --busy:#0b5d73;
+  --free:#cfe3e8;
+  --water:#dcebee;
+  --shadow:0 1px 2px rgba(13,42,56,.08),0 12px 32px rgba(13,42,56,.10);
+  --radius:14px;
+  --maxw:1120px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1a22;
+    --surface:#102631;
+    --surface-2:#0e202a;
+    --ink:#e9f0f2;
+    --ink-2:#9db4bd;
+    --line:#22404d;
+    --brand:#4fb3c9;
+    --brand-ink:#04222c;
+    --brand-deep:#06141b;
+    --accent:#e3a04d;
+    --ok:#5cc08f;
+    --warn:#e3a04d;
+    --busy:#4fb3c9;
+    --free:#1c3b48;
+    --water:#0c2530;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;line-height:1.15;margin:0;letter-spacing:-.01em;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:var(--brand-ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;font-size:1.3rem;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.95rem;color:var(--ink-2);font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{background:var(--brand-deep);color:#fff}
+@media (prefers-color-scheme:dark){.btn-primary:hover{background:#7cc9db;color:var(--brand-ink)}}
+.btn-ghost{border-color:var(--line);background:transparent;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink-2)}
+.btn-sm{padding:9px 18px;font-size:.9rem}
+
+/* hero */
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+.hero h1{font-size:clamp(2.3rem,5vw,3.6rem);margin:18px 0 20px}
+.hero h1 em{font-style:italic;color:var(--brand)}
+.lede{font-size:1.2rem;color:var(--ink-2);max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-note{margin-top:18px;font-size:.9rem;color:var(--ink-2)}
+.hero-art{position:relative}
+.plan{background:var(--water);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+.plan svg{display:block;width:100%;height:auto}
+.plan-head{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--ink-2);padding:2px 4px 12px;font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 4px 2px;font-size:.8rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.float-card{position:absolute;right:-12px;bottom:-26px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;width:236px;font-size:.86rem}
+.float-card b{display:block;font-size:.95rem}
+.float-card .row{display:flex;justify-content:space-between;margin-top:6px;color:var(--ink-2)}
+.float-card .tag{display:inline-block;margin-top:10px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);font-weight:700;font-size:.75rem;padding:3px 10px;border-radius:999px}
+
+/* proof strip */
+.stats{border-block:1px solid var(--line);background:var(--surface-2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:30px}
+.stat strong{display:block;font-family:Georgia,serif;font-size:2rem;color:var(--brand);line-height:1.1}
+.stat span{font-size:.92rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:88px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:12px 0 14px}
+.sec-head p{color:var(--ink-2);font-size:1.08rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card .ico{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--brand) 14%,transparent);display:grid;place-items:center;margin-bottom:18px;color:var(--brand)}
+.card .ico svg{width:24px;height:24px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--ink-2);font-size:.98rem}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.rev .split-art{order:-1}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;color:var(--ink-2)}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--ok);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.6 7.9l-1.4-1.4z'/%3E%3C/svg%3E") center/18px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.6 7.9l-1.4-1.4z'/%3E%3C/svg%3E") center/18px no-repeat}
+.checks li b{color:var(--ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.invoice h4{margin:0 0 4px;font-family:Georgia,serif;font-size:1.1rem}
+.invoice .meta{color:var(--ink-2);font-size:.84rem;margin-bottom:14px}
+.invoice table{width:100%;border-collapse:collapse;font-size:.92rem}
+.invoice td{padding:9px 0;border-top:1px solid var(--line)}
+.invoice td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.invoice tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.invoice .sub{display:block;color:var(--ink-2);font-size:.8rem}
+.cal{display:grid;grid-template-columns:78px repeat(7,1fr);gap:4px;font-size:.72rem;color:var(--ink-2)}
+.cal .d{text-align:center;font-weight:700;padding-bottom:4px}
+.cal .b{padding:8px 0;font-weight:700;color:var(--ink)}
+.cal .c{height:30px;border-radius:6px;background:var(--free)}
+.cal .c.r{background:var(--brand)}
+.cal .c.t{background:var(--accent)}
+.cal .c.s{border-radius:6px 0 0 6px}
+.cal .c.e{border-radius:0 6px 6px 0}
+
+/* how */
+.how{background:var(--brand-deep);color:#eaf3f5}
+.how .sec-head p{color:#a9c4cc}
+.how .eyebrow{color:#7cc9db}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid #2d6578;padding-top:20px}
+.steps li::before{content:"0" counter(s);font-family:Georgia,serif;font-size:2.1rem;color:#e3a04d;display:block;margin-bottom:6px}
+.steps h3{font-size:1.25rem;margin-bottom:8px;color:#fff}
+.steps p{color:#a9c4cc;font-size:.98rem}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+.plan-card.pop{border:2px solid var(--brand);box-shadow:var(--shadow);position:relative}
+.plan-card.pop::before{content:"Most marinas";position:absolute;top:-13px;left:24px;background:var(--brand);color:var(--brand-ink);font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 12px;border-radius:999px}
+.plan-card h3{font-size:1.3rem}
+.plan-card .for{color:var(--ink-2);font-size:.92rem;margin:4px 0 18px}
+.price{font-family:Georgia,serif;font-size:2.8rem;line-height:1}
+.price small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.95rem;color:var(--ink-2);font-weight:400}
+.plan-card ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:.95rem;color:var(--ink-2);flex:1}
+.plan-card li::before{content:"\2713";color:var(--ok);font-weight:700;margin-right:10px}
+.fine{margin-top:22px;font-size:.88rem;color:var(--ink-2)}
+
+/* faq */
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--brand);line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--ink-2)}
+
+/* cta */
+.cta{padding:0 0 88px}
+.cta-box{background:var(--brand);color:var(--brand-ink);border-radius:24px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.cta-box h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-bottom:12px}
+.cta-box p{opacity:.9}
+form{display:grid;gap:12px}
+label{font-size:.85rem;font-weight:600}
+input,select{width:100%;padding:13px 14px;border-radius:10px;border:2px solid transparent;font:inherit;background:#fff;color:#0d2a38;margin-top:4px}
+input:focus,select:focus{border-color:var(--accent);outline:none}
+.cta-box .btn{background:#0d2a38;color:#fff}
+.cta-box .btn:hover{background:#000}
+.thanks{display:none;font-weight:600}
+form.sent .thanks{display:block}
+form.sent .fields{display:none}
+@media (prefers-color-scheme:dark){
+  .cta-box{background:#0f3a48;color:#e9f0f2}
+  .cta-box .btn{background:var(--brand);color:var(--brand-ink)}
+  .cta-box .btn:hover{background:#7cc9db}
+}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--ink-2);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .hero .wrap,.split,.cta-box{grid-template-columns:1fr}
+  .split.rev .split-art{order:0}
+  .grid3,.plans,.steps{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+  .float-card{position:static;width:auto;margin-top:14px}
+  .cta-box{padding:36px 26px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="container">
-  <nav>
-    <div class="logo">🌊 Tidewatch</div>
-    <ul>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#">Login</a></li>
-    </ul>
-    <a href="#" class="btn">Get Started</a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tidewatch home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--brand)"/><path d="M5 19c3.5-3.5 6-3.5 9.5 0s6 3.5 9.5 0 2.5-2 3-1.5" fill="none" stroke="var(--brand-ink)" stroke-width="2.2" stroke-linecap="round"/><path d="M5 24c3.5-3.5 6-3.5 9.5 0s6 3.5 9.5 0" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><path d="M16 5v9" stroke="var(--brand-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Tidewatch
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#billing">Billing</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+<section class="hero" style="padding-bottom:56px">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For marinas with 20 to 150 berths</span>
+      <h1>Every berth booked. Every kilowatt <em>billed.</em></h1>
+      <p class="lede">Tidewatch is berth-booking and billing software built for the small marina. Seasonal holders, transients, shore power and fuel dock charges all live in one place, so the office stops running on spreadsheets and sticky notes.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo">Book a 20-minute demo</a>
+        <a class="btn btn-ghost" href="#features">See how it works</a>
+      </div>
+      <p class="hero-note">Set up in a week. We import your berth list and current contracts for you.</p>
+    </div>
+    <div class="hero-art">
+      <div class="plan">
+        <div class="plan-head"><span>Harbour Point Marina &middot; Tonight</span><span id="occ">--</span></div>
+        <svg id="marina" viewBox="0 0 480 330" role="img" aria-label="Marina plan showing piers A, B and C with berths coloured by status: occupied, available, and reserved for arrival"></svg>
+        <div class="legend">
+          <span><i style="background:var(--busy)"></i>Occupied</span>
+          <span><i style="background:var(--accent)"></i>Arriving today</span>
+          <span><i style="background:var(--free);border:1px solid var(--line)"></i>Available</span>
+        </div>
+      </div>
+      <div class="float-card" aria-hidden="true">
+        <b>New booking &middot; B07</b>
+        <div class="row"><span>S/Y Marguerite, 11.2 m</span></div>
+        <div class="row"><span>3 nights, power incl.</span><span>$186.00</span></div>
+        <span class="tag">Deposit paid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><strong>20 to 150</strong><span>berths: the size we are built for</span></div>
+    <div class="stat"><strong>1 screen</strong><span>for bookings, contracts and balances</span></div>
+    <div class="stat"><strong>0</strong><span>double-booked slips when two people book at once</span></div>
+    <div class="stat"><strong>Monthly</strong><span>billing run in a single click</span></div>
+  </div>
 </div>
 
-<section class="hero">
-  <div class="container">
-    <span class="badge">✨ New: AI-powered berth optimization</span>
-    <h1>Unlock the power of seamless marina management</h1>
-    <p>Tidewatch is the all-in-one platform that helps marinas streamline berth bookings and billing, so you can focus on what matters most.</p>
-    <div class="actions">
-      <a href="#" class="btn">Start Free Trial</a>
-      <a href="#" class="btn btn-outline">Watch Demo</a>
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What you get</span>
+      <h2>Made for a dock office of two, not a corporate resort</h2>
+      <p>Big marina suites charge for features you will never switch on. Tidewatch covers the work a small marina actually does, and nothing that gets in the way.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+        <h3>Live berth calendar</h3>
+        <p>See every slip by day, week or season. Drag a boat to a new berth and the system checks length, beam, draft and overlap before it lets you.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>Online transient booking</h3>
+        <p>Visiting boaters pick dates, enter their vessel size and pay a deposit from their phone, and only berths that really fit are offered.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Shore power and water metering</h3>
+        <p>Enter pedestal readings on a tablet at the dock. Usage lands on the right account and on the next invoice, with no re-typing at the desk.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3>Invoices and card payments</h3>
+        <p>Seasonal, monthly and per-night rates, late fees and tax. Customers pay online by card or bank transfer and you see who has paid at a glance.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Waitlist that runs itself</h3>
+        <p>When a seasonal berth opens, Tidewatch offers it to the next boat that fits, with a deadline. No more phone tag, no more arguments about who was next.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Insurance and paperwork tracking</h3>
+        <p>Store insurance certificates, registrations and signed berth agreements per boat, and get a nudge before anything expires.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="trusted">
-  <div class="container">
-    Trusted by 500+ marinas worldwide
-    <div class="logos"><span>HarborCo</span><span>BlueBay</span><span>Anchorage</span><span>SeaPort</span></div>
-  </div>
-</section>
-
-<section class="features" id="features">
-  <div class="container">
-    <h2>Everything you need</h2>
-    <p class="sub">Powerful features to run your marina smoothly</p>
-    <div class="grid">
-      <div class="card"><div class="icon">🚀</div><h3>Easy Bookings</h3><p>Let boaters book berths online 24/7 with a seamless booking experience.</p></div>
-      <div class="card"><div class="icon">💳</div><h3>Automated Billing</h3><p>Send invoices and collect payments automatically, no chasing required.</p></div>
-      <div class="card"><div class="icon">📊</div><h3>Powerful Analytics</h3><p>Get insights into occupancy and revenue with beautiful reports.</p></div>
-      <div class="card"><div class="icon">🔔</div><h3>Smart Notifications</h3><p>Keep guests and staff informed with automated reminders.</p></div>
-      <div class="card"><div class="icon">🛡️</div><h3>Secure & Reliable</h3><p>Enterprise-grade security keeps your data safe.</p></div>
-      <div class="card"><div class="icon">⚡</div><h3>Lightning Fast</h3><p>Set up in minutes and start managing your berths right away.</p></div>
+<section style="background:var(--surface-2);border-block:1px solid var(--line)">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Booking</span>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem);margin:12px 0 14px">Fill the gaps when a seasonal boat is out</h2>
+      <p style="color:var(--ink-2)">A seasonal boat that leaves for a two-week cruise is a berth you can sell. Mark it as away and Tidewatch offers the gap to transients, then hands the slip back before the owner returns.</p>
+      <ul class="checks">
+        <li><span><b>Sublet while away.</b> Owners tap one button, you keep control and can share the income.</span></li>
+        <li><span><b>Fit checks built in.</b> Length, beam, draft and power needs are matched automatically.</span></li>
+        <li><span><b>No double-booking.</b> Two people can never take the same slip for the same night.</span></li>
+      </ul>
+    </div>
+    <div class="split-art panel" aria-label="Example berth calendar">
+      <div class="cal" role="img" aria-label="Seven day calendar for berths B05, B06, B07 and B08 showing seasonal, transient and open nights">
+        <span></span><span class="d">Mon</span><span class="d">Tue</span><span class="d">Wed</span><span class="d">Thu</span><span class="d">Fri</span><span class="d">Sat</span><span class="d">Sun</span>
+        <span class="b">B05</span><span class="c r s"></span><span class="c r"></span><span class="c r"></span><span class="c r"></span><span class="c r"></span><span class="c r"></span><span class="c r e"></span>
+        <span class="b">B06</span><span class="c r s"></span><span class="c r"></span><span class="c r e"></span><span class="c"></span><span class="c"></span><span class="c t s"></span><span class="c t e"></span>
+        <span class="b">B07</span><span class="c t s"></span><span class="c t"></span><span class="c t e"></span><span class="c"></span><span class="c r s"></span><span class="c r"></span><span class="c r e"></span>
+        <span class="b">B08</span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span>
+      </div>
+      <div class="legend" style="padding-top:16px">
+        <span><i style="background:var(--brand)"></i>Seasonal</span>
+        <span><i style="background:var(--accent)"></i>Transient</span>
+        <span><i style="background:var(--free);border:1px solid var(--line)"></i>Open to sell</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="pricing" id="pricing">
-  <div class="container">
-    <h2>Simple, transparent pricing</h2>
-    <p class="sub">Choose the plan that fits your marina</p>
-    <div class="grid">
-      <div class="card plan"><h3>Starter</h3><div class="price">$49<span>/mo</span></div><ul><li>Up to 30 berths</li><li>Online bookings</li><li>Email support</li></ul><a href="#" class="btn btn-outline">Choose Plan</a></div>
-      <div class="card plan popular"><h3>Professional</h3><div class="price">$129<span>/mo</span></div><ul><li>Up to 100 berths</li><li>Automated billing</li><li>Analytics</li><li>Priority support</li></ul><a href="#" class="btn">Choose Plan</a></div>
-      <div class="card plan"><h3>Enterprise</h3><div class="price">Custom</div><ul><li>Unlimited berths</li><li>Multiple locations</li><li>Dedicated manager</li></ul><a href="#" class="btn btn-outline">Contact Us</a></div>
+<section id="billing">
+  <div class="wrap split rev">
+    <div class="split-art panel invoice">
+      <h4>Invoice TW-0412 &middot; June</h4>
+      <div class="meta">Berth A14 &middot; M/V Sandpiper, 9.8 m</div>
+      <table>
+        <tr><td>Seasonal berth, monthly<span class="sub">9.8 m at $14.50 per metre</span></td><td>$142.10</td></tr>
+        <tr><td>Shore power<span class="sub">212 kWh at $0.24 (readings 14 May to 12 Jun)</span></td><td>$50.88</td></tr>
+        <tr><td>Water<span class="sub">3.4 m&sup3;</span></td><td>$6.80</td></tr>
+        <tr><td>Pump-out, 2 visits</td><td>$30.00</td></tr>
+        <tr class="total"><td>Total due 1 July</td><td>$229.78</td></tr>
+      </table>
+    </div>
+    <div>
+      <span class="eyebrow">Billing</span>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem);margin:12px 0 14px">Close the month in an afternoon</h2>
+      <p style="color:var(--ink-2)">Berth rent, metered utilities and one-off charges roll into one clear invoice per boat. Run the whole month, review the exceptions, send. Example figures shown.</p>
+      <ul class="checks">
+        <li><span><b>Itemised and fair.</b> Customers see exactly how each kilowatt was counted, which means fewer disputes.</span></li>
+        <li><span><b>Automatic reminders.</b> Polite nudges go out on a schedule you set, and late fees apply only if you want them.</span></li>
+        <li><span><b>Clean exports.</b> Send totals to your accountant as CSV, ready for the books.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="container">
-    <h2>Ready to transform your marina?</h2>
-    <p>Join hundreds of marinas already saving hours every week.</p>
-    <a href="#" class="btn">Get Started Today</a>
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From spreadsheet to running in a week</h2>
+      <p>You should not have to stop running a marina to start using software.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>We import your marina</h3><p>Send us your berth list, rates and current contracts in whatever shape they are in. We build your dock map and load your customers.</p></li>
+      <li><h3>You open for booking</h3><p>Turn on the online booking page and share the link on your website and Google listing. Staff get a short walkthrough on a call.</p></li>
+      <li><h3>Tidewatch does the chasing</h3><p>Confirmations, deposits, meter billing and payment reminders go out on their own. You get a daily summary of what needs a human.</p></li>
+    </ol>
   </div>
 </section>
 
-<footer>© 2026 Tidewatch. All rights reserved.</footer>
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple plans sized to your marina</h2>
+      <p>Flat monthly price by berth count. No per-booking commission and no setup fee. Sample pricing shown.</p>
+    </div>
+    <div class="plans">
+      <div class="plan-card">
+        <h3>Dock</h3>
+        <p class="for">Up to 40 berths</p>
+        <div class="price">$79 <small>/ month</small></div>
+        <ul><li>Berth calendar and waitlist</li><li>Online transient booking</li><li>Invoicing and card payments</li><li>Email support</li></ul>
+        <a class="btn btn-ghost" href="#demo">Book a demo</a>
+      </div>
+      <div class="plan-card pop">
+        <h3>Harbour</h3>
+        <p class="for">41 to 100 berths</p>
+        <div class="price">$149 <small>/ month</small></div>
+        <ul><li>Everything in Dock</li><li>Shore power and water metering</li><li>Insurance and document tracking</li><li>Accounting export</li><li>Phone support</li></ul>
+        <a class="btn btn-primary" href="#demo">Book a demo</a>
+      </div>
+      <div class="plan-card">
+        <h3>Marina</h3>
+        <p class="for">101 to 150 berths</p>
+        <div class="price">$249 <small>/ month</small></div>
+        <ul><li>Everything in Harbour</li><li>Multiple staff roles and permissions</li><li>Fuel dock and service charges</li><li>Priority onboarding</li></ul>
+        <a class="btn btn-ghost" href="#demo">Book a demo</a>
+      </div>
+    </div>
+    <p class="fine">Card processing fees are charged by the payment provider and passed through at cost.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Things marina owners ask first</h2>
+    </div>
+    <div class="faq">
+      <details><summary>We have 30 berths and one person in the office. Is this too much?</summary><p>No, that is exactly who we built it for. Most of the setup is done by us, and the daily routine is checking the arrivals list and approving a few messages.</p></details>
+      <details><summary>Can we keep our current accounting software?</summary><p>Yes. Tidewatch handles berth billing and payments, and exports clean totals so your bookkeeper can post them to the system you already use.</p></details>
+      <details><summary>Do boaters need to create an account to book?</summary><p>Visiting boaters can book as guests with an email address. Seasonal holders get a simple portal to view invoices, update insurance and mark their boat as away.</p></details>
+      <details><summary>What happens to our data if we leave?</summary><p>It is yours. You can export berths, customers, bookings and invoices as CSV at any time, with no fee.</p></details>
+      <details><summary>Does it work on the dock with patchy signal?</summary><p>The meter-reading screen is designed for tablets and phones, and queues readings until you are back in range so nothing is lost.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="demo" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <h2>See your marina in Tidewatch</h2>
+        <p>Book a 20-minute call. Tell us your berth count and how you take bookings today, and we will show you what the first week looks like.</p>
+      </div>
+      <form id="demoForm" novalidate>
+        <div class="fields" style="display:grid;gap:12px">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Number of berths
+            <select name="berths">
+              <option>20 to 40</option><option>41 to 100</option><option>101 to 150</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Request a demo</button>
+        </div>
+        <p class="thanks" role="status">Thanks. We will reply within one working day to find a time.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Tidewatch. Software for small marinas.</span>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#demo">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Build the marina plan: three piers, berths on both sides.
+  var svg=document.getElementById('marina'),NS='http://www.w3.org/2000/svg',html='',occ=0,total=0;
+  // status map: o occupied, a arriving, f free
+  var piers=[
+    {x:70, id:'A', L:'ooofoooaoofo', R:'oofooooofooo'},
+    {x:210,id:'B', L:'ofooaofooofo', R:'ooooofoaoooo'},
+    {x:350,id:'C', L:'fooofoooofoo', R:'ooaoooofooof'}
+  ];
+  var col={o:'var(--busy)',a:'var(--accent)',f:'var(--free)'};
+  html+='<rect x="0" y="0" width="480" height="30" fill="var(--surface)" opacity=".55"/>';
+  html+='<rect x="0" y="28" width="480" height="3" fill="var(--line)"/>';
+  html+='<text x="12" y="20" font-size="11" font-weight="700" fill="var(--ink-2)" font-family="sans-serif">SHORE</text>';
+  piers.forEach(function(p){
+    // walkway from shore
+    html+='<rect x="'+(p.x+12)+'" y="30" width="16" height="290" rx="3" fill="var(--surface)" stroke="var(--line)"/>';
+    html+='<text x="'+(p.x+20)+'" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" font-family="sans-serif">'+p.id+'</text>';
+    for(var i=0;i<12;i++){
+      var y=62+i*21;
+      [['L',p.x-14],['R',p.x+30]].forEach(function(s){
+        var st=p[s[0]].charAt(i);total++;if(st!=='f')occ++;
+        html+='<rect x="'+s[1]+'" y="'+y+'" width="26" height="17" rx="4" fill="'+col[st]+'"'+(st==='f'?' stroke="var(--line)"':'')+'/>';
+      });
+    }
+  });
+  svg.innerHTML=html;
+  document.getElementById('occ').textContent=occ+' of '+total+' berths in use';
+})();
+document.getElementById('demoForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this;
+  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){
+    (f.name.value.trim()?f.email:f.name).focus();return;
+  }
+  f.classList.add('sent');
+});
+</script>
 </body>
 </html>

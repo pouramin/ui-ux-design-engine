@@ -14,11 +14,16 @@ rendering loop and no tools. The "with skill" side follows `SKILL.md` and its wo
 
 ## Disclosure (read before trusting the comparison)
 
-- The same agent (Claude) wrote both sides, and had already read the skill before writing the
-  baselines. The baselines are therefore *not* a pristine "never saw the skill" run; they are
-  written as a quick one-shot in default style. Treat the comparison as illustrative, not as a
-  controlled study.
+- **Without-skill pages (current, since v1.0.5)** were written by three fresh agent sessions that
+  each received only the brief above, wrote one file in a single pass, and did not render, run or
+  read anything else (each made exactly one tool call: writing the file). They had no access to
+  the skill by design. They are the model's default one-shot output, and they are good: more
+  sections, more interaction, dark mode, richer content than the with-skill pages.
+- The first version of this showcase used baselines I wrote myself after reading the skill. Those
+  were weaker than a clean run, so they overstated the skill's effect and were replaced.
+- **With-skill pages** were written by me, following the skill's workflow, with several fix
+  iterations driven by its tools and by looking at screenshots.
 - Both sides are measured with the skill's own tools, which the with-skill side was tuned to
-  pass. The tools are an objective check of *specific* defects (contrast, overflow, axe rules,
-  focus, RTL structure) but say nothing about taste. Screenshots are shown so you can judge
-  that yourself.
+  pass. The tools check specific defects (contrast, overflow, axe rules, RTL structure); they say
+  nothing about taste, richness or fit. Judge the screenshots yourself.
+- Three briefs, one run per side: illustrative, not statistics.

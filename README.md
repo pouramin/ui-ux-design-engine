@@ -1,5 +1,7 @@
 # ui-ux-design-engine
 
+[![ci](https://github.com/pouramin/ui-ux-design-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/pouramin/ui-ux-design-engine/actions/workflows/ci.yml)
+
 An [Agent Skill](https://agentskills.io) that makes a coding agent work like a senior product
 designer and design engineer: understand the product, choose an art direction on purpose, build
 a token-based design system, then **render the result, look at it, and measure it** before
@@ -14,9 +16,10 @@ AUDIT.md               strengths and weaknesses, with evidence
 
 ## Does it help? A small, honest comparison
 
-Same brief, built twice: once as a quick one-shot, once following the skill. Both measured by
-the skill's own tools. Full numbers: [`showcase/RESULTS.md`](showcase/RESULTS.md); open
-[`showcase/index.html`](showcase/index.html) for the gallery.
+Same brief, built twice: a fresh agent session with only the brief (no skill, one pass, nothing
+rendered) and a run that follows the skill. Both measured by the skill's own tools. Full numbers:
+[`showcase/RESULTS.md`](showcase/RESULTS.md); open [`showcase/index.html`](showcase/index.html)
+for the gallery.
 
 | | Without skill | With skill |
 |---|---|---|
@@ -24,21 +27,24 @@ the skill's own tools. Full numbers: [`showcase/RESULTS.md`](showcase/RESULTS.md
 | Dashboard | <img src="showcase/02-dashboard/without-skill/shots/index-html-1280-light.png" width="300"> | <img src="showcase/02-dashboard/with-skill/shots/index-html-1280-light.png" width="300"> |
 | Persian RTL checkout | <img src="showcase/03-persian-checkout/without-skill/shots/index-html-1280-light.png" width="300"> | <img src="showcase/03-persian-checkout/with-skill/shots/index-html-1280-light.png" width="300"> |
 
-Findings from the deterministic tools (critical + major, summed over responsive, accessibility
-and RTL checks; the full per-severity table is in `RESULTS.md`):
+Critical + major findings from the responsive, accessibility and RTL tools (counted per viewport
+or per check; the full table is in `RESULTS.md`):
 
 | Page | Without skill | With skill |
 |---|---|---|
-| Landing | 7 major, counted per viewport (672 px overflow on a 375 px phone, off-screen buttons, 2.5:1 contrast) | 0 |
-| Dashboard | 5 major, counted per viewport (overflow on mobile, contrast) | 0 |
-| Persian checkout | 1 critical, 4 major, counted per viewport (unlabeled select, physical CSS in RTL, overflow, contrast) | 0 |
+| Landing | 9 major (off-screen controls, contrast, small text) | 0 |
+| Dashboard | 5 major (horizontal overflow on phones, contrast, truncated text) | 0 |
+| Persian checkout | 6 major (letter-spacing on Persian text, physical left/right CSS, contrast, small Persian text) | 0 |
 
-**Read this before quoting the table.** The same agent wrote both sides and had already read the
-skill, so the baselines are not a clean "never saw the skill" run; the tools are the skill's own,
-and the with-skill pages were tuned to pass them; the with-skill side took several times more steps.
-Tools measure specific defects, not taste - judge the screenshots yourself. Several real defects in
-the with-skill pages (a gap under form legends, a wrapped CTA, a swatch invisible in dark mode)
-passed every tool and were found only by looking, which is the skill's own point.
+**What this does and does not show.**
+- The clean one-shot pages are strong: richer content, more interaction and dark mode than the
+  with-skill pages, which are plainer. The skill's measurable edge here is **fewer defects**
+  (phones, contrast, RTL correctness), not a richer or prettier design. Whether the plainer,
+  checked result is better for you is a judgement call - look at the screenshots.
+- I wrote the with-skill side and tuned it to pass the same tools that score it; three briefs and
+  one run per side is illustrative, not statistics. Two real defects in the with-skill pages (a
+  wrapped CTA, a swatch invisible in dark mode) passed every tool and were found only by looking.
+- An earlier version of this table used weaker baselines I wrote myself; see `showcase/BRIEFS.md`.
 
 ## Install
 
@@ -54,9 +60,9 @@ Per-agent folders, usage examples and the tool list are in
 
 ## Status
 
-v1.0.4. 162 tests (117 Python + 45 Node) pass locally on Windows. CI (Linux + Windows) is in
-`.github/workflows/ci.yml`; its first Windows runs found a real encoding bug that is fixed in
-1.0.4. Check the Actions tab for the current result. Not tested: automatic activation in each
+v1.0.5. 162 tests (117 Python + 45 Node) pass locally on Windows. CI (Linux + Windows,
+`.github/workflows/ci.yml`) was green at v1.0.4; its first Windows runs found a real encoding bug
+that is fixed there. Check the Actions tab for the current result. Not tested: automatic activation in each
 agent, screen readers, real devices, non-Chromium browsers. See [`AUDIT.md`](AUDIT.md).
 
 ## Licence

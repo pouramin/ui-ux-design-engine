@@ -145,7 +145,7 @@
         "fontWeight": "{font.weight.400}",
         "lineHeight": 1.5,
         "letterSpacing": {
-          "value": 0.102,
+          "value": 0.12,
           "unit": "px"
         }
       },

@@ -8,33 +8,33 @@ These tools test specific defects; they do **not** measure design quality - look
 
 | Tool | Without skill | With skill |
 |---|---|---|
-| `audit_design` | 4 minor, 2 info | 0 |
-| `check_responsive` | 6 major | 0 |
+| `audit_design` | 2 major, 3 minor, 1 info | 0 |
+| `check_responsive` | 8 major, 8 minor, 3 info | 0 |
 | `check_accessibility` | 1 major | 0 |
 | `check_interactions` | 1 info | 1 info |
 
-Finding ids without skill: `AG01`, `AG06`, `AG11`, `DS01`, `DS02`, `R03`, `axe:color-contrast`, `horizontal-overflow`, `no-hover-feedback`, `offscreen-control`
+Finding ids without skill: `A11Y05`, `A11Y06`, `A11Y11`, `DS02`, `DS04`, `I18N01`, `axe:color-contrast`, `no-hover-feedback`, `offscreen-control`, `small-text`, `touch-target-advisory`
 
 ## Operations dashboard
 
 | Tool | Without skill | With skill |
 |---|---|---|
-| `audit_design` | 4 minor, 3 info | 0 |
-| `check_responsive` | 4 major | 3 info |
-| `check_accessibility` | 1 major | 0 |
+| `audit_design` | 3 minor, 1 info | 0 |
+| `check_responsive` | 3 major, 8 minor, 8 info | 3 info |
+| `check_accessibility` | 2 major | 0 |
 | `check_interactions` | 1 info | 1 info |
 
-Finding ids without skill: `A11Y11`, `AG01`, `AG05`, `DS01`, `I18N01`, `R02`, `R03`, `axe:color-contrast`, `horizontal-overflow`, `no-hover-feedback`
+Finding ids without skill: `A11Y06`, `I18N01`, `P04`, `R01`, `axe:color-contrast`, `axe:label-content-name-mismatch`, `horizontal-overflow`, `no-hover-feedback`, `small-text`, `touch-target-advisory`, `truncated-text`
 
 ## Persian RTL checkout
 
 | Tool | Without skill | With skill |
 |---|---|---|
-| `audit_design` | 2 major, 1 minor, 1 info | 0 |
-| `check_responsive` | 1 major, 8 minor, 3 info | 2 info |
-| `check_accessibility` | 1 critical, 1 major | 0 |
+| `audit_design` | 3 major, 2 minor | 0 |
+| `check_responsive` | 3 info | 2 info |
+| `check_accessibility` | 2 major | 0 |
 | `check_interactions` | 1 info | 1 info |
-| `check_rtl` | 2 major, 2 minor | 0 |
+| `check_rtl` | 4 major, 2 minor | 0 |
 
-Finding ids without skill: `A11Y04`, `A11Y06`, `I18N01`, `R03`, `axe:color-contrast`, `axe:select-name`, `horizontal-overflow`, `no-hover-feedback`, `physical-css`, `small-persian-text`, `small-text`, `touch-target-advisory`
+Finding ids without skill: `AG04`, `DS02`, `I18N01`, `I18N02`, `P04`, `axe:color-contrast`, `axe:label-content-name-mismatch`, `letter-spacing-arabic`, `no-hover-feedback`, `physical-css`, `small-persian-text`, `touch-target-advisory`
 

@@ -13,30 +13,30 @@
   {
    "viewport": "375x812",
    "colorScheme": "light",
-   "violations": 1,
-   "incomplete": 0,
-   "passes": 14
+   "violations": 2,
+   "incomplete": 1,
+   "passes": 26
   },
   {
    "viewport": "375x812",
    "colorScheme": "dark",
-   "violations": 1,
-   "incomplete": 0,
-   "passes": 14
+   "violations": 2,
+   "incomplete": 1,
+   "passes": 26
   },
   {
    "viewport": "1280x800",
    "colorScheme": "light",
-   "violations": 1,
-   "incomplete": 0,
-   "passes": 14
+   "violations": 2,
+   "incomplete": 1,
+   "passes": 25
   },
   {
    "viewport": "1280x800",
    "colorScheme": "dark",
-   "violations": 1,
-   "incomplete": 0,
-   "passes": 14
+   "violations": 2,
+   "incomplete": 1,
+   "passes": 25
   }
  ],
  "findings": [
@@ -48,63 +48,139 @@
    "message": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds Seen in: 375x812/light, 375x812/dark, 1280x800/light, 1280x800/dark.",
    "wcag": "1.4.3",
    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-   "count": 17,
+   "count": 116,
    "evidence": [
     {
-     "selector": ".stat:nth-child(1) > .trend",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #10b981, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<div class=\"trend\">↑ 8% from yesterday</div>"
+     "selector": ".logo > div > small",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 3.7 (foreground color: #6b8089, background color: #eef3f5, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<small>Harbourside Marina · Operations</small>"
     },
     {
-     "selector": ".stat:nth-child(2) > .down.trend",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 3.76 (foreground color: #ef4444, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<div class=\"trend down\">↓ 3% from yesterday</div>"
+     "selector": "#kArr > .lbl",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<div class=\"lbl\">Arrivals today</div>"
     },
     {
-     "selector": ".stat:nth-child(3) > .trend",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #10b981, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<div class=\"trend\">↑ 12% this week</div>"
+     "selector": "#kDep > .lbl",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<div class=\"lbl\">Departures today</div>"
     },
     {
-     "selector": ".stat:nth-child(4) > .down.trend",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 3.76 (foreground color: #ef4444, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<div class=\"trend down\">↑ 5 invoices</div>"
+     "selector": "#kOcc > .lbl",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<div class=\"lbl\">Berth occupancy</div>"
     },
     {
-     "selector": "th:nth-child(1)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<th>Vessel</th>"
+     "selector": "#kOver > .lbl",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<div class=\"lbl\">Overdue payments</div>"
     },
     {
-     "selector": "th:nth-child(2)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<th>Berth</th>"
+     "selector": "#schedHint",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<span class=\"hint\" id=\"schedHint\">0 of 13 complete</span>"
     },
     {
-     "selector": "th:nth-child(3)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<th>Time</th>"
+     "selector": "li:nth-child(1) > .time > small",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<small>Out</small>"
     },
     {
-     "selector": "th:nth-child(4)",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #9ca3af, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<th>Status</th>"
+     "selector": ".dep",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.36 (foreground color: #5b5bd6, background color: #e6e6fb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<span class=\"tag dep\">Next up</span>"
     },
     {
-     "selector": "tr:nth-child(2) > td:nth-child(4) > .in.pill",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 3.32 (foreground color: #059669, background color: #d1fae5, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<span class=\"pill in\">Arriving</span>"
+     "selector": "li:nth-child(2) > .time > small",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<small>Out</small>"
     },
     {
-     "selector": "tr:nth-child(3) > td:nth-child(4) > .out.pill",
-     "detail": "Fix any of the following: Element has insufficient color contrast of 3.95 (foreground color: #dc2626, background color: #fee2e2, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
-     "html": "<span class=\"pill out\">Departing</span>"
+     "selector": "li:nth-child(3) > .time > small",
+     "detail": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #6b8089, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "html": "<small>Out</small>"
     }
    ],
    "recommendation": "See https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+  },
+  {
+   "id": "axe:label-content-name-mismatch",
+   "severity": "major",
+   "impact": "serious",
+   "title": "Elements must have their visible text as part of their accessible name",
+   "message": "Ensure that elements labelled through their content must have their visible text as part of their accessible name Seen in: 375x812/light, 375x812/dark, 1280x800/light, 1280x800/dark.",
+   "wcag": "2.5.3",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "count": 42,
+   "evidence": [
+    {
+     "selector": "button[data-b=\"A01\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth occupied\" data-b=\"A01\" aria-pressed=\"false\" aria-label=\"Berth A01, Salt &amp; Sage, occupied\"><span class=\"id\">A01</span><span class=\"nm\">Salt &amp; Sage</span></but"
+    },
+    {
+     "selector": "button[data-b=\"A02\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth occupied\" data-b=\"A02\" aria-pressed=\"false\" aria-label=\"Berth A02, Marlow, occupied\"><span class=\"id\">A02</span><span class=\"nm\">Marlow</span></button>"
+    },
+    {
+     "selector": "button[data-b=\"A03\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth occupied\" data-b=\"A03\" aria-pressed=\"false\" aria-label=\"Berth A03, Kittiwake, occupied\"><span class=\"id\">A03</span><span class=\"nm\">Kittiwake</span></button>"
+    },
+    {
+     "selector": "button[data-b=\"A04\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth maintenance\" data-b=\"A04\" aria-pressed=\"false\" aria-label=\"Berth A04, Out of service, out of service\"><span class=\"id\">A04</span><span class=\"nm\">Out of service</spa"
+    },
+    {
+     "selector": "button[data-b=\"A05\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth occupied\" data-b=\"A05\" aria-pressed=\"false\" aria-label=\"Berth A05, Blue Heron, occupied\"><span class=\"id\">A05</span><span class=\"nm\">Blue Heron</span></button>"
+    },
+    {
+     "selector": "button[data-b=\"A06\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth departing\" data-b=\"A06\" aria-pressed=\"false\" aria-label=\"Berth A06, Second Wind, departing 10:00\"><span class=\"id\">A06</span><span class=\"nm\">Second Wind</span></but"
+    },
+    {
+     "selector": "button[data-b=\"A07\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth reserved\" data-b=\"A07\" aria-pressed=\"false\" aria-label=\"Berth A07, Gannet, arriving 11:00\"><span class=\"id\">A07</span><span class=\"nm\">Gannet</span></button>"
+    },
+    {
+     "selector": "button[data-b=\"A08\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth occupied\" data-b=\"A08\" aria-pressed=\"false\" aria-label=\"Berth A08, Pelican's Rest, occupied\"><span class=\"id\">A08</span><span class=\"nm\">Pelican's Rest</span></butto"
+    },
+    {
+     "selector": "button[data-b=\"A09\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth vacant\" data-b=\"A09\" aria-pressed=\"false\" aria-label=\"Berth A09, Vacant, vacant\"><span class=\"id\">A09</span><span class=\"nm\">Vacant</span></button>"
+    },
+    {
+     "selector": "button[data-b=\"A10\"]",
+     "detail": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"berth occupied\" data-b=\"A10\" aria-pressed=\"false\" aria-label=\"Berth A10, Tern, occupied\"><span class=\"id\">A10</span><span class=\"nm\">Tern</span></button>"
+    }
+   ],
+   "recommendation": "See https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI"
   }
  ],
- "needsReview": [],
+ "needsReview": [
+  {
+   "id": "color-contrast",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "nodes": 132,
+   "contexts": [
+    "375x812/light",
+    "375x812/dark",
+    "1280x800/light",
+    "1280x800/dark"
+   ]
+  }
+ ],
  "manualChecks": [
   {
    "sc": "1.1.1",
@@ -177,7 +253,7 @@
  ],
  "summary": {
   "critical": 0,
-  "major": 1,
+  "major": 2,
   "minor": 0,
   "info": 0
  },

@@ -1,96 +1,514 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tidewatch Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewatch Marina Operations</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f3f4f6; color: #111827; display: flex; min-height: 100vh; }
-  .sidebar { width: 240px; background: #1e1b4b; color: #c7d2fe; padding: 24px 16px; flex-shrink: 0; }
-  .sidebar h2 { color: #fff; margin-bottom: 32px; padding-left: 12px; }
-  .sidebar a { display: block; padding: 12px; border-radius: 12px; color: #c7d2fe; text-decoration: none; margin-bottom: 4px; }
-  .sidebar a.active { background: #4338ca; color: #fff; }
-  .main { flex: 1; padding: 32px; }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
-  .header h1 { font-size: 28px; }
-  .header .user { background: #fff; padding: 8px 16px; border-radius: 9999px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
-  .stat { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
-  .stat .label { color: #6b7280; font-size: 14px; }
-  .stat .value { font-size: 32px; font-weight: 700; margin: 8px 0; }
-  .stat .trend { color: #10b981; font-size: 14px; }
-  .stat .trend.down { color: #ef4444; }
-  .panels { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
-  .panel { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
-  .panel h3 { margin-bottom: 16px; }
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; color: #9ca3af; font-size: 13px; font-weight: 500; padding: 8px 0; }
-  td { padding: 12px 0; border-top: 1px solid #f3f4f6; font-size: 15px; }
-  .pill { padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
-  .pill.in { background: #d1fae5; color: #059669; }
-  .pill.out { background: #fee2e2; color: #dc2626; }
-  .pill.wait { background: #fef3c7; color: #d97706; }
-  .chart { height: 200px; display: flex; align-items: flex-end; gap: 12px; }
-  .bar { flex: 1; background: linear-gradient(180deg, #6366f1, #8b5cf6); border-radius: 8px 8px 0 0; }
-  .progress { height: 12px; background: #e5e7eb; border-radius: 9999px; margin: 16px 0; overflow: hidden; }
-  .progress div { width: 78%; height: 100%; background: linear-gradient(90deg, #6366f1, #a855f7); }
-  .overdue li { list-style: none; display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #f3f4f6; }
+:root{
+  --bg:#eef3f5; --surface:#ffffff; --surface-2:#f4f8fa; --line:#d5e0e5; --line-strong:#b6c7cf;
+  --ink:#10242e; --ink-2:#425a66; --ink-3:#6b8089;
+  --brand:#0b6e7f; --brand-ink:#ffffff; --brand-soft:#d9eef2;
+  --occ:#0b6e7f; --occ-ink:#ffffff;
+  --res:#b7791f; --res-soft:#fbefd5;
+  --dep:#5b5bd6; --dep-soft:#e6e6fb;
+  --warn:#b7791f; --bad:#b42318; --bad-soft:#fde8e5; --good:#18794e; --good-soft:#dff3e8;
+  --maint:#6b8089;
+  --shadow:0 1px 2px rgba(16,36,46,.06),0 4px 14px rgba(16,36,46,.05);
+  --radius:12px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1a21; --surface:#112630; --surface-2:#0e202a; --line:#1f3944; --line-strong:#2f4e5c;
+    --ink:#e6f0f3; --ink-2:#a9bec7; --ink-3:#7f97a2;
+    --brand:#4cc3d6; --brand-ink:#06232b; --brand-soft:#123845;
+    --occ:#2c8fa3; --occ-ink:#ffffff;
+    --res:#e3b24f; --res-soft:#3a2f14;
+    --dep:#9b9bf0; --dep-soft:#25254a;
+    --warn:#e3b24f; --bad:#ff8a7a; --bad-soft:#3d1a16; --good:#5fd09a; --good-soft:#14382a;
+    --maint:#7f97a2;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 40px}
+
+/* header */
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 0 16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:36px;height:36px;color:var(--brand)}
+.logo h1{margin:0;font-size:20px;letter-spacing:.2px;line-height:1.1}
+.logo small{display:block;color:var(--ink-3);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.top .meta{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:13px;color:var(--ink-2)}
+.pill b{color:var(--ink);font-weight:600}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.kpi .lbl{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .val{font-size:32px;font-weight:700;line-height:1.15;margin-top:4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi .val small{font-size:14px;font-weight:500;color:var(--ink-2)}
+.kpi .sub{font-size:13px;color:var(--ink-2);margin-top:2px}
+.kpi.alert .val{color:var(--bad)}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+
+/* panels */
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.panel>header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel h2{margin:0;font-size:16px;font-weight:650}
+.panel>header .hint{color:var(--ink-3);font-size:13px}
+.panel>header .spacer{margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.seg button{border:0;background:transparent;padding:5px 11px;font-size:13px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line-strong)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);font-weight:600}
+
+/* schedule */
+.sched{list-style:none;margin:0;padding:0}
+.mv{display:grid;grid-template-columns:56px 1fr auto;gap:4px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mv:last-child{border-bottom:0}
+.mv .time{font-weight:700;font-size:16px}
+.mv .time small{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink-3);text-transform:uppercase}
+.mv .who b{display:block}
+.mv .who span{color:var(--ink-2);font-size:13px}
+.mv .act{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mv.done{opacity:.6}
+.mv.done .who b{text-decoration:line-through;text-decoration-thickness:1px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.tag.arr{background:var(--brand-soft);color:var(--brand)}
+.tag.dep{background:var(--dep-soft);color:var(--dep)}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.tag.warn{background:var(--res-soft);color:var(--res)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.muted{background:var(--surface-2);color:var(--ink-2);border-color:var(--line)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:5px 11px;font-size:13px;font-weight:600;min-height:32px}
+.btn:hover{background:var(--brand-soft)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.55;cursor:default}
+.empty{padding:28px 16px;text-align:center;color:var(--ink-3)}
+
+/* berth map */
+.map{padding:14px 16px 6px}
+.dock{margin-bottom:14px}
+.dock h3{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;gap:8px;color:var(--ink-2);font-weight:600}
+.dock h3 span{font-weight:500;color:var(--ink-3)}
+.pier{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;padding:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;border-left:6px solid var(--line-strong)}
+.berth{position:relative;text-align:left;border:2px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:5px 6px;min-height:52px;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.berth .id{font-size:12px;font-weight:700}
+.berth .nm{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.berth.occupied{background:var(--occ);border-color:var(--occ);color:var(--occ-ink)}
+.berth.vacant{color:var(--ink-3)}
+.berth.reserved{border:2px dashed var(--res);background:var(--res-soft);color:var(--ink)}
+.berth.departing{border-color:var(--dep);color:var(--ink);background:repeating-linear-gradient(135deg,var(--dep-soft) 0 6px,var(--surface) 6px 12px)}
+.berth.maintenance{border-color:var(--maint);color:var(--ink-2);background:repeating-linear-gradient(45deg,var(--surface-2) 0 5px,var(--line) 5px 7px)}
+.berth[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 16px 10px;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;border:2px solid var(--line-strong);display:inline-block}
+.sw.occupied{background:var(--occ);border-color:var(--occ)}
+.sw.reserved{border:2px dashed var(--res);background:var(--res-soft)}
+.sw.departing{border-color:var(--dep);background:repeating-linear-gradient(135deg,var(--dep-soft) 0 3px,var(--surface) 3px 6px)}
+.sw.maintenance{border-color:var(--maint);background:repeating-linear-gradient(45deg,var(--surface-2) 0 3px,var(--line) 3px 4px)}
+.detail{margin:0 16px 16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:14px;color:var(--ink-2);min-height:44px}
+.detail b{color:var(--ink)}
+
+/* overdue */
+.full{margin-top:16px}
+.aging{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px 4px}
+.age{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.age .lbl{font-size:12px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.age .amt{font-size:20px;font-weight:700}
+.age .cnt{font-size:12px;color:var(--ink-2)}
+.age.s1{border-left:4px solid var(--warn)}
+.age.s2{border-left:4px solid #d9622b}
+.age.s3{border-left:4px solid var(--bad)}
+.tw{overflow-x:auto;padding:8px 0 4px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+td .sub{display:block;font-size:12px;color:var(--ink-3)}
+.days{font-weight:700}
+.days.s1{color:var(--warn)} .days.s2{color:#d9622b} .days.s3{color:var(--bad)}
+footer{margin-top:20px;font-size:12px;color:var(--ink-3);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:980px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .kpi .val{font-size:26px}
+  .aging{grid-template-columns:1fr}
+  .top .meta{margin-left:0}
+  .mv{grid-template-columns:48px 1fr}
+  .mv .act{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start}
+  th,td{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-  <h2>🌊 Tidewatch</h2>
-  <a class="active" href="#">📊 Dashboard</a>
-  <a href="#">⚓ Berths</a>
-  <a href="#">📅 Bookings</a>
-  <a href="#">💳 Billing</a>
-  <a href="#">⚙️ Settings</a>
-</aside>
-<div class="main">
-  <div class="header">
-    <h1>Good morning, Captain! 👋</h1>
-    <div class="user">Sarah Johnson</div>
-  </div>
+<div class="wrap">
 
-  <div class="stats">
-    <div class="stat"><div class="label">Arrivals Today</div><div class="value">12</div><div class="trend">↑ 8% from yesterday</div></div>
-    <div class="stat"><div class="label">Departures Today</div><div class="value">9</div><div class="trend down">↓ 3% from yesterday</div></div>
-    <div class="stat"><div class="label">Occupancy</div><div class="value">78%</div><div class="trend">↑ 12% this week</div></div>
-    <div class="stat"><div class="label">Overdue Payments</div><div class="value">$4,320</div><div class="trend down">↑ 5 invoices</div></div>
+<header class="top">
+  <div class="logo">
+    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="18" cy="18" r="16"/>
+      <path d="M6 21c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 6 3"/>
+      <path d="M18 7v11M18 7l6 7h-6"/>
+    </svg>
+    <div><h1>Tidewatch</h1><small>Harbourside Marina &middot; Operations</small></div>
   </div>
+  <div class="meta">
+    <span class="pill" id="today"></span>
+    <span class="pill">High water <b>11:42</b> &middot; 3.1 m</span>
+    <span class="pill">Wind <b>SW 12 kn</b></span>
+  </div>
+</header>
 
-  <div class="panels">
-    <div class="panel">
-      <h3>Today's Arrivals &amp; Departures</h3>
-      <table>
-        <tr><th>Vessel</th><th>Berth</th><th>Time</th><th>Status</th></tr>
-        <tr><td>Sea Breeze</td><td>A-12</td><td>09:30</td><td><span class="pill in">Arriving</span></td></tr>
-        <tr><td>Windchaser</td><td>B-04</td><td>10:15</td><td><span class="pill out">Departing</span></td></tr>
-        <tr><td>Ocean Dream</td><td>C-21</td><td>11:00</td><td><span class="pill in">Arriving</span></td></tr>
-        <tr><td>Lady Marie</td><td>A-07</td><td>12:45</td><td><span class="pill wait">Delayed</span></td></tr>
-        <tr><td>Blue Horizon</td><td>B-18</td><td>14:00</td><td><span class="pill out">Departing</span></td></tr>
-      </table>
-    </div>
-    <div class="panel">
-      <h3>Berth Occupancy</h3>
-      <div class="progress"><div></div></div>
-      <p>78 of 100 berths occupied</p>
-      <div class="chart" style="margin-top:24px">
-        <div class="bar" style="height:60%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:90%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:85%"></div>
+<section class="kpis" aria-label="Key figures">
+  <div class="kpi" id="kArr"></div>
+  <div class="kpi" id="kDep"></div>
+  <div class="kpi" id="kOcc"></div>
+  <div class="kpi alert" id="kOver"></div>
+</section>
+
+<div class="grid">
+  <section class="panel" aria-labelledby="hSched">
+    <header>
+      <h2 id="hSched">Today's movements</h2>
+      <span class="hint" id="schedHint"></span>
+      <div class="seg spacer" role="group" aria-label="Filter movements">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="arr" aria-pressed="false">Arrivals</button>
+        <button type="button" data-f="dep" aria-pressed="false">Departures</button>
       </div>
-    </div>
-  </div>
+    </header>
+    <ul class="sched" id="sched"></ul>
+  </section>
 
-  <div class="panel">
-    <h3>Overdue Payments</h3>
-    <ul class="overdue">
-      <li><span>Sea Breeze - A-12</span><span style="color:#ef4444">$1,200</span></li>
-      <li><span>Lady Marie - A-07</span><span style="color:#ef4444">$980</span></li>
-      <li><span>Blue Horizon - B-18</span><span style="color:#ef4444">$1,540</span></li>
-      <li><span>Wind Song - C-02</span><span style="color:#ef4444">$600</span></li>
-    </ul>
-  </div>
+  <section class="panel" aria-labelledby="hMap">
+    <header>
+      <h2 id="hMap">Berth occupancy</h2>
+      <span class="hint" id="mapHint"></span>
+    </header>
+    <div class="map" id="map"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw occupied"></i>Occupied</span>
+      <span><i class="sw"></i>Vacant</span>
+      <span><i class="sw reserved"></i>Arriving today</span>
+      <span><i class="sw departing"></i>Departing today</span>
+      <span><i class="sw maintenance"></i>Out of service</span>
+    </div>
+    <div class="detail" id="detail" aria-live="polite">Select a berth to see who is on it.</div>
+  </section>
 </div>
+
+<section class="panel full" aria-labelledby="hOver">
+  <header>
+    <h2 id="hOver">Overdue payments</h2>
+    <span class="hint" id="overHint"></span>
+    <div class="seg spacer" role="group" aria-label="Sort overdue payments">
+      <button type="button" data-s="days" aria-pressed="true">Oldest first</button>
+      <button type="button" data-s="amt" aria-pressed="false">Largest first</button>
+    </div>
+  </header>
+  <div class="aging" id="aging"></div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th scope="col">Customer / vessel</th>
+        <th scope="col">Berth</th>
+        <th scope="col">Invoice</th>
+        <th scope="col" class="num">Days overdue</th>
+        <th scope="col" class="num">Amount</th>
+        <th scope="col">Last contact</th>
+        <th scope="col"><span class="sr">Action</span></th>
+      </tr></thead>
+      <tbody id="overBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>Sample data for demonstration. Actions update this view only.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- helpers ---------- */
+var NOW = new Date();
+var nowMin = NOW.getHours()*60 + NOW.getMinutes();
+function mins(t){var p=t.split(":");return +p[0]*60 + +p[1];}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);}
+function $(id){return document.getElementById(id);}
+function fmtDate(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+
+/* ---------- data ---------- */
+var docks = [
+  {k:"A", name:"Dock A", note:"up to 36 ft", n:12, max:36},
+  {k:"B", name:"Dock B", note:"up to 45 ft", n:12, max:45},
+  {k:"C", name:"Dock C", note:"up to 65 ft", n:10, max:65},
+  {k:"D", name:"Dock D · Visitors", note:"transient, up to 50 ft", n:8, max:50}
+];
+
+/* resident boats: berth -> [name, owner, length ft, contract] */
+var residents = {
+  A01:["Salt & Sage","R. Hayes",34,"Seasonal"], A02:["Marlow","T. Okafor",32,"Annual"],
+  A03:["Kittiwake","J. Lindqvist",30,"Annual"], A05:["Blue Heron","M. Duarte",35,"Seasonal"],
+  A06:["Second Wind","P. Nakamura",33,"Transient"], A08:["Pelican's Rest","D. Whitcombe",31,"Annual"],
+  A10:["Tern","S. Abara",28,"Annual"], A11:["Odalisque","C. Fenwick",36,"Seasonal"],
+  B01:["Moonraker","L. Ferreira",42,"Annual"], B02:["Cormorant","H. Vance",38,"Annual"],
+  B03:["Aquila","B. Strand",40,"Seasonal"], B04:["Windrose","G. Imani",41,"Transient"],
+  B05:["Fair Isle","A. Cartwright",37,"Annual"], B06:["Grey Goose","N. Petrov",44,"Annual"],
+  B08:["Sundowner","E. Moreau",39,"Seasonal"], B09:["Lark","K. Osei",36,"Transient"],
+  B10:["Tamsin","V. Holloway",43,"Annual"], B11:["Nautilus II","F. Delacroix",45,"Annual"],
+  C01:["Osprey","Halden Charters",58,"Annual"], C02:["Serenissima","W. Rothwell",62,"Annual"],
+  C03:["Meridian","I. Castellano",55,"Transient"], C04:["Zephyr","Blue Line Sailing",60,"Annual"],
+  C05:["Tolliver","O. Brandt",52,"Seasonal"], C08:["Marguerite","Y. Tanaka",64,"Annual"],
+  C09:["High Tide","U. Pemberton",57,"Seasonal"],
+  D02:["Halcyon","Visiting - Ross",44,"Transient"], D03:["Brigid","Visiting - Quinn",38,"Transient"],
+  D05:["Nordlys","Visiting - Eriksen",47,"Transient"], D07:["Wren","Visiting - Pike",33,"Transient"]
+};
+var outOfService = {A04:"Pile replacement, back Thu", C10:"Power pedestal fault", B12:"Dredging survey"};
+
+/* today's movements */
+var moves = [
+  {id:1,type:"dep",time:"08:30",boat:"Halcyon",owner:"Visiting - Ross",loa:44,berth:"D02",note:"Fuel first, then out"},
+  {id:2,type:"dep",time:"09:30",boat:"Windrose",owner:"G. Imani",loa:41,berth:"B04",note:"Pump-out booked"},
+  {id:3,type:"dep",time:"10:00",boat:"Second Wind",owner:"P. Nakamura",loa:33,berth:"A06",note:"Returning Sunday"},
+  {id:4,type:"arr",time:"10:30",boat:"Finn's Folly",owner:"R. Gallagher",loa:28,berth:"A12",note:"Annual holder, back from refit"},
+  {id:5,type:"arr",time:"11:00",boat:"Gannet",owner:"S. Whitlock",loa:34,berth:"A07",note:"Two nights, needs shore power"},
+  {id:6,type:"dep",time:"11:45",boat:"Lark",owner:"K. Osei",loa:36,berth:"B09",note:""},
+  {id:7,type:"arr",time:"12:15",boat:"Aurelia",owner:"M. Berkeley",loa:40,berth:"B07",note:"Call VHF 80 on approach"},
+  {id:8,type:"dep",time:"13:00",boat:"Meridian",owner:"I. Castellano",loa:55,berth:"C03",note:"Crane lift tomorrow, leaving early"},
+  {id:9,type:"arr",time:"13:30",boat:"Wanderlust",owner:"Visiting - Aziz",loa:46,berth:"D01",note:"Customs cleared"},
+  {id:10,type:"arr",time:"14:00",boat:"Island Girl",owner:"T. Marchetti",loa:61,berth:"C06",note:"Needs 50A power, tight turn"},
+  {id:11,type:"dep",time:"15:30",boat:"Nordlys",owner:"Visiting - Eriksen",loa:47,berth:"D05",note:""},
+  {id:12,type:"arr",time:"16:45",boat:"Petrel",owner:"J. Alder",loa:37,berth:"D04",note:"Group of six aboard"},
+  {id:13,type:"arr",time:"17:30",boat:"Calypso",owner:"Visiting - Moreno",loa:42,berth:"D06",note:"Dinner reservation at 19:30"}
+].map(function(m){m.done=false;return m;});
+
+/* overdue invoices (days = days past due) */
+var overdue = [
+  {id:"INV-2291",cust:"A. Cartwright",boat:"Fair Isle",berth:"B05",what:"Annual berth, 2nd instalment",amt:2850,days:74,contact:"Phone, 6 days ago",rem:false},
+  {id:"INV-2304",cust:"E. Moreau",boat:"Sundowner",berth:"B08",what:"Seasonal berth + power",amt:1960,days:48,contact:"Email, 12 days ago",rem:false},
+  {id:"INV-2317",cust:"Blue Line Sailing",boat:"Zephyr",berth:"C04",what:"Annual berth, 3rd instalment",amt:5400,days:41,contact:"Email, 9 days ago",rem:false},
+  {id:"INV-2330",cust:"D. Whitcombe",boat:"Pelican's Rest",berth:"A08",what:"Winter storage",amt:780,days:33,contact:"None yet",rem:false},
+  {id:"INV-2342",cust:"U. Pemberton",boat:"High Tide",berth:"C09",what:"Seasonal berth, balance",amt:3200,days:26,contact:"Email, 4 days ago",rem:false},
+  {id:"INV-2355",cust:"O. Brandt",boat:"Tolliver",berth:"C05",what:"Fuel dock account",amt:612,days:19,contact:"None yet",rem:false},
+  {id:"INV-2361",cust:"C. Fenwick",boat:"Odalisque",berth:"A11",what:"Seasonal berth, balance",amt:1450,days:12,contact:"Email, 2 days ago",rem:false},
+  {id:"INV-2377",cust:"H. Vance",boat:"Cormorant",berth:"B02",what:"Electricity, quarter",amt:224,days:6,contact:"None yet",rem:false},
+  {id:"INV-2381",cust:"S. Abara",boat:"Tern",berth:"A10",what:"Annual berth, 3rd instalment",amt:1175,days:3,contact:"None yet",rem:false}
+];
+
+/* ---------- derived berth model ---------- */
+var berths = [];
+docks.forEach(function(d){
+  for(var i=1;i<=d.n;i++){
+    var id = d.k + (i<10?"0":"") + i;
+    berths.push({id:id,dock:d.k,res:residents[id]||null,maint:outOfService[id]||null});
+  }
+});
+function moveFor(b,type){
+  for(var i=0;i<moves.length;i++) if(moves[i].berth===b.id && moves[i].type===type) return moves[i];
+  return null;
+}
+function stateOf(b){
+  if(b.maint) return {s:"maintenance"};
+  var arr = moveFor(b,"arr"), dep = moveFor(b,"dep");
+  if(arr){
+    if(arr.done) return {s:"occupied",boat:arr.boat,owner:arr.owner,loa:arr.loa,contract:"Arrived today"};
+    return {s:"reserved",boat:arr.boat,owner:arr.owner,loa:arr.loa,time:arr.time};
+  }
+  if(dep){
+    if(dep.done) return {s:"vacant"};
+    return {s:"departing",boat:dep.boat,owner:dep.owner,loa:dep.loa,time:dep.time,contract:b.res&&b.res[3]};
+  }
+  if(b.res) return {s:"occupied",boat:b.res[0],owner:b.res[1],loa:b.res[2],contract:b.res[3]};
+  return {s:"vacant"};
+}
+
+var filter = "all", sortBy = "days", selected = null;
+
+/* ---------- render: KPIs ---------- */
+function renderKpis(){
+  var arr = moves.filter(function(m){return m.type==="arr";});
+  var dep = moves.filter(function(m){return m.type==="dep";});
+  var arrLeft = arr.filter(function(m){return !m.done;}).length;
+  var depLeft = dep.filter(function(m){return !m.done;}).length;
+  var lateArr = arr.filter(function(m){return !m.done && mins(m.time)<nowMin;}).length;
+  var lateDep = dep.filter(function(m){return !m.done && mins(m.time)<nowMin;}).length;
+
+  var usable=0, occ=0, projected=0;
+  berths.forEach(function(b){
+    if(b.maint) return;
+    usable++;
+    var st = stateOf(b).s;
+    if(st==="occupied"||st==="departing") occ++;
+    if(st==="occupied"||st==="reserved") projected++;
+  });
+  var pct = Math.round(occ/usable*100), pproj = Math.round(projected/usable*100);
+  var vacant = usable-occ;
+
+  var total = overdue.reduce(function(a,o){return a+o.amt;},0);
+  var old = overdue.filter(function(o){return o.days>30;});
+  var oldTotal = old.reduce(function(a,o){return a+o.amt;},0);
+
+  $("kArr").innerHTML = '<div class="lbl">Arrivals today</div><div class="val">'+arrLeft+'<small>of '+arr.length+' to come</small></div><div class="sub">'+
+    (lateArr? lateArr+' running late':'Next: '+nextTime(arr))+'</div>';
+  $("kDep").innerHTML = '<div class="lbl">Departures today</div><div class="val">'+depLeft+'<small>of '+dep.length+' to go</small></div><div class="sub">'+
+    (lateDep? lateDep+' past scheduled time':'Next: '+nextTime(dep))+'</div>';
+  $("kOcc").innerHTML = '<div class="lbl">Berth occupancy</div><div class="val">'+pct+'%<small>'+occ+' of '+usable+' berths</small></div>'+
+    '<div class="bar" role="img" aria-label="'+pct+' percent occupied"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="sub">'+vacant+' vacant now &middot; '+pproj+'% tonight</div>';
+  $("kOver").innerHTML = '<div class="lbl">Overdue payments</div><div class="val">'+money(total)+'<small>'+overdue.length+' invoices</small></div><div class="sub">'+
+    money(oldTotal)+' over 30 days ('+old.length+')</div>';
+}
+function nextTime(list){
+  var n = list.filter(function(m){return !m.done;}).sort(function(a,b){return mins(a.time)-mins(b.time);})[0];
+  return n? n.time+' '+esc(n.boat) : 'all done';
+}
+
+/* ---------- render: schedule ---------- */
+function status(m){
+  if(m.done) return m.type==="arr" ? {c:"good",t:"Arrived"} : {c:"good",t:"Departed"};
+  var d = mins(m.time)-nowMin;
+  if(d<0) return {c:"bad", t: m.type==="arr" ? "Late · "+(-d)+" min" : "Overdue · "+(-d)+" min"};
+  if(d<=60) return {c:"warn",t:"Due in "+d+" min"};
+  return {c:"muted",t:"Scheduled"};
+}
+function renderSched(){
+  var list = moves.filter(function(m){return filter==="all"||m.type===filter;})
+                  .sort(function(a,b){return mins(a.time)-mins(b.time);});
+  var firstPending = list.filter(function(m){return !m.done;})[0];
+  $("schedHint").textContent = moves.filter(function(m){return m.done;}).length+" of "+moves.length+" complete";
+  if(!list.length){ $("sched").innerHTML='<li class="empty">Nothing scheduled.</li>'; return; }
+  $("sched").innerHTML = list.map(function(m){
+    var st = status(m);
+    var isArr = m.type==="arr";
+    var btn = m.done
+      ? '<button class="btn" type="button" data-undo="'+m.id+'">Undo</button>'
+      : '<button class="btn primary" type="button" data-done="'+m.id+'">'+(isArr?'Check in':'Check out')+'</button>';
+    return '<li class="mv'+(m.done?' done':'')+'">'+
+      '<div class="time">'+m.time+'<small>'+(isArr?'In':'Out')+'</small></div>'+
+      '<div class="who"><b>'+esc(m.boat)+'</b><span>'+esc(m.owner)+' &middot; '+m.loa+' ft &middot; Berth '+m.berth+
+        (m.note?'<br>'+esc(m.note):'')+'</span></div>'+
+      '<div class="act">'+
+        '<span class="tag '+st.c+'">'+st.t+'</span>'+
+        (m===firstPending&&!m.done?'<span class="tag '+(isArr?'arr':'dep')+'">Next up</span>':'')+
+        btn+
+      '</div></li>';
+  }).join("");
+}
+
+/* ---------- render: berth map ---------- */
+function renderMap(){
+  var html = docks.map(function(d){
+    var cells = berths.filter(function(b){return b.dock===d.k;}).map(function(b){
+      var st = stateOf(b);
+      var label = {occupied:"occupied",vacant:"vacant",reserved:"arriving "+st.time,departing:"departing "+st.time,maintenance:"out of service"}[st.s];
+      var nm = st.s==="maintenance" ? "Out of service" : st.s==="vacant" ? "Vacant" : st.boat;
+      return '<button type="button" class="berth '+st.s+'" data-b="'+b.id+'" aria-pressed="'+(selected===b.id)+'" aria-label="Berth '+b.id+', '+esc(nm)+', '+label+'">'+
+        '<span class="id">'+b.id+'</span><span class="nm">'+esc(nm)+'</span></button>';
+    }).join("");
+    var cnt = berths.filter(function(b){return b.dock===d.k && !b.maint;});
+    var o = cnt.filter(function(b){var s=stateOf(b).s;return s==="occupied"||s==="departing";}).length;
+    return '<div class="dock"><h3>'+d.name+'<span>'+o+'/'+cnt.length+' occupied &middot; '+d.note+'</span></h3><div class="pier">'+cells+'</div></div>';
+  }).join("");
+  $("map").innerHTML = html;
+  $("mapHint").textContent = berths.length+" berths on 4 docks";
+  renderDetail();
+}
+function renderDetail(){
+  var el = $("detail");
+  if(!selected){ el.innerHTML = "Select a berth to see who is on it."; return; }
+  var b = berths.filter(function(x){return x.id===selected;})[0];
+  var st = stateOf(b);
+  var txt;
+  if(st.s==="maintenance") txt = "<b>Berth "+b.id+"</b> is out of service: "+esc(b.maint)+".";
+  else if(st.s==="vacant") txt = "<b>Berth "+b.id+"</b> is vacant and available.";
+  else if(st.s==="reserved") txt = "<b>Berth "+b.id+"</b> is held for <b>"+esc(st.boat)+"</b> ("+esc(st.owner)+", "+st.loa+" ft), arriving "+st.time+".";
+  else if(st.s==="departing") txt = "<b>Berth "+b.id+"</b>: <b>"+esc(st.boat)+"</b> ("+esc(st.owner)+", "+st.loa+" ft) departs at "+st.time+".";
+  else txt = "<b>Berth "+b.id+"</b>: <b>"+esc(st.boat)+"</b> ("+esc(st.owner)+", "+st.loa+" ft)"+(st.contract?" &middot; "+esc(st.contract):"")+".";
+  var inv = overdue.filter(function(o){return o.berth===b.id;});
+  if(inv.length) txt += ' <span class="tag bad">'+money(inv[0].amt)+' overdue</span>';
+  el.innerHTML = txt;
+}
+
+/* ---------- render: overdue ---------- */
+function bucket(d){return d>60?3:d>30?2:1;}
+function renderOverdue(){
+  var b = {1:{a:0,n:0},2:{a:0,n:0},3:{a:0,n:0}};
+  overdue.forEach(function(o){var k=bucket(o.days);b[k].a+=o.amt;b[k].n++;});
+  var names = {1:"1 to 30 days",2:"31 to 60 days",3:"Over 60 days"};
+  $("aging").innerHTML = [1,2,3].map(function(k){
+    return '<div class="age s'+k+'"><div class="lbl">'+names[k]+'</div><div class="amt">'+money(b[k].a)+'</div><div class="cnt">'+b[k].n+' invoice'+(b[k].n===1?'':'s')+'</div></div>';
+  }).join("");
+  var rows = overdue.slice().sort(function(x,y){return sortBy==="days" ? y.days-x.days : y.amt-x.amt;});
+  $("overHint").textContent = overdue.filter(function(o){return o.rem;}).length+" reminded today";
+  $("overBody").innerHTML = rows.map(function(o){
+    var due = new Date(NOW.getTime()-o.days*864e5);
+    var k = bucket(o.days);
+    return '<tr>'+
+      '<td><b>'+esc(o.cust)+'</b><span class="sub">'+esc(o.boat)+'</span></td>'+
+      '<td>'+o.berth+'</td>'+
+      '<td>'+o.id+'<span class="sub">'+esc(o.what)+' &middot; due '+fmtDate(due)+'</span></td>'+
+      '<td class="num"><span class="days s'+k+'">'+o.days+' d</span></td>'+
+      '<td class="num"><b>'+money(o.amt)+'</b></td>'+
+      '<td>'+esc(o.rem?"Reminder sent today":o.contact)+'</td>'+
+      '<td>'+(o.rem?'<span class="tag good">Reminded</span>':'<button type="button" class="btn" data-rem="'+o.id+'" aria-label="Send reminder to '+esc(o.cust)+'">Send reminder</button>')+'</td>'+
+    '</tr>';
+  }).join("");
+}
+
+function renderAll(){renderKpis();renderSched();renderMap();renderOverdue();}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+  var t = e.target.closest("button"); if(!t) return;
+  if(t.dataset.f){
+    filter = t.dataset.f;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(x){x.setAttribute("aria-pressed",x===t);});
+    renderSched(); return;
+  }
+  if(t.dataset.s){
+    sortBy = t.dataset.s;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-s]"),function(x){x.setAttribute("aria-pressed",x===t);});
+    renderOverdue(); return;
+  }
+  if(t.dataset.done||t.dataset.undo){
+    var id = +(t.dataset.done||t.dataset.undo);
+    moves.forEach(function(m){if(m.id===id) m.done = !!t.dataset.done;});
+    renderAll(); return;
+  }
+  if(t.dataset.b){
+    selected = selected===t.dataset.b ? null : t.dataset.b;
+    renderMap();
+    var again = document.querySelector('[data-b="'+t.dataset.b+'"]'); if(again) again.focus();
+    return;
+  }
+  if(t.dataset.rem){
+    overdue.forEach(function(o){if(o.id===t.dataset.rem) o.rem = true;});
+    renderOverdue();
+  }
+});
+
+$("today").innerHTML = "<b>"+NOW.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+"</b>";
+renderAll();
+})();
+</script>
 </body>
 </html>

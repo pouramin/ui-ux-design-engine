@@ -7,20 +7,23 @@ judgement or could not be tested, it says so.
 ## Verdict
 
 A well-built, unusually honest skill whose **tools are its strongest part** and whose
-**process rules are its biggest cost**. In the three before/after pairs (see `showcase/`) the
-with-skill version had no mobile overflow, no contrast failures, correct RTL and a real
-visual direction, where the one-shot version had overflow and contrast defects on all three pages and the RTL defects on the Persian page. It also took several
-times more steps to produce. Use it for real UI work; do not expect it to help (or to stay
-out of the way) on a one-line CSS fix unless you scale the gates down yourself.
+**process rules were its biggest cost** (reduced in v1.0.2 with verification tiers). In the three
+before/after pairs (`showcase/`) the with-skill version had no critical/major findings from the
+tools, while clean one-shot versions written by fresh agent sessions without the skill had 9, 5
+and 6 (off-screen controls, contrast, phone overflow, Persian letter-spacing and physical CSS).
+Those one-shot pages were richer and more polished-looking than my with-skill pages, so the skill's
+demonstrated edge is **correctness**, not visual richness. It also took several times more steps.
+Use it for real UI work; do not expect it to help (or stay out of the way) on a one-line CSS fix
+unless you pick the Lite tier.
 
 ## Strengths
 
 1. **Progressive disclosure done right.** `SKILL.md` is ~100 lines (~1,950 tokens in v1.0.2; ~2,150 in
    v1.0.0); the 22 references (~42k tokens in total) and 9 workflows are loaded only when a decision needs them.
-2. **The tools find real defects and are deterministic.** On the three baseline pages they
-   found: 672 px horizontal overflow on a 375 px phone, off-screen buttons, 2.5:1 text
-   contrast, an unlabeled `<select>`, physical `left/right` CSS in an RTL page, Latin digits
-   and 11 px Persian text. The findings I checked against screenshots were real; false-positive
+2. **The tools find real defects and are deterministic.** On the three clean one-shot pages
+   (written without the skill) they found: off-screen controls, horizontal overflow on phones,
+   insufficient text contrast, small text, letter-spacing on Persian text and physical `left/right`
+   CSS in an RTL page. The findings I checked against screenshots were real; false-positive
    rate was not measured systematically.
 3. **Honesty rules are enforced, not decorative.** No invented scores, no "WCAG compliant"
    from axe, placeholders must be labelled, "I could not view screenshots" is mandatory.
@@ -32,7 +35,7 @@ out of the way) on a one-line CSS fix unless you scale the gates down yourself.
 5. **Anti-"AI look" guidance is specific and non-dogmatic** ("justified by direction or default?")
    and is backed by a static detector (`AG*` rules) rather than only prose.
 6. **Token generator is contrast-measured.** Colour roles are chosen by measurement, in
-   light and dark, with a report; 62/62 pairs passed for every preset tried.
+   light and dark, with a report; 62/62 pairs passed for every preset tried in v1.0.0 (64/64 after the v1.0.5 bg.subtle fix).
 7. **No network, no telemetry, stdlib-only Python**, MIT, tests for everything shipped
    (162 tests, all green locally on Windows after the fixes below; CI on GitHub's Windows runner found the encoding bug listed below that local runs missed).
 8. **Workflow fits a real agent loop**: brief -> direction board -> tokens -> build -> render ->
@@ -64,8 +67,9 @@ Severity is my estimate of the cost to a user, not a tool-reported value.
 - Activation inside Claude Code / Codex / Cursor / Gemini (no live discovery test).
 - Screen readers and real devices; browsers other than Chromium.
 - Native mobile/desktop workflows (documented only).
-- A clean "never saw the skill" baseline: the same agent wrote both sides and had read the
-  skill first. See `showcase/BRIEFS.md`. The comparison is illustrative, not a controlled study.
+- A controlled study: baselines are now clean (fresh sessions, brief only), but I wrote the
+  with-skill pages, there are three briefs and one run per side, and the tools are the skill's own.
+  See `showcase/BRIEFS.md`.
 
 ## Token cost (measured with `tools/token_budget.py`, 4 characters per token)
 

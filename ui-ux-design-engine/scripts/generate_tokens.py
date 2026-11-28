@@ -220,7 +220,10 @@ def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker):
     order_dark_text = [900, 950] if light else [50, 100]
     order_secondary = [600, 700, 800] if light else [400, 300, 200]
     t_primary = picker.pick(f"{mode}:text.primary", "neutral", n, order_dark_text, bgs, 7.0, "text")
-    t_secondary = picker.pick(f"{mode}:text.secondary", "neutral", n, order_secondary, bgs, 4.5, "text")
+    # text.secondary also sits on subtle panels (table headers, hovered rows); check that pair too,
+    # otherwise it passes on canvas/surface and fails on bg.subtle (4.2:1 seen in practice).
+    bgs_secondary = bgs + [("bg.subtle", col(subtle))]
+    t_secondary = picker.pick(f"{mode}:text.secondary", "neutral", n, order_secondary, bgs_secondary, 4.5, "text")
     t_tertiary = picker.pick(f"{mode}:text.tertiary", "neutral", n, order_secondary, [bgs[1]], 4.5, "text")
     t_disabled = 400 if light else 600
     b_control = picker.pick(f"{mode}:border.control", "neutral", n,
@@ -272,7 +275,7 @@ def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker):
         },
         "text": {
             "primary": tok(ref("neutral", t_primary), desc=">= 7:1 on canvas and surface"),
-            "secondary": tok(ref("neutral", t_secondary), desc=">= 4.5:1 on canvas and surface"),
+            "secondary": tok(ref("neutral", t_secondary), desc=">= 4.5:1 on canvas, surface and bg.subtle"),
             "tertiary": tok(ref("neutral", t_tertiary), desc=">= 4.5:1 on surface (placeholders, metadata)"),
             "disabled": tok(ref("neutral", t_disabled),
                             desc="Inactive UI only (WCAG 1.4.3 exempts disabled controls); never for content"),
@@ -342,6 +345,7 @@ EASINGS = {
 CONTROL_HEIGHTS = {"compact": (28, 32, 40), "comfortable": (32, 40, 48), "spacious": (40, 48, 56)}
 DENSITY_FACTOR = {"compact": 0.75, "comfortable": 1.0, "spacious": 1.25}
 SPACE_MULTIPLES = [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32]
+MIN_PX = {"xs": 12.0, "sm": 13.0}   # a modular scale steps below 12 px at the small end; never emit that
 TYPE_STEPS = [("xs", -2), ("sm", -1), ("base", 0), ("lg", 1), ("xl", 2), ("2xl", 3), ("3xl", 4),
               ("4xl", 5), ("5xl", 6)]
 ROLES = [  # role, size step, weight, family-key, line-height override
@@ -460,7 +464,7 @@ def build(cfg: dict):
     ratio_min = max(1.1, ratio - 0.08)
     css_sizes = {}
     for name, exp in TYPE_STEPS:
-        max_px = round(base * ratio ** exp, 2)
+        max_px = round(max(base * ratio ** exp, MIN_PX.get(name, 0)), 2)
         min_px = round(base * ratio_min ** exp, 2) if exp > 1 else max_px
         ext = None
         if ty.get("fluid", True) and exp > 1:
@@ -504,7 +508,7 @@ def build(cfg: dict):
                "mono": "{font.family.mono}"}
     role_css = {}
     for role, size, weight, fam in ROLES:
-        px = base * ratio ** dict(TYPE_STEPS)[size]
+        px = max(base * ratio ** dict(TYPE_STEPS)[size], MIN_PX.get(size, 0))
         lh = line_height_for(px, script, "body" if fam == "body" or role == "code" else "heading")
         tr = tracking_for(px, script)
         if role == "caption" and script == "latin":

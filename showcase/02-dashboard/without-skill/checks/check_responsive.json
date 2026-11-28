@@ -4,59 +4,78 @@
  "viewports": [
   {
    "viewport": "320x568",
-   "documentWidth": 852,
+   "documentWidth": 646,
    "viewportWidth": 320,
    "counts": {
-    "horizontal-overflow": 3
+    "horizontal-overflow": 3,
+    "small-text": 55,
+    "touch-target-advisory": 13
    }
   },
   {
    "viewport": "375x812",
-   "documentWidth": 852,
+   "documentWidth": 646,
    "viewportWidth": 375,
    "counts": {
-    "horizontal-overflow": 3
+    "horizontal-overflow": 1,
+    "small-text": 55,
+    "touch-target-advisory": 17
    }
   },
   {
    "viewport": "390x844",
-   "documentWidth": 852,
+   "documentWidth": 646,
    "viewportWidth": 390,
    "counts": {
-    "horizontal-overflow": 3
+    "horizontal-overflow": 1,
+    "small-text": 55,
+    "touch-target-advisory": 17
    }
   },
   {
    "viewport": "768x1024",
-   "documentWidth": 852,
+   "documentWidth": 768,
    "viewportWidth": 768,
    "counts": {
-    "horizontal-overflow": 2
+    "truncated-text": 3,
+    "small-text": 55
    }
   },
   {
    "viewport": "1024x768",
    "documentWidth": 1024,
    "viewportWidth": 1024,
-   "counts": {}
+   "counts": {
+    "truncated-text": 3,
+    "small-text": 55
+   }
   },
   {
    "viewport": "1280x800",
    "documentWidth": 1280,
    "viewportWidth": 1280,
-   "counts": {}
+   "counts": {
+    "truncated-text": 5,
+    "small-text": 55
+   }
   },
   {
    "viewport": "1440x900",
    "documentWidth": 1440,
    "viewportWidth": 1440,
-   "counts": {}
+   "counts": {
+    "truncated-text": 5,
+    "small-text": 55
+   }
   },
   {
    "viewport": "1920x1080",
    "documentWidth": 1920,
    "viewportWidth": 1920,
-   "counts": {}
+   "counts": {
+    "truncated-text": 5,
+    "small-text": 55
+   }
   }
  ],
  "findings": [
@@ -72,15 +91,117 @@
    "evidence": [
     {
      "selector": "html",
-     "detail": "document 852px wide in a 320px viewport"
+     "detail": "document 646px wide in a 320px viewport"
     },
     {
-     "selector": "html > body > div.main",
-     "detail": "532px past the right edge (width 612px)"
+     "selector": "#sched > li.mv:nth-of-type(1) > div.who:nth-of-type(2)",
+     "detail": "28px past the right edge (width 255px)"
     },
     {
-     "selector": "div.main > div.panels:nth-of-type(3) > div.panel:nth-of-type(2) > div.progress:nth-of-type(1) > div",
-     "detail": "448px past the right edge (width 100px)"
+     "selector": "#sched > li.mv:nth-of-type(1) > div.act:nth-of-type(3)",
+     "detail": "28px past the right edge (width 255px)"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "320x568",
+   "count": 55,
+   "evidence": [
+    {
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "320x568",
+   "count": 13,
+   "evidence": [
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(1)",
+     "detail": "38x29px"
+    },
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(2)",
+     "detail": "65x29px"
+    },
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(3)",
+     "detail": "86x29px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(11) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(12) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
     }
    ]
   },
@@ -92,19 +213,113 @@
    "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
    "wcag": "1.4.10",
    "viewport": "375x812",
-   "count": 3,
+   "count": 1,
    "evidence": [
     {
      "selector": "html",
-     "detail": "document 852px wide in a 375px viewport"
+     "detail": "document 646px wide in a 375px viewport"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "375x812",
+   "count": 55,
+   "evidence": [
+    {
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
     },
     {
-     "selector": "html > body > div.main",
-     "detail": "477px past the right edge (width 612px)"
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
     },
     {
-     "selector": "div.main > div.panels:nth-of-type(3) > div.panel:nth-of-type(2) > div.progress:nth-of-type(1) > div",
-     "detail": "393px past the right edge (width 100px)"
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "375x812",
+   "count": 17,
+   "evidence": [
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(1)",
+     "detail": "38x29px"
+    },
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(2)",
+     "detail": "65x29px"
+    },
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(3)",
+     "detail": "86x29px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
     }
    ]
   },
@@ -116,48 +331,516 @@
    "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
    "wcag": "1.4.10",
    "viewport": "390x844",
-   "count": 3,
+   "count": 1,
    "evidence": [
     {
      "selector": "html",
-     "detail": "document 852px wide in a 390px viewport"
-    },
-    {
-     "selector": "html > body > div.main",
-     "detail": "462px past the right edge (width 612px)"
-    },
-    {
-     "selector": "div.main > div.panels:nth-of-type(3) > div.panel:nth-of-type(2) > div.progress:nth-of-type(1) > div",
-     "detail": "378px past the right edge (width 100px)"
+     "detail": "document 646px wide in a 390px viewport"
     }
    ]
   },
   {
-   "id": "horizontal-overflow",
-   "severity": "major",
-   "title": "Horizontal overflow",
-   "message": "The page scrolls sideways; content is wider than the viewport.",
-   "recommendation": "Remove fixed widths, allow wrapping (min-width: 0 on flex/grid children, overflow-wrap: anywhere for long strings), use max-width: 100% on media.",
-   "wcag": "1.4.10",
-   "viewport": "768x1024",
-   "count": 2,
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "390x844",
+   "count": 55,
    "evidence": [
     {
-     "selector": "html",
-     "detail": "document 852px wide in a 768px viewport"
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
     },
     {
-     "selector": "html > body > div.main",
-     "detail": "84px past the right edge (width 612px)"
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    }
+   ]
+  },
+  {
+   "id": "touch-target-advisory",
+   "severity": "info",
+   "title": "Touch target below 44px",
+   "message": "Below the 44pt (Apple HIG) / 48dp (Material) touch recommendation on a touch viewport.",
+   "recommendation": "Consider larger targets for primary mobile actions.",
+   "viewport": "390x844",
+   "count": 17,
+   "evidence": [
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(1)",
+     "detail": "38x29px"
+    },
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(2)",
+     "detail": "65x29px"
+    },
+    {
+     "selector": "div.grid > section.panel:nth-of-type(1) > header > div.seg.spacer > button:nth-of-type(3)",
+     "detail": "86x29px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "74x32px"
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.act:nth-of-type(3) > button.btn.primary",
+     "detail": "83x32px"
+    }
+   ]
+  },
+  {
+   "id": "truncated-text",
+   "severity": "info",
+   "title": "Truncated text (ellipsis/line-clamp)",
+   "message": "Text is truncated intentionally. Ensure the full value is available (tooltip, detail view, title).",
+   "recommendation": "Keep truncation for secondary data; never truncate labels, prices, or error messages.",
+   "viewport": "768x1024",
+   "count": 3,
+   "evidence": [
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.maintenance:nth-of-type(4) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(2) > div.pier > button.berth.maintenance:nth-of-type(12) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(3) > div.pier > button.berth.maintenance:nth-of-type(10) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "768x1024",
+   "count": 55,
+   "evidence": [
+    {
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    }
+   ]
+  },
+  {
+   "id": "truncated-text",
+   "severity": "info",
+   "title": "Truncated text (ellipsis/line-clamp)",
+   "message": "Text is truncated intentionally. Ensure the full value is available (tooltip, detail view, title).",
+   "recommendation": "Keep truncation for secondary data; never truncate labels, prices, or error messages.",
+   "viewport": "1024x768",
+   "count": 3,
+   "evidence": [
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.maintenance:nth-of-type(4) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(2) > div.pier > button.berth.maintenance:nth-of-type(12) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(3) > div.pier > button.berth.maintenance:nth-of-type(10) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1024x768",
+   "count": 55,
+   "evidence": [
+    {
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    }
+   ]
+  },
+  {
+   "id": "truncated-text",
+   "severity": "info",
+   "title": "Truncated text (ellipsis/line-clamp)",
+   "message": "Text is truncated intentionally. Ensure the full value is available (tooltip, detail view, title).",
+   "recommendation": "Keep truncation for secondary data; never truncate labels, prices, or error messages.",
+   "viewport": "1280x800",
+   "count": 5,
+   "evidence": [
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.maintenance:nth-of-type(4) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.departing:nth-of-type(6) > span.nm:nth-of-type(2)",
+     "detail": "\"Second Wind\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(8) > span.nm:nth-of-type(2)",
+     "detail": "\"Pelican's Rest\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(2) > div.pier > button.berth.maintenance:nth-of-type(12) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(3) > div.pier > button.berth.maintenance:nth-of-type(10) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1280x800",
+   "count": 55,
+   "evidence": [
+    {
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    }
+   ]
+  },
+  {
+   "id": "truncated-text",
+   "severity": "info",
+   "title": "Truncated text (ellipsis/line-clamp)",
+   "message": "Text is truncated intentionally. Ensure the full value is available (tooltip, detail view, title).",
+   "recommendation": "Keep truncation for secondary data; never truncate labels, prices, or error messages.",
+   "viewport": "1440x900",
+   "count": 5,
+   "evidence": [
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.maintenance:nth-of-type(4) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.departing:nth-of-type(6) > span.nm:nth-of-type(2)",
+     "detail": "\"Second Wind\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(8) > span.nm:nth-of-type(2)",
+     "detail": "\"Pelican's Rest\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(2) > div.pier > button.berth.maintenance:nth-of-type(12) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(3) > div.pier > button.berth.maintenance:nth-of-type(10) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1440x900",
+   "count": 55,
+   "evidence": [
+    {
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    }
+   ]
+  },
+  {
+   "id": "truncated-text",
+   "severity": "info",
+   "title": "Truncated text (ellipsis/line-clamp)",
+   "message": "Text is truncated intentionally. Ensure the full value is available (tooltip, detail view, title).",
+   "recommendation": "Keep truncation for secondary data; never truncate labels, prices, or error messages.",
+   "viewport": "1920x1080",
+   "count": 5,
+   "evidence": [
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.maintenance:nth-of-type(4) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.departing:nth-of-type(6) > span.nm:nth-of-type(2)",
+     "detail": "\"Second Wind\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(1) > div.pier > button.berth.occupied:nth-of-type(8) > span.nm:nth-of-type(2)",
+     "detail": "\"Pelican's Rest\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(2) > div.pier > button.berth.maintenance:nth-of-type(12) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    },
+    {
+     "selector": "#map > div.dock:nth-of-type(3) > div.pier > button.berth.maintenance:nth-of-type(10) > span.nm:nth-of-type(2)",
+     "detail": "\"Out of service\" (horizontal clip, ellipsis)"
+    }
+   ]
+  },
+  {
+   "id": "small-text",
+   "severity": "minor",
+   "title": "Text below 12px",
+   "message": "Small rendered text is hard to read, especially on mobile.",
+   "recommendation": "Raise to the type-scale minimum (12px auxiliary, 14-16px+ body).",
+   "viewport": "1920x1080",
+   "count": 55,
+   "evidence": [
+    {
+     "selector": "#sched > li.mv:nth-of-type(1) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(2) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(3) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(4) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(5) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(6) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(7) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(8) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"OUT\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(9) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
+    },
+    {
+     "selector": "#sched > li.mv:nth-of-type(10) > div.time:nth-of-type(1) > small",
+     "detail": "11px: \"IN\""
     }
    ]
   }
  ],
  "summary": {
   "critical": 0,
-  "major": 4,
-  "minor": 0,
-  "info": 0
+  "major": 3,
+  "minor": 8,
+  "info": 8
  },
  "screenshots": [],
  "note": "Geometric checks only: they detect broken layouts, not whether a layout is well composed at each width."

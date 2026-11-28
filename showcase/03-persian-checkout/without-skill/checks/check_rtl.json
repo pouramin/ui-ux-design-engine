@@ -8,7 +8,7 @@
    "lang": "fa",
    "arabicScriptRatio": 1,
    "fonts": [
-    "Tahoma, \"Segoe UI\", sans-serif"
+    "Vazirmatn, Vazir, IRANSans, \"Segoe UI\", Tahoma, \"Noto Naskh Arabic\", system-ui, sans-serif"
    ]
   },
   {
@@ -17,7 +17,7 @@
    "lang": "fa",
    "arabicScriptRatio": 1,
    "fonts": [
-    "Tahoma, \"Segoe UI\", sans-serif"
+    "Vazirmatn, Vazir, IRANSans, \"Segoe UI\", Tahoma, \"Noto Naskh Arabic\", system-ui, sans-serif"
    ]
   }
  ],
@@ -32,8 +32,23 @@
    "count": 1,
    "evidence": [
     {
-     "selector": ".opt input",
-     "detail": "margin-left: 8px"
+     "selector": ".ltr",
+     "detail": "text-align: right"
+    }
+   ]
+  },
+  {
+   "id": "letter-spacing-arabic",
+   "severity": "major",
+   "title": "Letter-spacing on Persian/Arabic text",
+   "message": "Letter-spacing breaks cursive letter joining.",
+   "recommendation": "Set letter-spacing: 0 for :lang(fa), :lang(ar); use weight/size for emphasis instead.",
+   "viewport": "375x812",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "header.top > div.wrap > a.brand > span > b",
+     "detail": "letter-spacing: -0.2px"
     }
    ]
   },
@@ -44,15 +59,47 @@
    "message": "Arabic-script glyphs have a small x-height and dots; small sizes and tight leading hurt legibility.",
    "recommendation": "Use >= 14px (body 15-16px+) and line-height 1.6-1.9 for Persian paragraphs.",
    "viewport": "375x812",
-   "count": 2,
+   "count": 26,
    "evidence": [
     {
-     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
-     "detail": "11px"
+     "selector": "header.top > div.wrap > a.brand > span > small",
+     "detail": "12.48px"
     },
     {
-     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
-     "detail": "11px"
+     "selector": "#courierHint",
+     "detail": "12.8px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(1)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(2)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(3)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(4)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(5)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(6)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#items > li.item:nth-of-type(1) > div:nth-of-type(2) > div.meta:nth-of-type(1)",
+     "detail": "12.8px"
+    },
+    {
+     "selector": "li.item:nth-of-type(1) > div:nth-of-type(2) > div.row:nth-of-type(2) > span.price > span.unit",
+     "detail": "12.48px"
     }
    ]
   },
@@ -66,8 +113,23 @@
    "count": 1,
    "evidence": [
     {
-     "selector": ".opt input",
-     "detail": "margin-left: 8px"
+     "selector": ".ltr",
+     "detail": "text-align: right"
+    }
+   ]
+  },
+  {
+   "id": "letter-spacing-arabic",
+   "severity": "major",
+   "title": "Letter-spacing on Persian/Arabic text",
+   "message": "Letter-spacing breaks cursive letter joining.",
+   "recommendation": "Set letter-spacing: 0 for :lang(fa), :lang(ar); use weight/size for emphasis instead.",
+   "viewport": "1280x800",
+   "count": 1,
+   "evidence": [
+    {
+     "selector": "header.top > div.wrap > a.brand > span > b",
+     "detail": "letter-spacing: -0.2px"
     }
    ]
   },
@@ -78,15 +140,47 @@
    "message": "Arabic-script glyphs have a small x-height and dots; small sizes and tight leading hurt legibility.",
    "recommendation": "Use >= 14px (body 15-16px+) and line-height 1.6-1.9 for Persian paragraphs.",
    "viewport": "1280x800",
-   "count": 2,
+   "count": 26,
    "evidence": [
     {
-     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > span.small",
-     "detail": "11px"
+     "selector": "header.top > div.wrap > a.brand > span > small",
+     "detail": "12.48px"
     },
     {
-     "selector": "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(2) > span:nth-of-type(1) > span.small",
-     "detail": "11px"
+     "selector": "#courierHint",
+     "detail": "12.8px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(1)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(2)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(3)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(4)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(5)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#note-online > div.banks > span:nth-of-type(6)",
+     "detail": "12.48px"
+    },
+    {
+     "selector": "#items > li.item:nth-of-type(1) > div:nth-of-type(2) > div.meta:nth-of-type(1)",
+     "detail": "12.8px"
+    },
+    {
+     "selector": "li.item:nth-of-type(1) > div:nth-of-type(2) > div.row:nth-of-type(2) > span.price > span.unit",
+     "detail": "12.48px"
     }
    ]
   }
@@ -94,7 +188,7 @@
  "screenshots": [],
  "summary": {
   "critical": 0,
-  "major": 2,
+  "major": 4,
   "minor": 2,
   "info": 0
  },

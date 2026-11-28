@@ -80,8 +80,8 @@ export const light = {
   "font.weight.650": "650",
   "font.weight.700": "700",
   "font.weight.800": "800",
-  "font.size.xs": "0.64rem",
-  "font.size.sm": "0.8rem",
+  "font.size.xs": "0.75rem",
+  "font.size.sm": "0.8125rem",
   "font.size.base": "1rem",
   "font.size.lg": "1.25rem",
   "font.size.xl": "clamp(1.3687rem, 1.3042rem + 0.287vw, 1.5625rem)",
@@ -210,28 +210,28 @@ export const light = {
   },
   "typography.body-sm": {
     "fontFamily": "\"Source Sans 3\", \"Segoe UI\", Roboto, Arial, sans-serif",
-    "fontSize": "0.8rem",
+    "fontSize": "0.8125rem",
     "fontWeight": "400",
     "lineHeight": "1.5",
     "letterSpacing": "0"
   },
   "typography.caption": {
     "fontFamily": "\"Source Sans 3\", \"Segoe UI\", Roboto, Arial, sans-serif",
-    "fontSize": "0.64rem",
+    "fontSize": "0.75rem",
     "fontWeight": "400",
     "lineHeight": "1.5",
-    "letterSpacing": "0.102px"
+    "letterSpacing": "0.12px"
   },
   "typography.label": {
     "fontFamily": "\"Source Sans 3\", \"Segoe UI\", Roboto, Arial, sans-serif",
-    "fontSize": "0.8rem",
+    "fontSize": "0.8125rem",
     "fontWeight": "550",
     "lineHeight": "1.5",
     "letterSpacing": "0"
   },
   "typography.code": {
     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
-    "fontSize": "0.8rem",
+    "fontSize": "0.8125rem",
     "fontWeight": "400",
     "lineHeight": "1.5",
     "letterSpacing": "0"
@@ -261,7 +261,7 @@ export const light = {
   "color.bg.muted": "#d4dddc",
   "color.bg.inverse": "#2a3130",
   "color.text.primary": "#2a3130",
-  "color.text.secondary": "#6a7271",
+  "color.text.secondary": "#535b5a",
   "color.text.tertiary": "#6a7271",
   "color.text.disabled": "#9ea7a5",
   "color.text.inverse": "#f6fbfb",
@@ -269,7 +269,7 @@ export const light = {
   "color.border.subtle": "#d4dddc",
   "color.border.default": "#bdc6c5",
   "color.border.control": "#838b8a",
-  "color.border.strong": "#6a7271",
+  "color.border.strong": "#535b5a",
   "color.accent.default": "#0f766e",
   "color.accent.hover": "#096760",
   "color.accent.active": "#004f49",
@@ -387,8 +387,8 @@ export const dark = {
   "font.weight.650": "650",
   "font.weight.700": "700",
   "font.weight.800": "800",
-  "font.size.xs": "0.64rem",
-  "font.size.sm": "0.8rem",
+  "font.size.xs": "0.75rem",
+  "font.size.sm": "0.8125rem",
   "font.size.base": "1rem",
   "font.size.lg": "1.25rem",
   "font.size.xl": "clamp(1.3687rem, 1.3042rem + 0.287vw, 1.5625rem)",
@@ -517,28 +517,28 @@ export const dark = {
   },
   "typography.body-sm": {
     "fontFamily": "\"Source Sans 3\", \"Segoe UI\", Roboto, Arial, sans-serif",
-    "fontSize": "0.8rem",
+    "fontSize": "0.8125rem",
     "fontWeight": "400",
     "lineHeight": "1.5",
     "letterSpacing": "0"
   },
   "typography.caption": {
     "fontFamily": "\"Source Sans 3\", \"Segoe UI\", Roboto, Arial, sans-serif",
-    "fontSize": "0.64rem",
+    "fontSize": "0.75rem",
     "fontWeight": "400",
     "lineHeight": "1.5",
-    "letterSpacing": "0.102px"
+    "letterSpacing": "0.12px"
   },
   "typography.label": {
     "fontFamily": "\"Source Sans 3\", \"Segoe UI\", Roboto, Arial, sans-serif",
-    "fontSize": "0.8rem",
+    "fontSize": "0.8125rem",
     "fontWeight": "550",
     "lineHeight": "1.5",
     "letterSpacing": "0"
   },
   "typography.code": {
     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
-    "fontSize": "0.8rem",
+    "fontSize": "0.8125rem",
     "fontWeight": "400",
     "lineHeight": "1.5",
     "letterSpacing": "0"
@@ -568,7 +568,7 @@ export const dark = {
   "color.bg.muted": "#535b5a",
   "color.bg.inverse": "#e6efee",
   "color.text.primary": "#f6fbfb",
-  "color.text.secondary": "#9ea7a5",
+  "color.text.secondary": "#bdc6c5",
   "color.text.tertiary": "#9ea7a5",
   "color.text.disabled": "#6a7271",
   "color.text.inverse": "#1b1f1e",
@@ -576,7 +576,7 @@ export const dark = {
   "color.border.subtle": "#3e4544",
   "color.border.default": "#535b5a",
   "color.border.control": "#838b8a",
-  "color.border.strong": "#9ea7a5",
+  "color.border.strong": "#bdc6c5",
   "color.accent.default": "#6cb4ac",
   "color.accent.hover": "#9dd0c9",
   "color.accent.active": "#c4e2de",

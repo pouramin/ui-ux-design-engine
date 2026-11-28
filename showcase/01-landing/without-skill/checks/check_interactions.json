@@ -3,22 +3,38 @@
  "target": "01-landing\\without-skill\\index.html",
  "viewport": "1280x800",
  "focusWalk": {
-  "tabbable": 10,
-  "visited": 10,
+  "tabbable": 26,
+  "visited": 26,
   "sequence": [
-   "div.container > nav > ul > li:nth-of-type(1) > a",
-   "div.container > nav > ul > li:nth-of-type(2) > a",
-   "div.container > nav > ul > li:nth-of-type(3) > a",
-   "html > body > div.container > nav > a.btn",
-   "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn:nth-of-type(1)",
-   "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn.btn-outline:nth-of-type(2)",
-   "#pricing > div.container > div.grid > div.card.plan:nth-of-type(1) > a.btn.btn-outline",
-   "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2) > a.btn",
-   "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
-   "html > body > section.cta:nth-of-type(5) > div.container > a.btn"
+   "html > body > a.skip",
+   "html > body > header.nav > div.wrap > a.logo:nth-of-type(1)",
+   "div.wrap > nav > ul > li:nth-of-type(1) > a",
+   "div.wrap > nav > ul > li:nth-of-type(2) > a",
+   "div.wrap > nav > ul > li:nth-of-type(3) > a",
+   "div.wrap > nav > ul > li:nth-of-type(4) > a",
+   "div.wrap > nav > ul > li:nth-of-type(5) > a",
+   "html > body > header.nav > div.wrap > a.btn.btn-primary:nth-of-type(2)",
+   "section.hero:nth-of-type(1) > div.wrap > div:nth-of-type(1) > div.cta-row > a.btn.btn-primary:nth-of-type(1)",
+   "section.hero:nth-of-type(1) > div.wrap > div:nth-of-type(1) > div.cta-row > a.btn.btn-ghost:nth-of-type(2)",
+   "#pricing > div.wrap > div.plans:nth-of-type(2) > div.plan-card:nth-of-type(1) > a.btn.btn-ghost",
+   "#pricing > div.wrap > div.plans:nth-of-type(2) > div.plan-card.pop:nth-of-type(2) > a.btn.btn-primary",
+   "#pricing > div.wrap > div.plans:nth-of-type(2) > div.plan-card:nth-of-type(3) > a.btn.btn-ghost",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(1) > summary",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(2) > summary",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(3) > summary",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(4) > summary",
+   "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(5) > summary",
+   "#demoForm > div.fields > label:nth-of-type(1) > input",
+   "#demoForm > div.fields > label:nth-of-type(2) > input",
+   "#demoForm > div.fields > label:nth-of-type(3) > select",
+   "#demoForm > div.fields > button.btn",
+   "body > footer > div.wrap > nav > a:nth-of-type(1)",
+   "body > footer > div.wrap > nav > a:nth-of-type(2)",
+   "body > footer > div.wrap > nav > a:nth-of-type(3)",
+   "body > footer > div.wrap > nav > a:nth-of-type(4)"
   ]
  },
- "hoverTested": 10,
+ "hoverTested": 20,
  "links": null,
  "scenarioSteps": 0,
  "screenshots": [],
@@ -28,48 +44,32 @@
    "severity": "info",
    "title": "No hover feedback",
    "viewport": "1280x800",
-   "message": "10/10 sampled controls do not change on hover.",
+   "message": "6/20 sampled controls do not change on hover.",
    "recommendation": "Give controls a hover state (background, underline, colour) distinct from focus and pressed states.",
-   "count": 10,
+   "count": 6,
    "evidence": [
     {
-     "selector": "div.container > nav > ul > li:nth-of-type(1) > a",
+     "selector": "html > body > header.nav > div.wrap > a.logo:nth-of-type(1)",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "div.container > nav > ul > li:nth-of-type(2) > a",
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(1) > summary",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "div.container > nav > ul > li:nth-of-type(3) > a",
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(2) > summary",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "html > body > div.container > nav > a.btn",
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(3) > summary",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn:nth-of-type(1)",
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(4) > summary",
      "detail": "cursor:pointer"
     },
     {
-     "selector": "body > section.hero:nth-of-type(1) > div.container > div.actions > a.btn.btn-outline:nth-of-type(2)",
-     "detail": "cursor:pointer"
-    },
-    {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(1) > a.btn.btn-outline",
-     "detail": "cursor:pointer"
-    },
-    {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(2) > a.btn",
-     "detail": "cursor:pointer"
-    },
-    {
-     "selector": "#pricing > div.container > div.grid > div.card.plan:nth-of-type(3) > a.btn.btn-outline",
-     "detail": "cursor:pointer"
-    },
-    {
-     "selector": "html > body > section.cta:nth-of-type(5) > div.container > a.btn",
+     "selector": "#faq > div.wrap > div.faq:nth-of-type(2) > details:nth-of-type(5) > summary",
      "detail": "cursor:pointer"
     }
    ]

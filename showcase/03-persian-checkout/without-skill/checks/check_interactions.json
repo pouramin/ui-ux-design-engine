@@ -3,22 +3,35 @@
  "target": "03-persian-checkout\\without-skill\\index.html",
  "viewport": "1280x800",
  "focusWalk": {
-  "tabbable": 12,
-  "visited": 10,
+  "tabbable": 25,
+  "visited": 23,
   "sequence": [
-   "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(1) > input",
-   "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(1) > div:nth-of-type(2) > input",
-   "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(1)",
-   "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(1) > select",
-   "div.form:nth-of-type(1) > div.box:nth-of-type(1) > div.row:nth-of-type(2) > div:nth-of-type(2) > input",
-   "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > textarea",
-   "body > div.wrap > div.form:nth-of-type(1) > div.box:nth-of-type(1) > input:nth-of-type(2)",
-   "div.form:nth-of-type(1) > div.box:nth-of-type(2) > label.opt:nth-of-type(1) > span:nth-of-type(1) > input",
-   "div.form:nth-of-type(1) > div.box:nth-of-type(3) > label.opt:nth-of-type(1) > span:nth-of-type(1) > input",
-   "body > div.wrap > div.summary:nth-of-type(2) > div.box > button"
+   "html > body > header.top > div.wrap > a.brand",
+   "div.main-col > section.card:nth-of-type(1) > div.grid.two > label.f:nth-of-type(1) > input.input",
+   "div.main-col > section.card:nth-of-type(1) > div.grid.two > label.f:nth-of-type(2) > input.input.ltr",
+   "#province",
+   "div.main-col > section.card:nth-of-type(1) > div.grid.two > label.f:nth-of-type(4) > input.input",
+   "div.main-col > section.card:nth-of-type(1) > div.grid.two > label.f.span2:nth-of-type(5) > textarea.input",
+   "div.main-col > section.card:nth-of-type(1) > div.grid.two > label.f:nth-of-type(6) > input.input.ltr",
+   "div.main-col > section.card:nth-of-type(1) > div.grid.two > label.f:nth-of-type(7) > input.input",
+   "#shipOpts > label.opt:nth-of-type(1) > input",
+   "div.main-col > section.card:nth-of-type(3) > fieldset.opts > label.opt:nth-of-type(1) > input",
+   "li.item:nth-of-type(1) > div:nth-of-type(2) > div.row:nth-of-type(2) > div.qty > button:nth-of-type(1)",
+   "li.item:nth-of-type(1) > div:nth-of-type(2) > div.row:nth-of-type(2) > div.qty > button:nth-of-type(2)",
+   "#items > li.item:nth-of-type(1) > div:nth-of-type(2) > button.rm",
+   "li.item:nth-of-type(2) > div:nth-of-type(2) > div.row:nth-of-type(2) > div.qty > button:nth-of-type(1)",
+   "li.item:nth-of-type(2) > div:nth-of-type(2) > div.row:nth-of-type(2) > div.qty > button:nth-of-type(2)",
+   "#items > li.item:nth-of-type(2) > div:nth-of-type(2) > button.rm",
+   "li.item:nth-of-type(3) > div:nth-of-type(2) > div.row:nth-of-type(2) > div.qty > button:nth-of-type(1)",
+   "li.item:nth-of-type(3) > div:nth-of-type(2) > div.row:nth-of-type(2) > div.qty > button:nth-of-type(2)",
+   "#items > li.item:nth-of-type(3) > div:nth-of-type(2) > button.rm",
+   "#coupon",
+   "#applyCoupon",
+   "#submitBtn",
+   "#checkout > aside.summary > p.terms:nth-of-type(2) > a"
   ]
  },
- "hoverTested": 1,
+ "hoverTested": 12,
  "links": null,
  "scenarioSteps": 0,
  "screenshots": [],
@@ -28,12 +41,16 @@
    "severity": "info",
    "title": "No hover feedback",
    "viewport": "1280x800",
-   "message": "1/1 sampled controls do not change on hover.",
+   "message": "2/12 sampled controls do not change on hover.",
    "recommendation": "Give controls a hover state (background, underline, colour) distinct from focus and pressed states.",
-   "count": 1,
+   "count": 2,
    "evidence": [
     {
-     "selector": "body > div.wrap > div.summary:nth-of-type(2) > div.box > button",
+     "selector": "html > body > header.top > div.wrap > a.brand",
+     "detail": "cursor:pointer"
+    },
+    {
+     "selector": "#applyCoupon",
      "detail": "cursor:pointer"
     }
    ]

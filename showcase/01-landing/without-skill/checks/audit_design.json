@@ -2,230 +2,238 @@
  "tool": "audit_design",
  "metrics": {
   "files": 1,
-  "declarations": 120,
+  "declarations": 492,
   "rtl_project": false,
-  "distinct_literal_colors": 14,
-  "custom_property_uses": 0,
-  "literal_color_uses": 33,
-  "distinct_font_sizes": 10,
-  "spacing_values": 31,
-  "off_scale_spacing": 0,
-  "distinct_radii": 2,
-  "distinct_shadows": 2,
+  "distinct_literal_colors": 10,
+  "custom_property_uses": 95,
+  "literal_color_uses": 17,
+  "distinct_font_sizes": 23,
+  "spacing_values": 94,
+  "off_scale_spacing": 6,
+  "distinct_radii": 13,
+  "distinct_shadows": 0,
   "font_families": [
-   "Inter"
+   "Georgia"
   ],
-  "physical_direction_declarations": 0
+  "physical_direction_declarations": 7
  },
  "findings": [
   {
-   "id": "AG01",
-   "severity": "minor",
-   "category": "anti-generic",
-   "title": "Default purple/blue gradient",
-   "message": "Purple-to-blue gradients are the most common AI-template signature.",
-   "recommendation": "Derive colour from the brand and content. If a gradient is justified, use brand hues, keep it to one hero element, and check text contrast over every part of it.",
+   "id": "A11Y05",
+   "severity": "major",
+   "category": "accessibility",
+   "title": "Focus indicator removed",
+   "message": "Removing outlines without a visible replacement leaves keyboard users without a focus indicator.",
+   "recommendation": "Keep a visible focus style: e.g. :focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px }.",
    "evidence": [
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 15,
-     "snippet": ".btn { background: linear-gradient(135deg, #6366f1, #8b5cf6) }"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 19,
-     "snippet": ".hero h1 { background: linear-gradient(135deg, #4f46e5, #9333ea) }"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 39,
-     "snippet": ".cta { background: linear-gradient(135deg, #4f46e5, #9333ea) }"
+     "line": 186,
+     "snippet": "input:focus,select:focus { outline: none }"
     }
    ],
-   "count": 3,
-   "contextual": true
-  },
-  {
-   "id": "AG06",
-   "severity": "minor",
-   "category": "anti-generic",
-   "title": "Generic marketing copy",
-   "message": "Stock phrases make products indistinguishable and say nothing specific.",
-   "recommendation": "Replace with concrete claims: what the product does, for whom, with what measurable result. See references/ux-writing.md.",
-   "evidence": [
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 62,
-     "snippet": "Unlock the power of seamless marina management</h1>"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 62,
-     "snippet": "seamless marina management</h1>"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 83,
-     "snippet": "seamless booking experience.</p></div>"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 63,
-     "snippet": "all-in-one platform that helps marinas streamline berth bookings and billing, so"
-    }
-   ],
-   "count": 4,
-   "contextual": true
-  },
-  {
-   "id": "DS01",
-   "severity": "minor",
-   "category": "tokens",
-   "title": "Hard-coded colour sprawl",
-   "message": "14 distinct literal colours are used outside custom-property definitions.",
-   "recommendation": "Define semantic colour tokens (scripts/generate_tokens.py) and reference them via var(--color-*) so palette and themes stay coherent.",
-   "evidence": [
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 9,
-     "snippet": "#ffffff x6: background: #fff"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 12,
-     "snippet": "#4f46e5 x5: color: #4f46e5"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 14,
-     "snippet": "#6b7280 x5: color: #6b7280"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 15,
-     "snippet": "#6366f1 x4: background: linear-gradient(135deg, #6366f1, #8b5cf6)"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 22,
-     "snippet": "#9ca3af x3: color: #9ca3af"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 19,
-     "snippet": "#9333ea x2: background: linear-gradient(135deg, #4f46e5, #9333ea)"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 9,
-     "snippet": "#1f2937 x1: color: #1f2937"
-    },
-    {
-     "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 15,
-     "snippet": "#8b5cf6 x1: background: linear-gradient(135deg, #6366f1, #8b5cf6)"
-    }
-   ],
-   "count": 14,
-   "contextual": false
+   "count": 1,
+   "contextual": false,
+   "wcag": "2.4.7, 2.4.11"
   },
   {
    "id": "DS02",
-   "severity": "minor",
+   "severity": "major",
    "category": "tokens",
    "title": "Font-size sprawl",
-   "message": "10 distinct literal font sizes: 14px, 15px, 16px, 18px, 20px, 24px, 36px, 40px, 44px, 56px.",
+   "message": "23 distinct literal font sizes: 11.5px, 11.8px, 12px, 12.8px, 13.1px, 13.4px, 13.6px, 13.8px, 14.1px, 14.4px, 14.7px, 15.2px, 15.7px, 17px, 17.3px, 17.6px, 19.2px, 20px, 20.8px, 24px, 32px, 33.6px, 44.8px.",
    "recommendation": "Collapse sizes onto a modular type scale (6-9 steps) with named roles (body, h1-h4, caption).",
    "evidence": [
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 18,
-     "snippet": "font-size: 14px"
+     "line": 137,
+     "snippet": "font-size: .72rem"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 14,
-     "snippet": "font-size: 15px"
+     "line": 160,
+     "snippet": "font-size: .74rem"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 15,
-     "snippet": "font-size: 16px"
+     "line": 100,
+     "snippet": "font-size: .75rem"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 23,
-     "snippet": "font-size: 18px"
+     "line": 95,
+     "snippet": "font-size: .8rem"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 20,
-     "snippet": "font-size: 20px"
+     "line": 84,
+     "snippet": "font-size: .82rem"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 12,
-     "snippet": "font-size: 24px"
+     "line": 131,
+     "snippet": "font-size: .84rem"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 25,
-     "snippet": "font-size: 36px"
+     "line": 184,
+     "snippet": "font-size: .85rem"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 40,
-     "snippet": "font-size: 40px"
+     "line": 97,
+     "snippet": "font-size: .86rem"
     }
    ],
-   "count": 10,
+   "count": 23,
    "contextual": false
   },
   {
-   "id": "AG11",
-   "severity": "info",
-   "category": "anti-generic",
-   "title": "Gradient text",
-   "message": "Gradient-filled text is a frequent template flourish and is hard to keep legible.",
-   "recommendation": "Use it at most once, for display sizes, with a solid-colour fallback.",
+   "id": "A11Y06",
+   "severity": "minor",
+   "category": "accessibility",
+   "title": "Very small text",
+   "message": "Text below 12px is hard to read for many users and often fails at 200% zoom expectations.",
+   "recommendation": "Use at least 12px for auxiliary text and 14-16px+ for body copy; Persian/Arabic body text usually needs 15-16px+.",
    "evidence": [
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 19,
-     "snippet": ".hero h1 { -webkit-background-clip: text }"
+     "line": 137,
+     "snippet": ".cal { font-size: .72rem }"
     },
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 19,
-     "snippet": ".hero h1 { background-clip: text }"
+     "line": 160,
+     "snippet": ".plan-card.pop::before { font-size: .74rem }"
     }
    ],
    "count": 2,
-   "contextual": true
+   "contextual": false,
+   "wcag": "1.4.4 (related)"
   },
   {
-   "id": "R03",
-   "severity": "info",
-   "category": "responsive",
-   "title": "No responsive rules found",
-   "message": "No media queries, container queries or intrinsic (clamp/minmax/auto-fit) layout found.",
-   "recommendation": "Verify on 320-1920px with scripts/check_responsive.js; add intrinsic layouts or breakpoints.",
+   "id": "A11Y11",
+   "severity": "minor",
+   "category": "accessibility",
+   "title": "Skipped heading level",
+   "message": "Heading levels jump (e.g. h1 to h3), which breaks the document outline for screen readers.",
+   "recommendation": "Choose heading levels by structure, style them by role tokens.",
    "evidence": [
     {
      "file": "showcase\\01-landing\\without-skill\\index.html",
-     "line": 1,
-     "snippet": "project-wide"
+     "line": 356,
+     "snippet": "h2 -> h4"
     }
    ],
    "count": 1,
+   "contextual": false,
+   "wcag": "1.3.1 (best practice)"
+  },
+  {
+   "id": "DS04",
+   "severity": "minor",
+   "category": "tokens",
+   "title": "Border-radius sprawl",
+   "message": "13 distinct radius values: 8px, 6px, 999px, 20px, 3px, 14px, 12px, 50%, 18px, 6px 0 0 6px, 0 6px 6px 0, 24px.",
+   "recommendation": "Use 3-5 radius tokens tied to component size (e.g. sm for inputs/badges, md for cards, full for pills).",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 60,
+     "snippet": "border-radius: 8px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 62,
+     "snippet": "border-radius: 6px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 72,
+     "snippet": "border-radius: 999px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 92,
+     "snippet": "border-radius: 20px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 96,
+     "snippet": "border-radius: 3px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 97,
+     "snippet": "border-radius: 14px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 115,
+     "snippet": "border-radius: 12px"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 125,
+     "snippet": "border-radius: 50%"
+    }
+   ],
+   "count": 13,
+   "contextual": false
+  },
+  {
+   "id": "I18N01",
+   "severity": "info",
+   "category": "i18n",
+   "title": "Physical direction properties",
+   "message": "7 left/right-specific declarations or utilities; they will not mirror for RTL languages.",
+   "recommendation": "Use logical properties (margin-inline-start, padding-inline-end, inset-inline-start, text-align: start, border-start-start-radius) or logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start). See references/persian-rtl.md.",
+   "evidence": [
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 60,
+     "snippet": ".skip { left: -999px }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 61,
+     "snippet": ".skip:focus { left: 8px }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 96,
+     "snippet": ".legend i { margin-right: 6px }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 97,
+     "snippet": ".float-card { right: -12px }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 134,
+     "snippet": ".invoice td:last-child { text-align: right }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 160,
+     "snippet": ".plan-card.pop::before { left: 24px }"
+    },
+    {
+     "file": "showcase\\01-landing\\without-skill\\index.html",
+     "line": 166,
+     "snippet": ".plan-card li::before { margin-right: 10px }"
+    }
+   ],
+   "count": 7,
    "contextual": false
   }
  ],
  "summary": {
   "critical": 0,
-  "major": 0,
-  "minor": 4,
-  "info": 2
+  "major": 2,
+  "minor": 3,
+  "info": 1
  },
  "note": "Static heuristics only. They point at likely problems with evidence; they cannot measure visual quality. Confirm on rendered screenshots before changing code. 'contextual' findings are acceptable when the art direction intentionally uses the technique."
 }

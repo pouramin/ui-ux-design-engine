@@ -5,33 +5,33 @@
   "screenshots": [
     {
       "file": "showcase\\02-dashboard\\without-skill\\shots\\index-html-375-light.png",
-      "url": "http://127.0.0.1:3971/index.html",
+      "url": "http://127.0.0.1:11186/index.html",
       "route": "/",
       "viewport": "375x812",
       "colorScheme": "light",
       "direction": "native",
       "fullPage": true,
       "documentSize": {
-        "w": 852,
-        "h": 1068
+        "w": 646,
+        "h": 4995
       }
     },
     {
       "file": "showcase\\02-dashboard\\without-skill\\shots\\index-html-375-dark.png",
-      "url": "http://127.0.0.1:3971/index.html",
+      "url": "http://127.0.0.1:11186/index.html",
       "route": "/",
       "viewport": "375x812",
       "colorScheme": "dark",
       "direction": "native",
       "fullPage": true,
       "documentSize": {
-        "w": 852,
-        "h": 1068
+        "w": 646,
+        "h": 4995
       }
     },
     {
       "file": "showcase\\02-dashboard\\without-skill\\shots\\index-html-1280-light.png",
-      "url": "http://127.0.0.1:3971/index.html",
+      "url": "http://127.0.0.1:11186/index.html",
       "route": "/",
       "viewport": "1280x800",
       "colorScheme": "light",
@@ -39,12 +39,12 @@
       "fullPage": true,
       "documentSize": {
         "w": 1280,
-        "h": 965
+        "h": 2318
       }
     },
     {
       "file": "showcase\\02-dashboard\\without-skill\\shots\\index-html-1280-dark.png",
-      "url": "http://127.0.0.1:3971/index.html",
+      "url": "http://127.0.0.1:11186/index.html",
       "route": "/",
       "viewport": "1280x800",
       "colorScheme": "dark",
@@ -52,7 +52,7 @@
       "fullPage": true,
       "documentSize": {
         "w": 1280,
-        "h": 965
+        "h": 2318
       }
     }
   ],

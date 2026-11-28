@@ -1,70 +1,626 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پرداخت - چای ساحل</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تکمیل خرید | چای ساحل</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: Tahoma, 'Segoe UI', sans-serif; background: #f5f5f5; color: #333; direction: rtl; }
-  header { background: #2e7d32; color: #fff; padding: 16px 24px; font-size: 22px; }
-  .wrap { max-width: 1000px; margin: 24px auto; padding: 0 16px; display: flex; gap: 24px; }
-  .form { flex: 2; }
-  .summary { flex: 1; }
-  .box { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
-  .box h2 { font-size: 18px; margin-bottom: 16px; color: #2e7d32; }
-  label { display: block; font-size: 14px; margin-bottom: 4px; }
-  input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 12px; font-family: inherit; font-size: 14px; }
-  .row { display: flex; gap: 12px; }
-  .row > div { flex: 1; }
-  .opt { display: flex; align-items: center; justify-content: space-between; border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-bottom: 8px; }
-  .opt input { width: auto; margin: 0 0 0 8px; }
-  .item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
-  .total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin-top: 12px; }
-  button { width: 100%; padding: 14px; background: #2e7d32; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-family: inherit; }
-  .small { font-size: 11px; color: #999; }
+  :root {
+    --bg: #f6f2ea;
+    --surface: #fffdf9;
+    --ink: #2a2118;
+    --muted: #756a5c;
+    --line: #e4dccd;
+    --green: #2f5d3a;
+    --green-dark: #213f28;
+    --green-soft: #e6efe4;
+    --amber: #b9722a;
+    --amber-soft: #f8ead6;
+    --danger: #b3261e;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(60,40,10,.06), 0 6px 20px rgba(60,40,10,.06);
+    --font: "Vazirmatn", "Vazir", "IRANSans", "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f;
+      --surface: #211d16;
+      --ink: #f1eadd;
+      --muted: #b2a792;
+      --line: #3a3326;
+      --green: #7fb58a;
+      --green-dark: #a6d2ae;
+      --green-soft: #243425;
+      --amber: #e0a15a;
+      --amber-soft: #3a2c19;
+      --danger: #ff8a80;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--green); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  header.top {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; min-height: 68px; flex-wrap: wrap; padding-block: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 38px; height: 38px; flex: none; }
+  .brand b { font-size: 1.35rem; color: var(--green-dark); letter-spacing: -.2px; }
+  .brand small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.3; }
+  .secure { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .88rem; }
+  .secure svg { width: 18px; height: 18px; color: var(--green); }
+
+  ol.steps {
+    list-style: none; margin: 22px 0 8px; padding: 0;
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .92rem; color: var(--muted);
+  }
+  ol.steps li { display: flex; align-items: center; gap: 8px; }
+  ol.steps li + li::before { content: ""; width: 28px; height: 1px; background: var(--line); }
+  ol.steps .n {
+    display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--line); color: var(--ink); font-size: .82rem;
+  }
+  ol.steps .done .n { background: var(--green); color: #fff; }
+  ol.steps .now { color: var(--ink); font-weight: 700; }
+  ol.steps .now .n { background: var(--amber); color: #fff; }
+  @media (prefers-color-scheme: dark) { ol.steps .done .n, ol.steps .now .n { color: #17140f; } }
+
+  h1 { font-size: 1.6rem; margin: 6px 0 18px; }
+
+  .layout { display: grid; grid-template-columns: 1fr; gap: 20px; padding-bottom: 48px; }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); align-items: start; }
+    aside.summary { position: sticky; top: 16px; }
+  }
+
+  section.card, aside.summary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+  }
+  section.card + section.card { margin-top: 20px; }
+  .card h2, .summary h2 {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.12rem; margin: 0 0 16px;
+  }
+  .card h2 .badge {
+    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--green-soft); color: var(--green-dark); font-size: .9rem;
+  }
+
+  /* form */
+  .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .grid.two { grid-template-columns: 1fr 1fr; } .span2 { grid-column: 1 / -1; } }
+  label.f { display: block; font-size: .92rem; font-weight: 600; }
+  label.f span.req { color: var(--danger); margin-inline-start: 3px; }
+  .input, select.input, textarea.input {
+    display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+    min-height: 46px; font-weight: 400;
+  }
+  textarea.input { min-height: 84px; resize: vertical; }
+  .input:focus-visible, button:focus-visible, .opt:has(input:focus-visible) {
+    outline: 3px solid color-mix(in srgb, var(--amber) 55%, transparent); outline-offset: 2px; border-color: var(--amber);
+  }
+  .ltr { direction: ltr; text-align: right; }
+  .hint { font-size: .8rem; color: var(--muted); font-weight: 400; margin-top: 4px; display: block; }
+  .err { font-size: .82rem; color: var(--danger); font-weight: 500; display: none; margin-top: 4px; }
+  .invalid .input { border-color: var(--danger); }
+  .invalid .err { display: block; }
+
+  /* option cards */
+  .opts { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  fieldset.opts legend { padding: 0; margin: 0 0 10px; font-weight: 700; font-size: .95rem; }
+  .opt {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+    padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer;
+    background: var(--bg); transition: border-color .15s, background .15s;
+  }
+  .opt:hover { border-color: var(--amber); }
+  .opt:has(input:checked) { border-color: var(--green); background: var(--green-soft); }
+  .opt input { accent-color: var(--green); width: 20px; height: 20px; margin: 0; }
+  .opt .t { font-weight: 700; display: block; }
+  .opt .d { font-size: .84rem; color: var(--muted); display: block; line-height: 1.6; }
+  .opt .p { font-weight: 700; white-space: nowrap; font-size: .95rem; }
+  .opt .p.free { color: var(--green); }
+
+  .pay-note {
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--amber-soft);
+    font-size: .88rem; color: var(--ink); display: none;
+  }
+  .pay-note.show { display: block; }
+  .banks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .banks span { font-size: .78rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+
+  /* summary */
+  .items { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: 62px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .item:first-child { padding-top: 0; }
+  .thumb { width: 62px; height: 62px; border-radius: 12px; display: grid; place-items: center; }
+  .thumb svg { width: 34px; height: 34px; }
+  .item h3 { font-size: .96rem; margin: 0; line-height: 1.6; }
+  .item .meta { font-size: .8rem; color: var(--muted); }
+  .item .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); }
+  .qty button {
+    width: 32px; height: 32px; border: 0; background: none; border-radius: 50%; cursor: pointer; font-size: 1.1rem; line-height: 1;
+  }
+  .qty button:hover { background: var(--green-soft); }
+  .qty output { min-width: 26px; text-align: center; font-weight: 700; font-size: .92rem; }
+  .price { font-weight: 700; font-size: .95rem; }
+  .rm { border: 0; background: none; color: var(--muted); font-size: .78rem; cursor: pointer; padding: 2px 4px; text-decoration: underline; }
+  .rm:hover { color: var(--danger); }
+  .empty { text-align: center; color: var(--muted); padding: 18px 0; }
+
+  .coupon { display: flex; gap: 8px; margin: 16px 0 4px; }
+  .coupon .input { margin-top: 0; }
+  .btn {
+    border: 0; border-radius: 10px; padding: 0 18px; min-height: 46px; cursor: pointer; font-weight: 700;
+    background: var(--green-soft); color: var(--green-dark); white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(.96); }
+  .coupon-msg { font-size: .82rem; min-height: 1.4em; margin: 0 0 4px; }
+  .coupon-msg.ok { color: var(--green); }
+  .coupon-msg.bad { color: var(--danger); }
+
+  dl.totals { margin: 12px 0 0; }
+  dl.totals div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: .95rem; }
+  dl.totals dt { color: var(--muted); }
+  dl.totals dd { margin: 0; font-weight: 600; }
+  dl.totals .disc dd { color: var(--green); }
+  dl.totals .grand {
+    border-top: 2px solid var(--ink); margin-top: 8px; padding-top: 12px; align-items: baseline;
+  }
+  dl.totals .grand dt { color: var(--ink); font-weight: 700; font-size: 1.05rem; }
+  dl.totals .grand dd { font-size: 1.3rem; color: var(--green-dark); }
+  .unit { font-size: .78rem; font-weight: 400; color: var(--muted); margin-inline-start: 4px; }
+
+  .free-bar { margin: 14px 0 0; font-size: .84rem; color: var(--muted); }
+  .free-bar .track { height: 6px; border-radius: 99px; background: var(--line); margin-top: 6px; overflow: hidden; }
+  .free-bar .fill { height: 100%; background: var(--amber); border-radius: 99px; transition: width .3s; }
+  .free-bar.full .fill { background: var(--green); }
+
+  .submit {
+    width: 100%; margin-top: 18px; min-height: 54px; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--green); color: #fff; font-weight: 800; font-size: 1.05rem;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) { .submit { color: #17140f; } }
+  .submit:hover { background: var(--green-dark); }
+  .submit:disabled { opacity: .5; cursor: not-allowed; }
+  .terms { font-size: .78rem; color: var(--muted); text-align: center; margin: 10px 0 0; }
+
+  .trust { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 14px; font-size: .78rem; color: var(--muted); }
+
+  .success {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .success.show { display: block; }
+  .success .tick {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; margin: 0 auto 14px;
+  }
+  .success h2 { justify-content: center; font-size: 1.4rem; }
+  .success .code { display: inline-block; padding: 4px 16px; border-radius: 99px; background: var(--amber-soft); font-weight: 700; direction: ltr; }
+
+  footer { border-top: 1px solid var(--line); padding: 20px 0 32px; text-align: center; color: var(--muted); font-size: .84rem; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 420px) {
+    section.card, aside.summary { padding: 16px; }
+    .opt { grid-template-columns: auto 1fr; }
+    .opt .p { grid-column: 2; }
+  }
 </style>
 </head>
 <body>
-<header>🍃 چای ساحل</header>
-<div class="wrap">
-  <div class="form">
-    <div class="box">
-      <h2>آدرس تحویل</h2>
-      <div class="row">
-        <div><label>نام</label><input type="text" placeholder="نام"></div>
-        <div><label>نام خانوادگی</label><input type="text" placeholder="نام خانوادگی"></div>
-      </div>
-      <label>شماره موبایل</label><input type="text" placeholder="09123456789">
-      <div class="row">
-        <div><label>استان</label><select><option>گیلان</option><option>تهران</option><option>مازندران</option></select></div>
-        <div><label>شهر</label><input type="text" placeholder="شهر"></div>
-      </div>
-      <label>آدرس کامل</label><textarea rows="3" placeholder="خیابان، کوچه، پلاک"></textarea>
-      <label>کد پستی</label><input type="text" placeholder="1234567890">
-    </div>
-    <div class="box">
-      <h2>روش ارسال</h2>
-      <label class="opt"><span><input type="radio" name="s" checked> پست پیشتاز <br><span class="small">۳ تا ۵ روز کاری</span></span><span>۶۵,۰۰۰ تومان</span></label>
-      <label class="opt"><span><input type="radio" name="s"> پیک موتوری <br><span class="small">همان روز (فقط تهران)</span></span><span>۹۰,۰۰۰ تومان</span></label>
-    </div>
-    <div class="box">
-      <h2>پرداخت</h2>
-      <label class="opt"><span><input type="radio" name="p" checked> پرداخت آنلاین</span><span>درگاه بانکی</span></label>
-      <label class="opt"><span><input type="radio" name="p"> پرداخت در محل</span><span></span></label>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="چای ساحل، صفحه اصلی">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#2f5d3a"/>
+        <path d="M13 22h18v4a9 9 0 0 1-9 9h0a9 9 0 0 1-9-9z" fill="#f6f2ea"/>
+        <path d="M31 24h2.5a3 3 0 0 1 0 6H30" fill="none" stroke="#f6f2ea" stroke-width="2"/>
+        <path d="M18 17c0-3 3-3 3-6M24 17c0-3 3-3 3-6" stroke="#e0a15a" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span><b>چای ساحل</b><small>از باغ‌های شمال تا فنجان شما</small></span>
+    </a>
+    <div class="secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      پرداخت امن و رمزنگاری‌شده
     </div>
   </div>
-  <div class="summary">
-    <div class="box">
-      <h2>خلاصه سفارش</h2>
-      <div class="item"><span>چای سیاه لاهیجان × 2</span><span>۴۸۰,۰۰۰ تومان</span></div>
-      <div class="item"><span>چای سبز بهاره × 1</span><span>۲۴۵,۰۰۰ تومان</span></div>
-      <div class="item"><span>هزینه ارسال</span><span>۶۵,۰۰۰ تومان</span></div>
-      <div class="total"><span>مجموع</span><span>۷۹۰,۰۰۰ تومان</span></div>
-      <br>
-      <button>ثبت سفارش و پرداخت</button>
-    </div>
+</header>
+
+<main class="wrap">
+  <ol class="steps" aria-label="مراحل خرید">
+    <li class="done"><span class="n">✓</span> سبد خرید</li>
+    <li class="now" aria-current="step"><span class="n">۲</span> اطلاعات و پرداخت</li>
+    <li><span class="n">۳</span> تأیید سفارش</li>
+  </ol>
+  <h1>تکمیل خرید</h1>
+
+  <div class="success card" id="success" role="status" tabindex="-1">
+    <div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>سفارش شما ثبت شد</h2>
+    <p>از خرید شما سپاسگزاریم. کد پیگیری سفارش:</p>
+    <p><span class="code" id="orderCode"></span></p>
+    <p id="successNote" class="hint"></p>
   </div>
-</div>
+
+  <form class="layout" id="checkout" novalidate>
+    <div class="main-col">
+
+      <!-- آدرس -->
+      <section class="card" aria-labelledby="h-addr">
+        <h2 id="h-addr"><span class="badge">۱</span> آدرس تحویل</h2>
+        <div class="grid two">
+          <label class="f" data-field="name">نام و نام خانوادگی گیرنده<span class="req">*</span>
+            <input class="input" name="name" autocomplete="name" required>
+            <span class="err">لطفاً نام گیرنده را وارد کنید.</span>
+          </label>
+          <label class="f" data-field="phone">شماره موبایل<span class="req">*</span>
+            <input class="input ltr" name="phone" inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required>
+            <span class="err">شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.</span>
+          </label>
+          <label class="f" data-field="province">استان<span class="req">*</span>
+            <select class="input" name="province" id="province" required>
+              <option value="">انتخاب کنید</option>
+              <option>تهران</option><option>البرز</option><option>اصفهان</option><option>خراسان رضوی</option>
+              <option>فارس</option><option>آذربایجان شرقی</option><option>گیلان</option><option>مازندران</option>
+              <option>خوزستان</option><option>کرمان</option><option>قم</option><option>یزد</option><option>سایر استان‌ها</option>
+            </select>
+            <span class="err">استان را انتخاب کنید.</span>
+          </label>
+          <label class="f" data-field="city">شهر<span class="req">*</span>
+            <input class="input" name="city" autocomplete="address-level2" required>
+            <span class="err">نام شهر را وارد کنید.</span>
+          </label>
+          <label class="f span2" data-field="address">نشانی کامل<span class="req">*</span>
+            <textarea class="input" name="address" autocomplete="street-address" placeholder="خیابان، کوچه، پلاک، واحد" required></textarea>
+            <span class="err">نشانی کامل را وارد کنید.</span>
+          </label>
+          <label class="f" data-field="postal">کد پستی<span class="req">*</span>
+            <input class="input ltr" name="postal" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="۱۰ رقم بدون خط تیره" required>
+            <span class="err">کد پستی باید ۱۰ رقم باشد.</span>
+          </label>
+          <label class="f">توضیحات (اختیاری)
+            <input class="input" name="note" placeholder="مثلاً زنگ واحد کار نمی‌کند">
+          </label>
+        </div>
+      </section>
+
+      <!-- ارسال -->
+      <section class="card" aria-labelledby="h-ship">
+        <h2 id="h-ship"><span class="badge">۲</span> روش ارسال</h2>
+        <fieldset class="opts" id="shipOpts">
+          <legend class="sr">انتخاب روش ارسال</legend>
+          <label class="opt">
+            <input type="radio" name="ship" value="post" checked>
+            <span><span class="t">پست پیشتاز</span><span class="d">تحویل ۳ تا ۵ روز کاری، با کد رهگیری پست</span></span>
+            <span class="p" data-ship-price="post"></span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="ship" value="tipax">
+            <span><span class="t">تیپاکس</span><span class="d">تحویل ۲ تا ۴ روز کاری به سراسر کشور</span></span>
+            <span class="p" data-ship-price="tipax"></span>
+          </label>
+          <label class="opt" id="courierOpt">
+            <input type="radio" name="ship" value="courier">
+            <span><span class="t">پیک موتوری (فقط تهران)</span><span class="d">تحویل همان روز برای سفارش‌های قبل از ساعت ۱۴، در غیر این‌صورت فردا</span></span>
+            <span class="p" data-ship-price="courier"></span>
+          </label>
+        </fieldset>
+        <p class="hint" id="courierHint" style="display:none">پیک موتوری فقط برای استان تهران فعال است.</p>
+      </section>
+
+      <!-- پرداخت -->
+      <section class="card" aria-labelledby="h-pay">
+        <h2 id="h-pay"><span class="badge">۳</span> روش پرداخت</h2>
+        <fieldset class="opts">
+          <legend class="sr">انتخاب روش پرداخت</legend>
+          <label class="opt">
+            <input type="radio" name="pay" value="online" checked>
+            <span><span class="t">پرداخت آنلاین (درگاه بانکی)</span><span class="d">با کارت‌های عضو شبکه شتاب</span></span>
+            <span class="p"></span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="pay" value="card">
+            <span><span class="t">کارت به کارت</span><span class="d">مبلغ را به کارت فروشگاه واریز و رسید را ثبت کنید</span></span>
+            <span class="p"></span>
+          </label>
+          <label class="opt" id="codOpt">
+            <input type="radio" name="pay" value="cod">
+            <span><span class="t">پرداخت در محل</span><span class="d">فقط همراه با ارسال پیک موتوری در تهران</span></span>
+            <span class="p"></span>
+          </label>
+        </fieldset>
+        <div class="pay-note show" id="note-online">
+          پس از زدن دکمه «ثبت و پرداخت» به صفحه امن درگاه بانکی منتقل می‌شوید.
+          <div class="banks"><span>ملی</span><span>ملت</span><span>سامان</span><span>پارسیان</span><span>پاسارگاد</span><span>صادرات</span></div>
+        </div>
+        <div class="pay-note" id="note-card">
+          مبلغ نهایی را به شماره کارت <b class="ltr" style="display:inline-block">۶۲۱۹-۸۶۱۰-۰۰۰۰-۰۰۰۰</b> به نام «فروشگاه چای ساحل» واریز کنید. سفارش تا ۳۰ دقیقه پس از ثبت رزرو می‌شود و پس از ارسال رسید پردازش خواهد شد.
+        </div>
+        <div class="pay-note" id="note-cod">
+          مبلغ سفارش هنگام تحویل به پیک پرداخت می‌شود. پرداخت با کارت‌خوان همراه پیک نیز امکان‌پذیر است.
+        </div>
+      </section>
+    </div>
+
+    <!-- خلاصه -->
+    <aside class="summary" aria-labelledby="h-sum">
+      <h2 id="h-sum">خلاصه سفارش</h2>
+      <ul class="items" id="items"></ul>
+
+      <div class="coupon">
+        <input class="input" id="coupon" placeholder="کد تخفیف" aria-label="کد تخفیف" autocomplete="off">
+        <button type="button" class="btn" id="applyCoupon">اعمال</button>
+      </div>
+      <p class="coupon-msg" id="couponMsg" aria-live="polite">برای نمونه کد <b>SAHEL10</b> را امتحان کنید.</p>
+
+      <div class="free-bar" id="freeBar">
+        <span id="freeText"></span>
+        <div class="track"><div class="fill" id="freeFill" style="width:0"></div></div>
+      </div>
+
+      <dl class="totals" aria-live="polite">
+        <div><dt>جمع کالاها</dt><dd id="tSub"></dd></div>
+        <div class="disc" id="rowDisc" style="display:none"><dt>تخفیف</dt><dd id="tDisc"></dd></div>
+        <div><dt>هزینه ارسال</dt><dd id="tShip"></dd></div>
+        <div><dt>مالیات بر ارزش افزوده (۱۰٪)</dt><dd id="tTax"></dd></div>
+        <div class="grand"><dt>مبلغ قابل پرداخت</dt><dd id="tTotal"></dd></div>
+      </dl>
+
+      <button class="submit" type="submit" id="submitBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span id="submitText">ثبت و پرداخت</span>
+      </button>
+      <p class="terms">با ثبت سفارش، <a href="#">قوانین و مقررات</a> فروشگاه را می‌پذیرید.</p>
+      <div class="trust">
+        <span>ضمانت تازگی محصول</span><span>·</span><span>بازگشت وجه تا ۷ روز</span><span>·</span><span>پشتیبانی ۷ روز هفته</span>
+      </div>
+    </aside>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">© چای ساحل ۱۴۰۵ — تمامی حقوق محفوظ است · پشتیبانی: ۰۲۱-۱۲۳۴۵۶۷۸</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var FREE_SHIP = 2000000;          // تومان
+  var TAX = 0.10;
+  var SHIP = { post: 85000, tipax: 110000, courier: 65000 };
+  var COUPONS = { SAHEL10: 0.10 };
+
+  var cart = [
+    { id: 1, name: 'چای سیاه ممتاز لاهیجان', meta: 'بسته ۵۰۰ گرمی · برداشت بهار', price: 485000, qty: 2, color: '#e9d3b4', stroke: '#7a4a1d' },
+    { id: 2, name: 'چای سبز بهاره گیلان', meta: 'بسته ۲۵۰ گرمی', price: 360000, qty: 1, color: '#dbe9d3', stroke: '#2f5d3a' },
+    { id: 3, name: 'دمنوش به‌لیمو و بهار نارنج', meta: 'جعبه ۲۰ عددی تی‌بگ', price: 190000, qty: 1, color: '#f6e3c2', stroke: '#b9722a' }
+  ];
+  var discountRate = 0;
+
+  var fa = new Intl.NumberFormat('fa-IR');
+  function fmt(n) { return fa.format(Math.round(n)); }
+  function money(n) { return fmt(n) + '<span class="unit">تومان</span>'; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  // تبدیل ارقام فارسی و عربی به لاتین
+  function toEn(s) {
+    return String(s).replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; })
+                    .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; });
+  }
+
+  var teaSvg = function (stroke) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="' + stroke + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M4 10h12v3a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M16 12h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M7 6c0-2 2-2 2-4M11 6c0-2 2-2 2-4"/></svg>';
+  };
+
+  function renderCart() {
+    var ul = $('#items');
+    if (!cart.length) {
+      ul.innerHTML = '<li class="empty">سبد خرید شما خالی است.</li>';
+      return;
+    }
+    ul.innerHTML = cart.map(function (it) {
+      return '<li class="item" data-id="' + it.id + '">' +
+        '<div class="thumb" style="background:' + it.color + '">' + teaSvg(it.stroke) + '</div>' +
+        '<div><h3>' + it.name + '</h3><div class="meta">' + it.meta + '</div>' +
+        '<div class="row">' +
+          '<div class="qty" role="group" aria-label="تعداد ' + it.name + '">' +
+            '<button type="button" data-act="inc" aria-label="افزایش تعداد">+</button>' +
+            '<output>' + fmt(it.qty) + '</output>' +
+            '<button type="button" data-act="dec" aria-label="کاهش تعداد">−</button>' +
+          '</div>' +
+          '<span class="price">' + money(it.price * it.qty) + '</span>' +
+        '</div>' +
+        '<button type="button" class="rm" data-act="rm">حذف</button></div></li>';
+    }).join('');
+  }
+
+  function subtotal() { return cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0); }
+  function selected(name) { var r = $('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+
+  function shipCost(method, sub) {
+    if (!cart.length) return 0;
+    if (sub >= FREE_SHIP && method !== 'courier') return 0;
+    return SHIP[method];
+  }
+
+  function update() {
+    var sub = subtotal();
+    var disc = Math.round(sub * discountRate);
+    var after = sub - disc;
+    var method = selected('ship');
+    var ship = shipCost(method, after);
+    var tax = Math.round(after * TAX);
+    var total = after + ship + tax;
+
+    $('#tSub').innerHTML = money(sub);
+    $('#rowDisc').style.display = disc ? '' : 'none';
+    $('#tDisc').innerHTML = '−' + money(disc);
+    $('#tShip').innerHTML = ship ? money(ship) : '<span style="color:var(--green)">رایگان</span>';
+    $('#tTax').innerHTML = money(tax);
+    $('#tTotal').innerHTML = money(total);
+
+    // قیمت روش‌های ارسال
+    Object.keys(SHIP).forEach(function (k) {
+      var el = $('[data-ship-price="' + k + '"]');
+      var c = shipCost(k, after);
+      el.innerHTML = c ? fmt(c) + ' تومان' : 'رایگان';
+      el.classList.toggle('free', !c);
+    });
+
+    // نوار ارسال رایگان
+    var bar = $('#freeBar');
+    var left = FREE_SHIP - after;
+    bar.classList.toggle('full', left <= 0);
+    $('#freeText').textContent = left > 0
+      ? fmt(left) + ' تومان دیگر تا ارسال رایگان (پست و تیپاکس)'
+      : 'ارسال شما با پست یا تیپاکس رایگان شد.';
+    $('#freeFill').style.width = Math.min(100, (after / FREE_SHIP) * 100) + '%';
+
+    $('#submitBtn').disabled = !cart.length;
+    var pay = selected('pay');
+    $('#submitText').textContent = pay === 'online' ? 'ثبت و پرداخت (' + fmt(total) + ' تومان)' : 'ثبت سفارش';
+    return total;
+  }
+
+  // رویدادهای سبد
+  $('#items').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var id = +b.closest('.item').dataset.id;
+    var it = cart.filter(function (x) { return x.id === id; })[0];
+    if (b.dataset.act === 'inc') it.qty = Math.min(20, it.qty + 1);
+    if (b.dataset.act === 'dec') it.qty = Math.max(1, it.qty - 1);
+    if (b.dataset.act === 'rm') cart = cart.filter(function (x) { return x.id !== id; });
+    renderCart(); update();
+  });
+
+  // کد تخفیف
+  $('#applyCoupon').addEventListener('click', function () {
+    var code = $('#coupon').value.trim().toUpperCase();
+    var msg = $('#couponMsg');
+    if (!code) { msg.className = 'coupon-msg bad'; msg.textContent = 'کد تخفیف را وارد کنید.'; return; }
+    if (COUPONS[code]) {
+      discountRate = COUPONS[code];
+      msg.className = 'coupon-msg ok';
+      msg.textContent = 'کد تخفیف ' + fmt(discountRate * 100) + '٪ اعمال شد.';
+    } else {
+      discountRate = 0;
+      msg.className = 'coupon-msg bad';
+      msg.textContent = 'این کد معتبر نیست.';
+    }
+    update();
+  });
+  $('#coupon').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('#applyCoupon').click(); }
+  });
+
+  // استان تهران و پیک
+  function syncCourier() {
+    var tehran = $('#province').value === 'تهران';
+    var courier = $('#courierOpt input');
+    var cod = $('#codOpt input');
+    courier.disabled = !tehran;
+    $('#courierOpt').style.opacity = tehran ? '' : '.55';
+    $('#courierHint').style.display = tehran ? 'none' : 'block';
+    if (!tehran && courier.checked) $('input[name="ship"][value="post"]').checked = true;
+    var courierOn = tehran && courier.checked;
+    cod.disabled = !courierOn;
+    $('#codOpt').style.opacity = courierOn ? '' : '.55';
+    if (!courierOn && cod.checked) $('input[name="pay"][value="online"]').checked = true;
+    syncPayNote();
+  }
+  function syncPayNote() {
+    var p = selected('pay');
+    ['online', 'card', 'cod'].forEach(function (k) {
+      $('#note-' + k).classList.toggle('show', k === p);
+    });
+  }
+
+  $('#province').addEventListener('change', function () { syncCourier(); update(); });
+  $$('input[name="ship"]').forEach(function (r) { r.addEventListener('change', function () { syncCourier(); update(); }); });
+  $$('input[name="pay"]').forEach(function (r) { r.addEventListener('change', function () { syncPayNote(); update(); }); });
+
+  // اعتبارسنجی
+  var rules = {
+    name: function (v) { return v.trim().split(/\s+/).length >= 2 && v.trim().length >= 5; },
+    phone: function (v) { return /^09\d{9}$/.test(toEn(v).replace(/\s/g, '')); },
+    province: function (v) { return !!v; },
+    city: function (v) { return v.trim().length >= 2; },
+    address: function (v) { return v.trim().length >= 10; },
+    postal: function (v) { return /^\d{10}$/.test(toEn(v).replace(/\s|-/g, '')); }
+  };
+  function check(field) {
+    var wrap = $('[data-field="' + field + '"]');
+    var input = $('[name="' + field + '"]', wrap);
+    var ok = rules[field](input.value);
+    wrap.classList.toggle('invalid', !ok);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+  Object.keys(rules).forEach(function (f) {
+    var el = $('[name="' + f + '"]');
+    el.addEventListener('blur', function () { check(f); });
+    el.addEventListener('input', function () {
+      if ($('[data-field="' + f + '"]').classList.contains('invalid')) check(f);
+    });
+  });
+
+  $('#checkout').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = null;
+    Object.keys(rules).forEach(function (f) {
+      if (!check(f) && !first) first = $('[name="' + f + '"]');
+    });
+    if (first) { first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (!cart.length) return;
+
+    var code = 'TS-' + Math.floor(100000 + Math.random() * 900000);
+    $('#orderCode').textContent = code;
+    var pay = selected('pay');
+    $('#successNote').textContent =
+      pay === 'online' ? 'در نسخه واقعی، اکنون به درگاه بانکی منتقل می‌شدید.' :
+      pay === 'card'   ? 'پس از واریز مبلغ، رسید را برای ما ارسال کنید تا سفارش پردازش شود.' :
+                         'مبلغ سفارش را هنگام تحویل به پیک پرداخت کنید.';
+    $('#checkout').style.display = 'none';
+    var s = $('#success');
+    s.classList.add('show');
+    s.focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  renderCart();
+  syncCourier();
+  update();
+})();
+</script>
 </body>
 </html>
