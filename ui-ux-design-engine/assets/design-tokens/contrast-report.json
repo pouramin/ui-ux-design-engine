@@ -7,7 +7,10 @@
       "neutralHue": "brand",
       "neutralChroma": 0.01,
       "status": {},
-      "canvas": "tinted"
+      "canvas": "tinted",
+      "secondary": null,
+      "scheme": "none",
+      "vibrance": "balanced"
     },
     "typography": {
       "sans": [
@@ -232,6 +235,53 @@
       "pass": true,
       "advisory": true,
       "note": "Only required when the fill alone identifies the control (WCAG 1.4.11); a labelled button is identified by its text. Add a border.control outline if the fill is the only boundary cue."
+    },
+    {
+      "role": "light:text.primary",
+      "token": "{color.neutral.900}",
+      "against": "bg.tint",
+      "ratio": 12.45,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.secondary",
+      "token": "{color.neutral.700}",
+      "against": "bg.tint",
+      "ratio": 6.47,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.primary",
+      "token": "{color.neutral.900}",
+      "against": "bg.tint-strong",
+      "ratio": 11.43,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:text.secondary",
+      "token": "{color.neutral.700}",
+      "against": "bg.tint-strong",
+      "ratio": 5.94,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "light:accent.vivid",
+      "token": "on-vivid",
+      "against": "accent.vivid",
+      "ratio": 5.47,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true,
+      "advisory": true,
+      "note": "accent.vivid is for decorative fills, illustration and gradients. Text on it must be large (>= 3:1) or avoided; use accent.default for buttons and accent.text for links."
     },
     {
       "role": "light:status.success.fg",
@@ -524,6 +574,53 @@
       "note": "Only required when the fill alone identifies the control (WCAG 1.4.11); a labelled button is identified by its text. Add a border.control outline if the fill is the only boundary cue."
     },
     {
+      "role": "dark:text.primary",
+      "token": "{color.neutral.50}",
+      "against": "bg.tint",
+      "ratio": 15.79,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.secondary",
+      "token": "{color.neutral.300}",
+      "against": "bg.tint",
+      "ratio": 9.46,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.primary",
+      "token": "{color.neutral.50}",
+      "against": "bg.tint-strong",
+      "ratio": 12.56,
+      "required": 7.0,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:text.secondary",
+      "token": "{color.neutral.300}",
+      "against": "bg.tint-strong",
+      "ratio": 7.53,
+      "required": 4.5,
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "role": "dark:accent.vivid",
+      "token": "on-vivid",
+      "against": "accent.vivid",
+      "ratio": 5.47,
+      "required": 3.0,
+      "kind": "ui",
+      "pass": true,
+      "advisory": true,
+      "note": "accent.vivid is for decorative fills, illustration and gradients. Text on it must be large (>= 3:1) or avoided; use accent.default for buttons and accent.text for links."
+    },
+    {
       "role": "dark:status.success.fg",
       "token": "success.300",
       "against": "bg.canvas",
@@ -669,7 +766,7 @@
     }
   ],
   "summary": {
-    "checks": 64,
+    "checks": 74,
     "failed": 0,
     "advisories": 0
   }

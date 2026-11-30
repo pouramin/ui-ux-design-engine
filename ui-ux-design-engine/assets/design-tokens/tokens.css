@@ -242,6 +242,8 @@
   --color-bg-subtle: var(--color-neutral-100);
   --color-bg-muted: var(--color-neutral-200);
   --color-bg-inverse: var(--color-neutral-900);
+  --color-bg-tint: var(--color-brand-50);
+  --color-bg-tint-strong: var(--color-brand-100);
   --color-text-primary: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-700);
   --color-text-tertiary: var(--color-neutral-600);
@@ -258,6 +260,7 @@
   --color-accent-text: var(--color-brand-600);
   --color-accent-subtle: var(--color-brand-100);
   --color-accent-subtle-fg: var(--color-brand-700);
+  --color-accent-vivid: var(--color-brand-600);
   --color-focus-ring: var(--color-brand-600);
   --color-scrim: rgb(27 31 30 / 0.56);
   --color-shadow: rgb(27 31 30 / 0.14);
@@ -294,6 +297,8 @@
   --color-bg-subtle: var(--color-neutral-800);
   --color-bg-muted: var(--color-neutral-700);
   --color-bg-inverse: var(--color-neutral-100);
+  --color-bg-tint: var(--color-brand-950);
+  --color-bg-tint-strong: var(--color-brand-900);
   --color-text-primary: var(--color-neutral-50);
   --color-text-secondary: var(--color-neutral-300);
   --color-text-tertiary: var(--color-neutral-400);
@@ -310,6 +315,7 @@
   --color-accent-text: var(--color-brand-300);
   --color-accent-subtle: var(--color-brand-900);
   --color-accent-subtle-fg: var(--color-brand-200);
+  --color-accent-vivid: var(--color-brand-600);
   --color-focus-ring: var(--color-brand-400);
   --color-scrim: rgb(27 31 30 / 0.72);
   --color-shadow: rgb(27 31 30 / 0.5);
@@ -347,6 +353,8 @@
     --color-bg-subtle: var(--color-neutral-800);
     --color-bg-muted: var(--color-neutral-700);
     --color-bg-inverse: var(--color-neutral-100);
+    --color-bg-tint: var(--color-brand-950);
+    --color-bg-tint-strong: var(--color-brand-900);
     --color-text-primary: var(--color-neutral-50);
     --color-text-secondary: var(--color-neutral-300);
     --color-text-tertiary: var(--color-neutral-400);
@@ -363,6 +371,7 @@
     --color-accent-text: var(--color-brand-300);
     --color-accent-subtle: var(--color-brand-900);
     --color-accent-subtle-fg: var(--color-brand-200);
+    --color-accent-vivid: var(--color-brand-600);
     --color-focus-ring: var(--color-brand-400);
     --color-scrim: rgb(27 31 30 / 0.72);
     --color-shadow: rgb(27 31 30 / 0.5);

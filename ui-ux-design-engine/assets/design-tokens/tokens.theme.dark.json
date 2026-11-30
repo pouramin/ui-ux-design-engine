@@ -22,6 +22,14 @@
       "inverse": {
         "$value": "{color.neutral.100}",
         "$description": "Inverse surfaces (tooltips, snackbars)"
+      },
+      "tint": {
+        "$value": "{color.brand.950}",
+        "$description": "Brand-tinted section background; text.primary/secondary stay legible"
+      },
+      "tint-strong": {
+        "$value": "{color.brand.900}",
+        "$description": "Stronger brand-tinted band (hero, feature, footer-top)"
       }
     },
     "text": {
@@ -90,6 +98,10 @@
       "subtle-fg": {
         "$value": "{color.brand.200}",
         "$description": "Text on accent.subtle"
+      },
+      "vivid": {
+        "$value": "{color.brand.600}",
+        "$description": "The brand colour at full strength: decorative fills, illustration, gradients. Never body text."
       }
     },
     "focus": {

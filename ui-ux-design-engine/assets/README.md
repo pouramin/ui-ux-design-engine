@@ -6,7 +6,7 @@ Reusable material. Load only what the task needs.
 |---|---|
 | `color-palettes/palettes.json` | 11 contrast-verified palettes with declared minimum-contrast pairs (verified by the test suite) |
 | `typography-pairings/pairings.json` | 14 open-licence pairings with stacks, fit/avoid guidance, settings; includes Persian/Arabic |
-| `visual-references/style-presets.json` | 15 style presets (token inputs + composition rules) used by `generate_tokens.py --preset` |
+| `visual-references/style-presets.json` | 16 style presets (token inputs + composition rules) used by `generate_tokens.py --preset` |
 | `design-tokens/` | Example output of `generate_tokens.py --preset corporate --brand "#0f766e"`: DTCG 2025.10 JSON layers, CSS/SCSS/JS, contrast report |
 | `component-library/` | Token-driven reference components (HTML/CSS/JS, APG keyboard models, LTR/RTL, light/dark) |
 | `layout-templates/` | Landing page, analytics dashboard, editorial article, Persian RTL checkout |

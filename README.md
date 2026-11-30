@@ -15,10 +15,13 @@ telemetry, no paid services.
 
 ## What it does
 
-- **Designs on purpose.** Product brief, art direction (17 style recipes, 15 token presets), anti-"generic AI look"
+- **Designs on purpose.** Product brief, art direction (17 style recipes, 16 token presets), anti-"generic AI look"
   checks, 33 component patterns, layout and responsive guidance.
 - **Builds a system.** Contrast-verified design tokens (DTCG JSON, CSS, SCSS, JS; light and dark) from
   one brand colour, plus a validator.
+- **Uses colour, not just contrast.** A second hue (`--scheme` / `--secondary`), vibrance levels,
+  vivid decorative colours, tinted section backgrounds and a `--preview` page to compare palettes
+  (see [`showcase/colour/`](showcase/colour/)). Contrast is still measured for every text pair.
 - **Handles accessibility and RTL.** WCAG 2.2 AA guidance, axe-core checks, and first-class
   Persian/Arabic RTL (structure, bidi, typography, digits) with a bundled OFL font.
 - **Looks at the result.** Playwright screenshots, responsive, accessibility, keyboard/interaction and
@@ -91,6 +94,23 @@ or per check; the full table is in `RESULTS.md`):
   one run per side is illustrative, not statistics. Two real defects in the with-skill pages (a
   wrapped CTA, a swatch invisible in dark mode) passed every tool and were found only by looking.
 - An earlier version of this table used weaker baselines I wrote myself; see `showcase/BRIEFS.md`.
+
+## Colour
+
+The token generator no longer stops at one brand colour. Same brand, old versus new:
+
+| One colour (before) | Teal + coral, vivid (`--preset vibrant-consumer`) |
+|---|---|
+| <img src="showcase/colour/shots/one-colour-old-behaviour-html-1500-light.png" width="420"> | <img src="showcase/colour/shots/vibrant-consumer-teal-coral-html-1500-light.png" width="420"> |
+
+```bash
+python scripts/generate_tokens.py --brand "#2a9d8f" --secondary "#f4845f" --vibrance vivid --out tokens/ --preview palette.html
+python scripts/generate_tokens.py --brand "#f97316" --scheme complementary --out tokens/    # derive the second hue
+```
+
+New roles: `secondary.*`, `accent.vivid` / `secondary.vivid` (decorative, never body text) and
+`bg.tint`, `bg.tint-strong`, `bg.tint-secondary` (tinted bands). Existing roles keep their values.
+More combinations: [`showcase/colour/`](showcase/colour/).
 
 ## Verification tiers
 

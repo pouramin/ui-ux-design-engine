@@ -108,3 +108,9 @@ After finding that the static server could pick a Chromium-blocked port (`ERR_UN
 and `tests/js/serve.test.js` were added: 116 Python + 45 Node = **161 tests**. Three consecutive
 full Node runs passed on Windows (before the fix roughly one in three runs had a failure). The
 JavaScript tools also pass `tsc --checkJs` with 0 errors (`tsconfig.json`).
+
+### v1.0.7 update
+Colour features added to the token generator (second hue, vibrance, vivid and tinted roles, preview page).
+136 Python + 45 Node = **181 tests**, all passing locally on Windows. A golden-file test checks that every
+role value produced by the previous generator for `--preset corporate --brand "#0f766e"` is unchanged.
+Whether agents now produce more colourful sites was not tested with a live agent.

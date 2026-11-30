@@ -4,7 +4,7 @@ description: UI/UX and visual design engineering for any stack - new UI, redesig
 license: MIT (see LICENSE)
 compatibility: Python 3.9+ (stdlib) for token, contrast, audit and report tools. Node.js 18.18+ with `npm install` (playwright, axe-core) and a Chromium for rendered checks. No network access or paid services required. The guidance works without them; only rendered checks need the browser.
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
   author: "pouramin"
 ---
 
@@ -79,7 +79,7 @@ Local HTML is served on 127.0.0.1 automatically (`UIUX_SERVE_ROOT` for parent-fo
 
 | Tool | Purpose |
 |---|---|
-| `scripts/generate_tokens.py --brand "#0f766e" --out tokens/` | Contrast-checked DTCG tokens + CSS/SCSS/JS, light and dark (`--preset`, `--script arabic`) |
+| `scripts/generate_tokens.py --brand "#0f766e" --out tokens/` | Contrast-checked DTCG tokens + CSS/SCSS/JS, light and dark (`--preset`, `--script arabic`, `--scheme`/`--secondary` second hue, `--vibrance`, `--preview palette.html`) |
 | `scripts/validate_tokens.py a.json b.json --auto-contrast` | Token structure, aliases, layering, contrast |
 | `scripts/check_contrast.py pair FG BG` (`palette`, `suggest`) | WCAG contrast, colour-blind-safe palettes, nearest compliant colour |
 | `scripts/audit_design.py src/` | Static token-sprawl, generic-AI, a11y, RTL and performance smells |

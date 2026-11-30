@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.7 - 2026-11-30
+
+Colour: fixes the flat, one-accent look of generated palettes.
+
+- **Token generator:** `--scheme analogous|split|triad|complementary` derives a second hue from the
+  brand; `--secondary "#hex"` sets it exactly; `--vibrance muted|balanced|vivid` controls ramp chroma and
+  neutral tint; `--preview palette.html` writes a light/dark colour review page.
+- **New roles** (existing role values are unchanged, covered by a test): `secondary.*`,
+  `accent.vivid` and `secondary.vivid` (decorative fills and gradients, never body text),
+  `bg.tint`, `bg.tint-strong`, `bg.tint-secondary` (tinted section bands, text contrast checked).
+  A run now makes 74 contrast checks (88 with a secondary colour), up from 64.
+- **Presets:** new `vibrant-consumer` (teal + coral, vivid). Output of these presets changes because they
+  now set a vibrance and/or scheme: bauhaus, retro-print, neo-brutalist, experimental (vivid), editorial,
+  luxury, data-dense, minimal (muted), bento-product (analogous second hue). 16 presets in total.
+- **Guidance:** `references/color-theory.md` section 9 (colour share, interactive vs decorative colour,
+  schemes, gradients, colour from content, previewing); one line in `anti-ai-aesthetics.md`; the
+  new-project workflow chooses scheme and vibrance. About +550 tokens in the workflows that cite
+  `color-theory.md`.
+- `showcase/colour/`: six palette previews.
+- Tests: 136 Python tests (secondary roles and hue offsets, contrast on tints, dark text on a yellow
+  secondary, vibrance ordering, default-output stability, determinism, preview, bad input).
+
 ## 1.0.6 - 2026-11-29
 
 Repository completion; the skill's behaviour is unchanged.

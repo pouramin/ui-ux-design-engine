@@ -96,3 +96,114 @@ def test_validator_strict_mode_fails_on_warnings(tmp_path):
     p.write_text(json.dumps({"space": {"$type": "dimension", "s": {"$value": "16px"}}}), encoding="utf-8")
     assert run_json("validate_tokens.py", p)[0] == 0
     assert run_json("validate_tokens.py", p, "--strict")[0] == 1
+
+
+# ---------------------------------------------------------------------------
+# secondary colour, colour schemes, vibrance, tinted backgrounds
+# ---------------------------------------------------------------------------
+import math
+
+SCHEME_OFFSETS = {"analogous": 30, "split": 150, "triad": 120, "complementary": 180}
+
+
+def _oklch_hue(hexstr):
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts"))
+    from lib.colorlib import parse_color
+    return parse_color(hexstr).to_oklch()
+
+
+def _flat(out):
+    return json.loads((out / "tokens.flat.json").read_text(encoding="utf-8"))
+
+
+def _gen(tmp_path, name, *args):
+    out = tmp_path / name
+    code, report = run_json("generate_tokens.py", *args, "--out", out)
+    assert code == 0, [c for c in report["checks"] if not c["pass"] and not c.get("advisory")]
+    return out, report
+
+
+@pytest.mark.parametrize("scheme", sorted(SCHEME_OFFSETS))
+@pytest.mark.parametrize("brand", ["#0f766e", "#f97316", "#7c3aed"])
+def test_scheme_derives_secondary_with_expected_hue_and_passing_contrast(tmp_path, scheme, brand):
+    out, report = _gen(tmp_path, "t", "--brand", brand, "--scheme", scheme)
+    flat = _flat(out)
+    for theme in ("light", "dark"):
+        for role in ("default", "hover", "active", "on", "text", "subtle", "subtle-fg", "vivid"):
+            assert f"color.secondary.{role}" in flat[theme], role
+        assert "color.bg.tint-secondary" in flat[theme]
+    assert all(c["pass"] for c in report["checks"] if not c.get("advisory"))
+    # hue offset between the brand and the derived secondary anchor (exact colours are kept in the ramps)
+    prim = json.loads((out / "tokens.primitives.json").read_text(encoding="utf-8"))
+    bh = _oklch_hue(brand)[2]
+    sec_hues = [_oklch_hue(t["$value"]["hex"]) for t in prim["color"]["secondary"].values()
+                if isinstance(t, dict) and "$value" in t]
+    want = (bh + SCHEME_OFFSETS[scheme]) % 360
+    best = min(abs((h - want + 180) % 360 - 180) for _, c, h in sec_hues if c > 0.03)
+    assert best < 4.0, (scheme, brand, best)
+
+
+def test_explicit_secondary_is_preserved_and_validates(tmp_path):
+    out, report = _gen(tmp_path, "t", "--brand", "#2a9d8f", "--secondary", "#f4845f", "--vibrance", "vivid")
+    prim = json.loads((out / "tokens.primitives.json").read_text(encoding="utf-8"))
+    hexes = [t["$value"]["hex"].lower() for t in prim["color"]["secondary"].values() if isinstance(t, dict) and "$value" in t]
+    assert "#f4845f" in hexes
+    for theme in ("light", "dark"):
+        code, res = run_json("validate_tokens.py", out / "tokens.primitives.json", out / "tokens.semantic.json",
+                             out / f"tokens.theme.{theme}.json", "--auto-contrast")
+        assert code == 0 and res["summary"]["errors"] == 0, res["findings"]
+        assert res["contrast"] and all(c["pass"] for c in res["contrast"])
+
+
+def test_dark_text_is_chosen_when_white_fails_on_secondary(tmp_path):
+    out, _ = _gen(tmp_path, "t", "--brand", "#0f766e", "--secondary", "#facc15")
+    flat = _flat(out)
+    assert flat["light"]["color.secondary.on"] != "#ffffff"   # yellow fill gets dark text
+
+
+def test_vibrance_orders_ramp_chroma_and_balanced_is_default(tmp_path):
+    chroma = {}
+    for v in ("muted", "balanced", "vivid"):
+        out, _ = _gen(tmp_path, v, "--brand", "#5b7f8c", "--vibrance", v)
+        prim = json.loads((out / "tokens.primitives.json").read_text(encoding="utf-8"))
+        chroma[v] = sum(_oklch_hue(t["$value"]["hex"])[1] for t in prim["color"]["brand"].values()
+                        if isinstance(t, dict) and "$value" in t)
+    assert chroma["muted"] < chroma["balanced"] < chroma["vivid"], chroma
+    out_default, _ = _gen(tmp_path, "d", "--brand", "#5b7f8c")
+    assert _flat(out_default) == _flat(tmp_path / "balanced")
+
+
+def test_default_output_keeps_every_existing_role_value():
+    """Adding secondary/tint/vivid roles must not change any value an existing project already uses."""
+    import subprocess, sys, tempfile
+    golden = json.load(open(os.path.join(FIXTURES, "tokens", "golden-corporate-0f766e.flat.json"), encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as d:
+        code, _out, _err = run_tool("generate_tokens.py", "--preset", "corporate", "--brand", "#0f766e", "--out", d)
+        assert code == 0
+        new = json.load(open(os.path.join(d, "tokens.flat.json"), encoding="utf-8"))
+    for theme in ("light", "dark"):
+        changed = [k for k in golden[theme] if golden[theme][k] != new[theme].get(k)]
+        assert not changed, changed
+
+
+def test_tinted_backgrounds_keep_text_legible_across_brands(tmp_path):
+    for i, brand in enumerate(["#0f766e", "#facc15", "#ec4899", "#06b6d4", "#111111", "#7c3aed"]):
+        _, report = _gen(tmp_path, f"b{i}", "--brand", brand, "--scheme", "complementary", "--vibrance", "vivid")
+        tint = [c for c in report["checks"] if str(c["against"]).startswith("bg.tint")]
+        assert tint and all(c["pass"] for c in tint), (brand, [c for c in tint if not c["pass"]])
+
+
+def test_output_is_deterministic(tmp_path):
+    a, _ = _gen(tmp_path, "a", "--brand", "#db2777", "--scheme", "triad", "--vibrance", "vivid")
+    b, _ = _gen(tmp_path, "b", "--brand", "#db2777", "--scheme", "triad", "--vibrance", "vivid")
+    assert _flat(a) == _flat(b)
+
+
+def test_preview_page_is_written_and_rejects_bad_scheme(tmp_path):
+    page = tmp_path / "p.html"
+    _gen(tmp_path, "t", "--brand", "#0f766e", "--scheme", "analogous", "--preview", page)
+    html = page.read_text(encoding="utf-8")
+    assert "data-theme=\"light\"" in html and "data-theme=\"dark\"" in html and "--color-secondary-default" in html
+    code, _out, _err = run_tool("generate_tokens.py", "--brand", "#0f766e", "--scheme", "nonsense", "--out", tmp_path / "x")
+    assert code == 2
