@@ -37,6 +37,10 @@ or did it appear by default?*
 | Same section layout repeated down the page | Monotony | Vary composition per section's content | - |
 | Tailwind/shadcn/Bootstrap defaults unmodified (slate-on-white, default radius, default ring) | The look of a starter kit | Keep the components, change the tokens to the direction | Internal tools where speed > identity (say so) |
 
+**The cure for generic colour is a specific palette, not a beige one.** Removing gradients and glows
+should leave a deliberate scheme (a chosen second hue, tinted sections, one vivid accent), not neutrals
+plus a dull accent. See `references/color-theory.md` section 9.
+
 ## 2. What deliberate design looks like
 
 - **A point of view**: a named direction with one signature move (`art-direction.md`).

@@ -64,13 +64,18 @@ L_TARGET = {50: 0.975, 100: 0.945, 200: 0.89, 300: 0.82, 400: 0.72, 500: 0.63,
             600: 0.545, 700: 0.465, 800: 0.385, 900: 0.305, 950: 0.235}
 C_CURVE = {50: 0.10, 100: 0.20, 200: 0.38, 300: 0.62, 400: 0.85, 500: 1.0,
            600: 1.0, 700: 0.92, 800: 0.80, 900: 0.66, 950: 0.52}
+# Vibrance: (chroma scale for ramp steps other than the exact brand colour, default neutral tint chroma).
+# "balanced" reproduces the generator's original output exactly.
+VIBRANCE = {"muted": (0.8, 0.006), "balanced": (1.0, 0.012), "vivid": (1.15, 0.02)}
+# Colour schemes: hue offset (degrees, OKLCH) of the derived secondary colour from the brand hue.
+SCHEMES = {"none": None, "analogous": 30.0, "split": 150.0, "triad": 120.0, "complementary": 180.0}
 STATUS_DEFAULTS = {"success": (0.60, 0.15, 150), "warning": (0.75, 0.16, 75),
                    "danger": (0.58, 0.20, 27), "info": (0.60, 0.14, 245)}
 
 DEFAULTS = {
     "name": "design-system",
     "color": {"brand": "#2f5d8a", "neutralHue": "brand", "neutralChroma": 0.012,
-              "status": {}, "canvas": "tinted"},
+              "status": {}, "canvas": "tinted", "secondary": None, "scheme": "none", "vibrance": "balanced"},
     "typography": {
         "sans": ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         "serif": ["Iowan Old Style", "Charter", "Georgia", "Cambria", "Times New Roman", "serif"],
@@ -130,9 +135,12 @@ def load_presets() -> dict:
 # colour ramps
 # ---------------------------------------------------------------------------
 
-def make_ramp(L0: float, C0: float, H: float, exact: Color | None = None):
-    """11-step ramp at fixed lightness targets; if `exact` is given it replaces its nearest step."""
-    ramp = {s: oklch_to_color(L_TARGET[s], min(C0, 0.26) * C_CURVE[s], H) for s in STEPS}
+def make_ramp(L0: float, C0: float, H: float, exact: Color | None = None, scale: float = 1.0):
+    """11-step ramp at fixed lightness targets; if `exact` is given it replaces its nearest step.
+
+    `scale` (vibrance) multiplies chroma of the generated steps; 1.0 is the original behaviour."""
+    cap = 0.26 if scale <= 1.0 else 0.30
+    ramp = {s: oklch_to_color(L_TARGET[s], min(C0 * scale, cap) * C_CURVE[s], H) for s in STEPS}
     anchor = None
     if exact is not None:
         anchor = min(STEPS, key=lambda s: abs(L_TARGET[s] - L0))
@@ -178,19 +186,74 @@ class Picker:
             self.checks.append({"role": role, "token": ref, "against": name, "ratio": round(r, 2),
                                 "required": minimum, "kind": kind, "pass": r >= minimum})
 
-    def check(self, role, ref, color, against_name, against, minimum, kind, advisory=False):
+    def check(self, role, ref, color, against_name, against, minimum, kind, advisory=False, note=None):
         r = contrast_ratio(color, against)
         entry = {"role": role, "token": ref, "against": against_name, "ratio": round(r, 2),
                  "required": minimum, "kind": kind, "pass": r >= minimum}
         if advisory:
             entry["advisory"] = True
-            entry["note"] = ("Only required when the fill alone identifies the control (WCAG 1.4.11); a "
-                             "labelled button is identified by its text. Add a border.control outline if "
-                             "the fill is the only boundary cue.")
+            entry["note"] = note or ("Only required when the fill alone identifies the control (WCAG 1.4.11); a "
+                                     "labelled button is identified by its text. Add a border.control outline if "
+                                     "the fill is the only boundary cue.")
         self.checks.append(entry)
 
 
-def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker):
+def secondary_roles(mode, ramps, anchor, bgs, picker: Picker):
+    """Interactive-safe secondary colour roles, chosen by the same measured method as the main accent."""
+    light = mode == "light"
+    white = Color(1, 1, 1)
+    n, sec = ramps["neutral"], ramps["secondary"]
+
+    def ref(r, st):
+        return f"{{color.{r}.{st}}}"
+
+    cands = sorted([x for x in STEPS if (min(300, anchor) <= x <= 800)], key=lambda x: (abs(x - anchor), -x))
+    if not light:
+        cands = sorted([x for x in STEPS if 200 <= x <= 600], key=lambda x: (abs(x - 400), x))
+    step, kind, best = None, None, None
+    for x in cands:
+        k, _, r = best_on_color(sec[x], white, n[950])
+        if r >= 4.5:
+            step, kind = x, k
+            break
+        if best is None or r > best[2]:
+            best = (x, k, r)
+    if step is None:
+        step, kind = best[0], best[1]
+    on_col, on_ref = (white, "{color.white}") if kind == "light" else (n[950], ref("neutral", 950))
+    idx = STEPS.index(step)
+    d = 1 if kind == "light" else -1
+    hover = STEPS[max(0, min(len(STEPS) - 1, idx + d))]
+    active = STEPS[max(0, min(len(STEPS) - 1, idx + 2 * d))]
+    picker.check(f"{mode}:secondary.on", on_ref, on_col, "secondary.default", sec[step], 4.5, "text")
+    picker.check(f"{mode}:secondary.on", on_ref, on_col, "secondary.hover", sec[hover], 4.5, "text")
+    text = picker.pick(f"{mode}:secondary.text", "secondary", sec,
+                       [600, 700, 800, 900] if light else [300, 200, 400, 100], bgs, 4.5, "text")
+    sub_step = 100 if light else 900
+    sub_fg = picker.pick(f"{mode}:secondary.subtle-fg", "secondary", sec,
+                         [700, 800, 900] if light else [200, 100, 300],
+                         [("secondary.subtle", sec[sub_step])], 4.5, "text")
+    return {
+        "default": tok(ref("secondary", step), desc="Secondary action fill"),
+        "hover": tok(ref("secondary", hover)),
+        "active": tok(ref("secondary", active)),
+        "on": tok(on_ref, desc="Text/icons on secondary.default"),
+        "text": tok(ref("secondary", text), desc="Secondary-coloured text, >= 4.5:1"),
+        "subtle": tok(ref("secondary", sub_step), desc="Tinted backgrounds, badges"),
+        "subtle-fg": tok(ref("secondary", sub_fg), desc="Text on secondary.subtle"),
+        "vivid": tok(ref("secondary", anchor), desc="Decorative fills, illustration, gradients. Never body text."),
+    }
+
+
+def tint_step(ramp, candidates, texts):
+    """First ramp step whose colour keeps every (text colour, minimum) pair legible."""
+    for st in candidates:
+        if all(contrast_ratio(c, ramp[st]) >= m for c, m in texts):
+            return st
+    return candidates[-1]
+
+
+def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker, sec_anchor=None):
     """Return (semantic colour tree, resolved colours) for 'light' or 'dark'."""
     n, b = ramps["neutral"], ramps["brand"]
     light = mode == "light"
@@ -265,6 +328,27 @@ def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker):
     picker.check(f"{mode}:accent.default (fill vs surface)", ref("brand", accent_step), b[accent_step],
                  "bg.surface", col(surface), 3.0, "ui", advisory=True)
 
+    # tinted section backgrounds: colour without changing text contrast (checked, not assumed)
+    texts = [(n[t_primary], 7.0), (n[t_secondary], 4.5)]
+    tint_c = ([50, 100] if light else [950, 900])
+    tint_strong_c = ([100, 200, 50] if light else [900, 800, 950])
+    tint = tint_step(b, tint_c, texts)
+    tint_strong = tint_step(b, tint_strong_c, texts)
+    for nm, st in (("bg.tint", tint), ("bg.tint-strong", tint_strong)):
+        picker.check(f"{mode}:text.primary", ref("neutral", t_primary), n[t_primary], nm, b[st], 7.0, "text")
+        picker.check(f"{mode}:text.secondary", ref("neutral", t_secondary), n[t_secondary], nm, b[st], 4.5, "text")
+    # the exact brand colour as a decorative fill; its legibility with text is reported, not promised
+    v_kind, v_col, v_ratio = best_on_color(b[brand_anchor], white, n[950])
+    picker.check(f"{mode}:accent.vivid", "on-vivid", v_col, "accent.vivid", b[brand_anchor], 3.0, "ui", advisory=True,
+                 note="accent.vivid is for decorative fills, illustration and gradients. Text on it must be large "
+                      "(>= 3:1) or avoided; use accent.default for buttons and accent.text for links.")
+    sec_tree = None
+    if "secondary" in ramps:
+        sec_tree = secondary_roles(mode, ramps, sec_anchor, bgs_secondary, picker)
+        tint_sec = tint_step(ramps["secondary"], tint_c, texts)
+        picker.check(f"{mode}:text.secondary", ref("neutral", t_secondary), n[t_secondary], "bg.tint-secondary",
+                     ramps["secondary"][tint_sec], 4.5, "text")
+
     tree = {
         "bg": {
             "canvas": tok(ref_of(canvas), desc="Page background"),
@@ -272,6 +356,8 @@ def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker):
             "subtle": tok(ref(*subtle), desc="Hovered rows, secondary panels"),
             "muted": tok(ref(*muted), desc="Selected rows, tracks, wells"),
             "inverse": tok(ref(*inverse), desc="Inverse surfaces (tooltips, snackbars)"),
+            "tint": tok(ref("brand", tint), desc="Brand-tinted section background; text.primary/secondary stay legible"),
+            "tint-strong": tok(ref("brand", tint_strong), desc="Stronger brand-tinted band (hero, feature, footer-top)"),
         },
         "text": {
             "primary": tok(ref("neutral", t_primary), desc=">= 7:1 on canvas and surface"),
@@ -295,6 +381,8 @@ def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker):
             "text": tok(ref("brand", accent_text), desc="Links and accent text, >= 4.5:1"),
             "subtle": tok(ref("brand", accent_subtle), desc="Tinted backgrounds (selected nav, badges)"),
             "subtle-fg": tok(ref("brand", accent_subtle_fg), desc="Text on accent.subtle"),
+            "vivid": tok(ref("brand", brand_anchor), desc="The brand colour at full strength: decorative fills, "
+                                                           "illustration, gradients. Never body text."),
         },
         "focus": {"ring": tok(ref("brand", focus), desc="Focus indicator, >= 3:1 against adjacent colours")},
         "scrim": tok({"colorSpace": "srgb", "components": list(n[950].to_dtcg()["components"]),
@@ -305,6 +393,9 @@ def build_theme(mode, ramps, brand_anchor, cfg, picker: Picker):
                       desc="Base shadow colour"),
         "status": {},
     }
+    if sec_tree is not None:
+        tree["secondary"] = sec_tree
+        tree["bg"]["tint-secondary"] = tok(ref("secondary", tint_sec), desc="Secondary-tinted section background")
     for st in ("success", "warning", "danger", "info"):
         r = ramps[st]
         fg = picker.pick(f"{mode}:status.{st}.fg", st, r,
@@ -399,10 +490,34 @@ def build(cfg: dict):
     except (ColorParseError, KeyError, TypeError) as exc:
         die(f"invalid color.brand: {exc}")
     bL, bC, bH = brand.to_oklch()
+    vib = cfg["color"].get("vibrance", "balanced")
+    if vib not in VIBRANCE:
+        die("color.vibrance must be muted, balanced or vivid")
+    scale, vib_neutral = VIBRANCE[vib]
     nH = bH if cfg["color"].get("neutralHue", "brand") == "brand" else float(cfg["color"]["neutralHue"])
     nC = float(cfg["color"].get("neutralChroma", 0.012))
-    brand_ramp, anchor = make_ramp(bL, max(bC, 0.02), bH, exact=brand)
+    if vib != "balanced" and abs(nC - DEFAULTS["color"]["neutralChroma"]) < 1e-9:
+        nC = vib_neutral  # vibrance sets the neutral tint unless the config chose one explicitly
+    brand_ramp, anchor = make_ramp(bL, max(bC, 0.02), bH, exact=brand, scale=scale)
     ramps = {"brand": brand_ramp, "neutral": neutral_ramp(nH, nC)}
+    # optional second hue: explicit colour, or derived from the brand with a colour scheme
+    scheme = cfg["color"].get("scheme", "none") or "none"
+    if scheme not in SCHEMES:
+        die(f"color.scheme must be one of {', '.join(SCHEMES)}")
+    sec_anchor = None
+    sec_src = cfg["color"].get("secondary")
+    if sec_src:
+        try:
+            sec = parse_color(sec_src)
+        except ColorParseError as exc:
+            die(f"invalid color.secondary: {exc}")
+    elif SCHEMES[scheme] is not None:
+        sec = oklch_to_color(bL, max(bC, 0.06), (bH + SCHEMES[scheme]) % 360.0)
+    else:
+        sec = None
+    if sec is not None:
+        sL, sC, sH = sec.to_oklch()
+        ramps["secondary"], sec_anchor = make_ramp(sL, max(sC, 0.02), sH, exact=sec, scale=scale)
     for st, (L, C, H) in STATUS_DEFAULTS.items():
         given = cfg["color"].get("status", {}).get(st)
         if given:
@@ -547,7 +662,7 @@ def build(cfg: dict):
     picker = Picker()
     themes = {}
     for mode in ("light", "dark"):
-        theme_tree = {"$schema": SCHEMA, "color": {"$type": "color", **build_theme(mode, ramps, anchor, cfg, picker)}}
+        theme_tree = {"$schema": SCHEMA, "color": {"$type": "color", **build_theme(mode, ramps, anchor, cfg, picker, sec_anchor)}}
         theme_tree["elevation"] = elevation_tokens(elev, mode)
         themes[mode] = theme_tree
 
@@ -740,11 +855,72 @@ def export_scss(flat_light, flat_dark) -> str:
     for name, flat in (("light", flat_light), ("dark", flat_dark)):
         lines.append(f"  {name}: (")
         for k, v in flat.items():
-            if k.startswith(("color.bg", "color.text", "color.border", "color.accent", "color.focus", "color.status")):
+            if k.startswith(("color.bg", "color.text", "color.border", "color.accent", "color.secondary", "color.focus", "color.status")):
                 lines.append(f"    \"{k.replace('color.', '')}\": {v},")
         lines.append("  ),")
     lines.append(");\n")
     return "\n".join(lines)
+
+
+def export_preview(css: str, name: str, has_secondary: bool) -> str:
+    """One self-contained HTML page showing the palette in use, light and dark side by side.
+
+    It is a colour review aid (screenshot it and look), not a design: hero, tinted bands, cards, buttons,
+    badges and a gradient built only from the generated roles."""
+    sec = "var(--color-secondary-default)" if has_secondary else "var(--color-accent-hover)"
+    sec_on = "var(--color-secondary-on)" if has_secondary else "var(--color-text-on-accent)"
+    sec_vivid = "var(--color-secondary-vivid)" if has_secondary else "var(--color-brand-300)"
+    sec_sub = "var(--color-secondary-subtle)" if has_secondary else "var(--color-accent-subtle)"
+    sec_sub_fg = "var(--color-secondary-subtle-fg)" if has_secondary else "var(--color-accent-subtle-fg)"
+    sec_tint = "var(--color-bg-tint-secondary)" if has_secondary else "var(--color-bg-subtle)"
+    frame = lambda theme: f"""
+<section class="frame" data-theme="{theme}">
+  <header class="bar"><b>{name}</b><span>Stays</span><span>Guides</span><span class="btn">Sign in</span></header>
+  <div class="hero">
+    <div class="blob" aria-hidden="true"></div>
+    <p class="eyebrow">{theme} theme</p>
+    <h1>Find the place you will love next</h1>
+    <p class="lede">Colour roles in context: tinted bands, cards, buttons and a brand gradient, all from the generated tokens.</p>
+    <p><span class="btn primary">Start exploring</span> <span class="btn second">Add a listing</span> <span class="btn ghost">Learn more</span></p>
+  </div>
+  <div class="band tint">
+    <div class="cards">
+      <div class="card"><span class="badge a">New</span><h3>Old Town stay</h3><p>Primary text on a surface card with a subtle border.</p><a>Read more</a></div>
+      <div class="card"><span class="badge b">Popular</span><h3>Harbour dinner</h3><p>Secondary text keeps 4.5:1 on every surface.</p><a>Read more</a></div>
+      <div class="card"><span class="badge a">Verified</span><h3>Garden studio</h3><p>Links use accent text, not the vivid fill.</p><a>Read more</a></div>
+    </div>
+  </div>
+  <div class="band tint2"><h2>A second band</h2><p>Alternating tints add colour without touching contrast.</p></div>
+  <div class="band strong"><h2>Strong tint call to action</h2><span class="btn primary">Book now</span></div>
+</section>"""
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{name} - colour preview</title>
+<style>
+{css}
+*{{box-sizing:border-box}} body{{margin:0;font:15px/1.5 system-ui,sans-serif;background:#8884;padding:16px}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+@media(max-width:900px){{.grid{{grid-template-columns:1fr}}}}
+.frame{{background:var(--color-bg-canvas);color:var(--color-text-primary);border-radius:12px;overflow:hidden;border:1px solid var(--color-border-default)}}
+.bar{{display:flex;gap:18px;align-items:center;padding:12px 20px;background:var(--color-bg-surface);border-bottom:1px solid var(--color-border-subtle)}}
+.bar b{{margin-inline-end:auto;color:var(--color-accent-text)}} .bar span{{color:var(--color-text-secondary)}}
+.hero{{position:relative;padding:36px 24px;background:linear-gradient(135deg,color-mix(in oklch,var(--color-accent-vivid) 22%,var(--color-bg-canvas)),color-mix(in oklch,{sec_vivid} 22%,var(--color-bg-canvas)));overflow:hidden}}
+.blob{{position:absolute;inset-inline-end:-40px;inset-block-start:-40px;width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,var(--color-accent-vivid),{sec_vivid});opacity:.9}}
+.eyebrow{{margin:0;color:var(--color-accent-text);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.06em}}
+h1{{font-size:30px;line-height:1.15;margin:6px 0 10px;max-width:16ch}} h2{{margin:0 0 6px}} h3{{margin:8px 0 4px}}
+.lede{{color:var(--color-text-secondary);max-width:42ch}}
+.btn{{display:inline-block;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px}}
+.bar .btn{{border:1px solid var(--color-border-control);color:var(--color-text-primary)}}
+.primary{{background:var(--color-accent-default);color:var(--color-text-on-accent)}}
+.second{{background:{sec};color:{sec_on}}} .ghost{{border:1px solid var(--color-border-control);color:var(--color-text-primary)}}
+.band{{padding:24px}} .tint{{background:var(--color-bg-tint)}} .tint2{{background:{sec_tint}}}
+.strong{{background:var(--color-bg-tint-strong);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}}
+.card{{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:10px;padding:14px}}
+.card p{{margin:0 0 6px;color:var(--color-text-secondary);font-size:13px}} .card a{{color:var(--color-accent-text);font-weight:600;font-size:13px}}
+.badge{{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}}
+.badge.a{{background:var(--color-accent-subtle);color:var(--color-accent-subtle-fg)}} .badge.b{{background:{sec_sub};color:{sec_sub_fg}}}
+.tint2 p{{color:var(--color-text-secondary);margin:0}}
+</style></head><body><div class="grid">{frame("light")}{frame("dark")}</div></body></html>"""
 
 
 def export_js(flat_light, flat_dark) -> str:
@@ -768,6 +944,15 @@ def main(argv=None) -> int:
     ap.add_argument("--script", choices=["latin", "arabic", "cjk"],
                     help="adjust line-height/tracking for the primary writing system (arabic covers Persian)")
     ap.add_argument("--motion", choices=["minimal", "standard", "expressive"])
+    ap.add_argument("--secondary", help="second brand colour (any CSS colour syntax); adds secondary.* roles")
+    ap.add_argument("--scheme", choices=list(SCHEMES),
+                    help="derive the secondary colour from the brand hue: analogous (+30deg), split (+150), "
+                         "triad (+120) or complementary (+180)")
+    ap.add_argument("--preview", metavar="FILE.html",
+                    help="also write a colour preview page (hero, tinted bands, cards, buttons, light and dark) "
+                         "to screenshot and review")
+    ap.add_argument("--vibrance", choices=list(VIBRANCE),
+                    help="muted | balanced (default, original output) | vivid: ramp chroma and neutral tint")
     ap.add_argument("--elevation", choices=["soft", "crisp", "flat"])
     ap.add_argument("--no-fluid", action="store_true", help="disable fluid clamp() type sizes")
     ap.add_argument("--out", default="design-tokens", help="output directory (default ./design-tokens)")
@@ -794,6 +979,12 @@ def main(argv=None) -> int:
     cfg = deep_merge(cfg, file_cfg)
     if args.brand:
         cfg["color"]["brand"] = args.brand
+    if args.secondary:
+        cfg["color"]["secondary"] = args.secondary
+    if args.scheme:
+        cfg["color"]["scheme"] = args.scheme
+    if args.vibrance:
+        cfg["color"]["vibrance"] = args.vibrance
     if args.name:
         cfg["name"] = args.name
     if args.radius:
@@ -834,6 +1025,12 @@ def main(argv=None) -> int:
         w("tokens.css", export_css(prim, sem, themes, meta))
     if "scss" in formats:
         w("_tokens.scss", export_scss(flat_light, flat_dark))
+    if args.preview:
+        pv = export_preview(export_css(prim, sem, themes, meta), cfg["name"], "secondary" in prim["color"])
+        os.makedirs(os.path.dirname(os.path.abspath(args.preview)), exist_ok=True)
+        with open(args.preview, "w", encoding="utf-8") as fh:
+            fh.write(pv)
+        written.append(args.preview)
     if "js" in formats:
         w("tokens.js", export_js(flat_light, flat_dark))
     if "flat" in formats:

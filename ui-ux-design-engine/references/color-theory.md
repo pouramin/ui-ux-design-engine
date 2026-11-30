@@ -105,7 +105,37 @@ role→primitive mapping) per brand. Verify contrast per brand; a brand colour t
 button background gets a darker `accent.default` step and the exact brand colour is used only
 for large/decorative areas.
 
-## 9. Ready-made palettes
+## 9. Making colour attractive (the flat-palette fix)
+
+Contrast-safe is the floor, not the goal. A palette of neutrals plus one dark accent passes every
+check and still looks dead. Spend colour deliberately:
+
+| Layer | Share | Role |
+|---|---|---|
+| Dominant: tinted neutrals and brand-tinted bands (`bg.tint`, `bg.tint-strong`) | ~60 % | Mood. Alternate plain and tinted sections instead of boxing everything |
+| Secondary: a second hue (`secondary.*`) | ~30 % | Second action, badges, illustration, section variety |
+| Accent: `accent.default` / `accent.vivid` | ~10 % | The one thing to click; the brand at full strength |
+
+- **Interactive vs decorative.** Buttons and links use `accent.default`/`accent.text` (contrast-chosen).
+  Heroes, illustration, shapes and gradients use `accent.vivid` and `secondary.vivid`, which keep the
+  brand at full strength and **never carry body text**.
+- **Pick the second hue on purpose** with `generate_tokens.py --scheme`: `analogous` (+30 deg) calm and
+  cohesive; `complementary` (+180) lively, high contrast (teal + coral, blue + orange); `split` (+150)
+  lively but softer; `triad` (+120) playful. Or give an exact `--secondary "#hex"` (brand guide, logo,
+  or a colour pulled from the hero photo).
+- **Default when the brief gives no brand and the product is consumer-facing** (travel, food, local
+  directories, marketplaces): start from `--preset vibrant-consumer` (teal + coral, vivid), then replace
+  both hues with the product's own. Otherwise choose scheme and vibrance from the direction.
+- **Pick vibrance from the art direction** (`--vibrance`): `muted` for editorial, luxury, data-dense;
+  `balanced` for most products; `vivid` for consumer, playful, travel, food, retro, expressive work.
+- **Gradients are fine when they serve the direction**: two hues within ~60 deg (or brand + secondary) in
+  OKLCH, behind large shapes or hero bands, never behind body text. `color-mix(in oklch, var(--color-accent-vivid), var(--color-secondary-vivid))`.
+- **Colour from the content.** If the page has a strong photo or logo, take the secondary from it.
+- **Dark themes need colour too:** keep the tinted bands and vivid accents; do not drop to grey.
+- **Look before you ship:** `generate_tokens.py ... --preview palette.html`, screenshot it, and compare
+  two or three combinations. If the preview looks like a spreadsheet, add a second hue or raise vibrance.
+
+## 10. Ready-made palettes
 
 `assets/color-palettes/palettes.json` contains contrast-verified palettes (editorial ink, Swiss
 signal, Nordic calm, luxury noir, clinical trust, terminal data, warm commerce, Bauhaus primary,

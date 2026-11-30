@@ -16,7 +16,7 @@ paid services, no network calls, no telemetry.
 | `workflows/` (9) | new project, existing project, redesign, design system, component design, visual audit, accessibility audit, RTL/localisation, iterative refinement |
 | `references/` (22) | UX research, IA, interaction design, design principles, 17 visual styles, art direction, design systems, typography, colour, layouts, 33 component patterns, data viz, responsive, WCAG 2.2, motion, assets, UX writing, i18n, Persian/RTL, anti-generic-AI aesthetics, performance, visual review (incl. native apps) |
 | `scripts/` (11 tools) | token generation & validation (DTCG 2025.10), contrast & CVD, static design audit, Playwright screenshots, responsive, axe-core accessibility, RTL, interactions, visual regression, report generator |
-| `assets/` | palettes, type pairings, 15 style presets, example tokens, token-driven component library, 4 layout templates (incl. Persian checkout), wireframe kit, rubric, checklists |
+| `assets/` | palettes, type pairings, 16 style presets, example tokens, token-driven component library, 4 layout templates (incl. Persian checkout), wireframe kit, rubric, checklists |
 | `examples/` | 5 worked examples with real tool output, a scenario file, a filled assessment |
 | `tests/` | pytest + node:test suites with 9 HTML fixtures (marketing, SaaS dashboard, e-commerce, admin, mobile, Persian RTL, broken RTL, poorly designed, defects) |
 
@@ -73,6 +73,7 @@ Tools can also be used directly:
 
 ```bash
 python3 scripts/generate_tokens.py --preset editorial --brand "#9a3412" --out tokens/
+python3 scripts/generate_tokens.py --preset vibrant-consumer --out tokens/ --preview palette.html   # second hue, vivid, tinted bands
 python3 scripts/validate_tokens.py tokens/tokens.primitives.json tokens/tokens.semantic.json tokens/tokens.theme.light.json --auto-contrast
 python3 scripts/check_contrast.py pair "#6b7280" "#ffffff"
 python3 scripts/audit_design.py src/

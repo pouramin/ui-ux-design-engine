@@ -9,7 +9,7 @@ python3 scripts/generate_tokens.py --preset corporate --brand "#0f766e" --name e
 ```
 ```
 Generated 9 files in assets/design-tokens/ for 'example' (brand #0f766e anchored at brand.600).
-Contrast checks: 64/64 pass.
+Contrast checks: 74/74 pass.
 ```
 The result is committed in `assets/design-tokens/` as a reference:
 

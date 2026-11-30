@@ -182,6 +182,8 @@ $color-bg-surface: #ffffff;
 $color-bg-subtle: #e6efee;
 $color-bg-muted: #d4dddc;
 $color-bg-inverse: #2a3130;
+$color-bg-tint: #f1f9f8;
+$color-bg-tint-strong: #e1f1ee;
 $color-text-primary: #2a3130;
 $color-text-secondary: #535b5a;
 $color-text-tertiary: #6a7271;
@@ -198,6 +200,7 @@ $color-accent-active: #004f49;
 $color-accent-text: #0f766e;
 $color-accent-subtle: #e1f1ee;
 $color-accent-subtle-fg: #096760;
+$color-accent-vivid: #0f766e;
 $color-focus-ring: #0f766e;
 $color-scrim: rgb(27 31 30 / 0.56);
 $color-shadow: rgb(27 31 30 / 0.14);
@@ -234,6 +237,8 @@ $themes: (
     "bg.subtle": #e6efee,
     "bg.muted": #d4dddc,
     "bg.inverse": #2a3130,
+    "bg.tint": #f1f9f8,
+    "bg.tint-strong": #e1f1ee,
     "text.primary": #2a3130,
     "text.secondary": #535b5a,
     "text.tertiary": #6a7271,
@@ -250,6 +255,7 @@ $themes: (
     "accent.text": #0f766e,
     "accent.subtle": #e1f1ee,
     "accent.subtle-fg": #096760,
+    "accent.vivid": #0f766e,
     "focus.ring": #0f766e,
     "status.success.fg": #006c2f,
     "status.success.bg": #dff3e2,
@@ -278,6 +284,8 @@ $themes: (
     "bg.subtle": #3e4544,
     "bg.muted": #535b5a,
     "bg.inverse": #e6efee,
+    "bg.tint": #002421,
+    "bg.tint-strong": #003833,
     "text.primary": #f6fbfb,
     "text.secondary": #bdc6c5,
     "text.tertiary": #9ea7a5,
@@ -294,6 +302,7 @@ $themes: (
     "accent.text": #9dd0c9,
     "accent.subtle": #003833,
     "accent.subtle-fg": #c4e2de,
+    "accent.vivid": #0f766e,
     "focus.ring": #6cb4ac,
     "status.success.fg": #98d6a4,
     "status.success.bg": #00260c,
