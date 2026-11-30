@@ -15,7 +15,7 @@ telemetry, no paid services.
 
 ## What it does
 
-- **Designs on purpose.** Product brief, art direction (17 style recipes, 16 token presets), anti-"generic AI look"
+- **Designs on purpose.** Product brief, art direction (17 style recipes, 20 token presets, norms measured from 100 real theme demos), anti-"generic AI look"
   checks, 33 component patterns, layout and responsive guidance.
 - **Builds a system.** Contrast-verified design tokens (DTCG JSON, CSS, SCSS, JS; light and dark) from
   one brand colour, plus a validator.
@@ -28,7 +28,7 @@ telemetry, no paid services.
   RTL checks, and before/after visual diffs.
 - **Reports honestly.** It separates what tools measured from what it saw, never invents scores or
   data, and says so when it could not render something.
-- **Stays cheap.** About 1,950 tokens when triggered; references load only when a decision needs
+- **Stays cheap.** About 2,000 tokens when triggered; references load only when a decision needs
   them; three verification tiers so a small edit does not pay for a full audit.
 
 ## Quick start
@@ -112,6 +112,14 @@ New roles: `secondary.*`, `accent.vivid` / `secondary.vivid` (decorative, never 
 `bg.tint`, `bg.tint-strong`, `bg.tint-secondary` (tinted bands). Existing roles keep their values.
 More combinations: [`showcase/colour/`](showcase/colour/).
 
+### Learned from real themes
+
+`references/market-patterns.md` records what 100 live WordPress theme demos do (38 Persian/RTL, 62
+English; [`research/`](research/)): a near-white page in 9 of 10, a dark or photographic hero, one strong
+accent often paired with a contrasting action colour, 16 px body text, and a row per product type. Four
+presets come from it (`hospitality-warm`, `trade-amber`, `learning-gradient`, `care-teal`). It is a norm to
+start from or beat, not a quality benchmark; sample sizes per product type are small (2-4).
+
 ## Verification tiers
 
 The skill scales its checking to the task, so small edits stay cheap:
@@ -128,10 +136,9 @@ Measured with [`tools/token_budget.py`](tools/token_budget.py) (about 4 characte
 
 | | Tokens |
 |---|---|
-| `SKILL.md`, loaded when the skill triggers | ~1,950 |
-| Mean per workflow (SKILL.md + workflow + cited references) | ~8,600 |
-| Same, reading the three large references by section (estimate) | ~7,500 |
-| All 22 references together (never loaded at once) | ~42,000 |
+| `SKILL.md`, loaded when the skill triggers | ~2,000 |
+| Mean per workflow (SKILL.md + workflow + cited references) | ~9,100 |
+| All 23 references together (never loaded at once) | ~43,800 |
 
 The saving from the Lite and Standard tiers (fewer screenshots and tool runs) is an estimate, not a
 measurement; see [`AUDIT.md`](AUDIT.md).
@@ -141,6 +148,7 @@ measurement; see [`AUDIT.md`](AUDIT.md).
 ```
 ui-ux-design-engine/   the skill: SKILL.md, workflows/, references/, scripts/, assets/, examples/, tests/
 showcase/              before/after pages with and without the skill, briefs, measured results
+research/              tools and aggregated data behind references/market-patterns.md (no screenshots)
 tools/                 token_budget.py, make_zip.py (builds the release zip)
 AUDIT.md               strengths and weaknesses with evidence, and what was not tested
 CHANGELOG.md           release history
@@ -160,7 +168,8 @@ CHANGELOG.md           release history
 ## Roadmap
 
 - Report back from live-agent testing (activation, tier choice, token use).
-- Optional second accent colour in the token generator.
+- Per-page market data (shop, blog, checkout), not just home pages; a larger sample per product type.
+- ThemeForest and other sources, if their previews can be studied within their rules.
 - `--brief` output mode for the tools.
 - More showcase briefs with clean baselines.
 

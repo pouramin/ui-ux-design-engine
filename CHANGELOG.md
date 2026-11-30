@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.8 - 2026-11-30
+
+Design norms measured from real themes.
+
+- **`references/market-patterns.md`** (new, read by section): what 100 live WordPress theme demos do
+  (38 Persian/RTL from Zhaket and rtl-theme.com, 62 English from Envato Elements): near-white page body
+  in 9 of 10, dark or photographic heroes, one strong accent plus often a contrasting action colour,
+  16 px body, sizes, radius, fonts, and a row per product type. About +1,400 tokens, loaded only when the
+  new-project workflow reaches colour. `SKILL.md` +25 tokens.
+- **Four presets** from those norms (20 total): `hospitality-warm`, `trade-amber`, `learning-gradient`,
+  `care-teal`; every text pair is contrast-checked (88/88) and the palettes were rendered and viewed.
+- `research/`: the collectors, the measuring tool, the analysis script and the aggregated data (no
+  screenshots). ThemeForest was not studied: its live demos are behind a path its `robots.txt` disallows.
+- New-project workflow and `color-theory.md` point to the norms; dark pages are a per-product choice.
+
 ## 1.0.7 - 2026-11-30
 
 Colour: fixes the flat, one-accent look of generated palettes.

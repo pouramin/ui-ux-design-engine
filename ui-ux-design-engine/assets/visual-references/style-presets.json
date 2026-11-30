@@ -623,6 +623,54 @@
           "style": "standard"
         }
       }
+    },
+    "hospitality-warm": {
+      "label": "Hospitality warm (red-orange + gold)",
+      "summary": "Food, hotels, weddings, lifestyle: a warm brand with a gold second hue, cream canvas, soft shapes. Market pattern: dark or photographic hero over a light page, saturated warm call to action. Replace both hues with the venue's own.",
+      "tokens": {
+        "color": { "brand": "#c2410c", "secondary": "#d4a05a", "vibrance": "vivid", "canvas": "tinted" },
+        "typography": { "scaleRatio": 1.25 },
+        "spacing": { "base": 4, "density": "comfortable" },
+        "shape": { "radius": "soft", "borderWidth": 1 },
+        "elevation": { "style": "soft" },
+        "motion": { "style": "standard" }
+      }
+    },
+    "trade-amber": {
+      "label": "Trade and industry (deep green + amber)",
+      "summary": "Construction, architecture, logistics, manufacturing: a dark green-slate brand with an amber action colour, crisp edges, white canvas. Market pattern: dark hero, amber or orange call to action. Replace both hues with the company's own.",
+      "tokens": {
+        "color": { "brand": "#1f4d3f", "secondary": "#f5a623", "vibrance": "balanced", "canvas": "white" },
+        "typography": { "scaleRatio": 1.25 },
+        "spacing": { "base": 4, "density": "comfortable" },
+        "shape": { "radius": 6, "borderWidth": 1 },
+        "elevation": { "style": "crisp" },
+        "motion": { "style": "minimal" }
+      }
+    },
+    "learning-gradient": {
+      "label": "Learning and SaaS marketing (indigo + violet)",
+      "summary": "Courses, education, software marketing: indigo with a violet second hue, vivid ramps, pastel tinted bands, round shapes. Market pattern: gradient headline accents, pastel panels. Replace both hues with the product's own.",
+      "tokens": {
+        "color": { "brand": "#4f46e5", "secondary": "#a855f7", "vibrance": "vivid", "canvas": "tinted" },
+        "typography": { "scaleRatio": 1.25 },
+        "spacing": { "base": 4, "density": "comfortable" },
+        "shape": { "radius": "round", "borderWidth": 1 },
+        "elevation": { "style": "soft" },
+        "motion": { "style": "standard" }
+      }
+    },
+    "care-teal": {
+      "label": "Care and clinic (teal + sky)",
+      "summary": "Medical, dental, wellness: a calm teal brand with a sky-blue second hue, light tinted canvas, rounded shapes, generous space. Replace both hues with the practice's own.",
+      "tokens": {
+        "color": { "brand": "#0f766e", "scheme": "analogous", "vibrance": "balanced", "canvas": "tinted" },
+        "typography": { "scaleRatio": 1.2 },
+        "spacing": { "base": 4, "density": "spacious" },
+        "shape": { "radius": "round", "borderWidth": 1 },
+        "elevation": { "style": "soft" },
+        "motion": { "style": "minimal" }
+      }
     }
   }
 }

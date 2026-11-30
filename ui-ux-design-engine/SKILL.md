@@ -4,7 +4,7 @@ description: UI/UX and visual design engineering for any stack - new UI, redesig
 license: MIT (see LICENSE)
 compatibility: Python 3.9+ (stdlib) for token, contrast, audit and report tools. Node.js 18.18+ with `npm install` (playwright, axe-core) and a Chromium for rendered checks. No network access or paid services required. The guidance works without them; only rendered checks need the browser.
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
   author: "pouramin"
 ---
 
@@ -53,7 +53,7 @@ Combine as needed (e.g. a Persian checkout in a shop = existing-project + rtl-lo
 
 All under `references/`; read the workflow's own list first.
 - Product: `references/ux-research.md`, `references/information-architecture.md`, `references/ux-writing.md`
-- Look and feel: `references/art-direction.md`, `references/visual-styles.md`, `references/design-principles.md`, `references/typography.md`, `references/color-theory.md`, `references/visual-assets.md`
+- Look and feel: `references/art-direction.md`, `references/visual-styles.md`, `references/design-principles.md`, `references/typography.md`, `references/color-theory.md`, `references/market-patterns.md` (what real themes do, by product type), `references/visual-assets.md`
 - Structure: `references/layout-patterns.md`, `references/responsive-design.md`, `references/component-patterns.md`, `references/interaction-design.md`, `references/data-visualization.md`
 - System: `references/design-systems.md`
 - Quality: `references/accessibility.md`, `references/performance.md`, `references/motion-design.md`, `references/anti-ai-aesthetics.md`, `references/visual-review.md`

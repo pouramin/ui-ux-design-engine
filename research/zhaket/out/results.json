@@ -1,0 +1,2682 @@
+[
+  {
+    "category": "ecommerce",
+    "slug": "digiland-themes",
+    "title": "",
+    "demo": "https://demos.mahdisweb.net/themes/mweb-digiland/",
+    "id": "ecommerce-digiland-themes",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 11439
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#ffffff",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#ffffff",
+            "share": 0.705,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#f0ecec",
+            "share": 0.143,
+            "h": 0,
+            "s": 0.12,
+            "l": 0.93
+          },
+          {
+            "hex": "#3c4044",
+            "share": 0.09,
+            "h": 210,
+            "s": 0.06,
+            "l": 0.25
+          },
+          {
+            "hex": "#ececec",
+            "share": 0.051,
+            "h": 0,
+            "s": 0,
+            "l": 0.93
+          },
+          {
+            "hex": "#283448",
+            "share": 0.006,
+            "h": 218,
+            "s": 0.29,
+            "l": 0.22
+          },
+          {
+            "hex": "#f44438",
+            "share": 0.002,
+            "h": 4,
+            "s": 0.9,
+            "l": 0.59
+          },
+          {
+            "hex": "#9c5c90",
+            "share": 0.001,
+            "h": 311,
+            "s": 0.26,
+            "l": 0.49
+          },
+          {
+            "hex": "#20749c",
+            "share": 0.001,
+            "h": 199,
+            "s": 0.66,
+            "l": 0.37
+          },
+          {
+            "hex": "#04a8f4",
+            "share": 0,
+            "h": 199,
+            "s": 0.97,
+            "l": 0.49
+          },
+          {
+            "hex": "#ff5824",
+            "share": 0,
+            "h": 14,
+            "s": 1,
+            "l": 0.57
+          },
+          {
+            "hex": "#ccdc38",
+            "share": 0,
+            "h": 66,
+            "s": 0.7,
+            "l": 0.54
+          }
+        ],
+        "text": [
+          {
+            "hex": "#ffffff",
+            "chars": 438
+          },
+          {
+            "hex": "#444444",
+            "chars": 402
+          },
+          {
+            "hex": "#343448",
+            "chars": 365
+          },
+          {
+            "hex": "#082440",
+            "chars": 135
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#283448",
+            "n": 2
+          }
+        ],
+        "accentHues": [
+          4,
+          199,
+          199,
+          14,
+          66
+        ],
+        "saturatedBgCount": 5
+      },
+      "type": {
+        "families": [
+          {
+            "family": "IRANsansnum",
+            "chars": 1013
+          },
+          {
+            "family": "IRANsans",
+            "chars": 327
+          }
+        ],
+        "sizes": [
+          {
+            "px": 16,
+            "chars": 426
+          },
+          {
+            "px": 15,
+            "chars": 402
+          },
+          {
+            "px": 11,
+            "chars": 229
+          },
+          {
+            "px": 20,
+            "chars": 135
+          },
+          {
+            "px": 14,
+            "chars": 53
+          },
+          {
+            "px": 13,
+            "chars": 50
+          },
+          {
+            "px": 25,
+            "chars": 45
+          }
+        ],
+        "weights": [
+          {
+            "weight": "500",
+            "chars": 500
+          },
+          {
+            "weight": "600",
+            "chars": 365
+          },
+          {
+            "weight": "400",
+            "chars": 340
+          },
+          {
+            "weight": "700",
+            "chars": 135
+          }
+        ],
+        "bodyPx": 16,
+        "h1": null,
+        "bodyLineHeight": 1.1,
+        "under12": 33
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "5px",
+            "n": 32
+          },
+          {
+            "r": "50px",
+            "n": 2
+          },
+          {
+            "r": "35px",
+            "n": 2
+          },
+          {
+            "r": "6px",
+            "n": 1
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 5px 70px -25px",
+            "n": 32
+          },
+          {
+            "s": "C 0px 15px 25px -18px",
+            "n": 7
+          },
+          {
+            "s": "C -2.394px 6.578px 15px 0px",
+            "n": 2
+          }
+        ]
+      },
+      "layout": {
+        "header": 700,
+        "sections": 0,
+        "sectionPaddingTopMedian": null,
+        "containerWidths": [
+          {
+            "w": 1170,
+            "n": 23
+          },
+          {
+            "w": 1140,
+            "n": 8
+          },
+          {
+            "w": 1110,
+            "n": 7
+          }
+        ],
+        "images": 38,
+        "bgImages": 3,
+        "gradients": 3,
+        "h1Count": 0,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 84,
+        "belowAA": 24,
+        "share": 0.286
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "ecommerce",
+    "slug": "shopfa-theme",
+    "title": "",
+    "demo": "https://demo.filiyta.ir/",
+    "id": "ecommerce-shopfa-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 7805
+      },
+      "lang": "fa",
+      "dir": "rtl",
+      "bodyBg": "#ffffff",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#ffffff",
+            "share": 0.835,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#f4f4fc",
+            "share": 0.133,
+            "h": 240,
+            "s": 0.57,
+            "l": 0.97
+          },
+          {
+            "hex": "#f8f8fc",
+            "share": 0.019,
+            "h": 240,
+            "s": 0.4,
+            "l": 0.98
+          },
+          {
+            "hex": "#0c1420",
+            "share": 0.008,
+            "h": 216,
+            "s": 0.45,
+            "l": 0.09
+          },
+          {
+            "hex": "#ac9478",
+            "share": 0.002,
+            "h": 32,
+            "s": 0.24,
+            "l": 0.57
+          },
+          {
+            "hex": "#e8fcf4",
+            "share": 0.001,
+            "h": 156,
+            "s": 0.77,
+            "l": 0.95
+          },
+          {
+            "hex": "#dcf8f0",
+            "share": 0.001,
+            "h": 163,
+            "s": 0.67,
+            "l": 0.92
+          },
+          {
+            "hex": "#c81830",
+            "share": 0,
+            "h": 352,
+            "s": 0.79,
+            "l": 0.44
+          },
+          {
+            "hex": "#d49028",
+            "share": 0,
+            "h": 36,
+            "s": 0.68,
+            "l": 0.49
+          },
+          {
+            "hex": "#20749c",
+            "share": 0,
+            "h": 199,
+            "s": 0.66,
+            "l": 0.37
+          },
+          {
+            "hex": "#8054b4",
+            "share": 0,
+            "h": 268,
+            "s": 0.39,
+            "l": 0.52
+          },
+          {
+            "hex": "#2c344c",
+            "share": 0,
+            "h": 225,
+            "s": 0.27,
+            "l": 0.24
+          }
+        ],
+        "text": [
+          {
+            "hex": "#202838",
+            "chars": 1869
+          },
+          {
+            "hex": "#0c1420",
+            "chars": 1059
+          },
+          {
+            "hex": "#7c849c",
+            "chars": 730
+          },
+          {
+            "hex": "#ac9478",
+            "chars": 414
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 396
+          },
+          {
+            "hex": "#b0b8d0",
+            "chars": 122
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#0c1420",
+            "n": 1
+          },
+          {
+            "hex": "#ffffff",
+            "n": 1
+          }
+        ],
+        "accentHues": [
+          352,
+          36,
+          199,
+          268
+        ],
+        "saturatedBgCount": 4
+      },
+      "type": {
+        "families": [
+          {
+            "family": "Vazirmatn",
+            "chars": 4653
+          }
+        ],
+        "sizes": [
+          {
+            "px": 15,
+            "chars": 1570
+          },
+          {
+            "px": 16,
+            "chars": 1286
+          },
+          {
+            "px": 14,
+            "chars": 724
+          },
+          {
+            "px": 13,
+            "chars": 326
+          },
+          {
+            "px": 12,
+            "chars": 220
+          },
+          {
+            "px": 19,
+            "chars": 122
+          },
+          {
+            "px": 21,
+            "chars": 119
+          },
+          {
+            "px": 20,
+            "chars": 94
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 2731
+          },
+          {
+            "weight": "800",
+            "chars": 760
+          },
+          {
+            "weight": "700",
+            "chars": 453
+          },
+          {
+            "weight": "900",
+            "chars": 410
+          }
+        ],
+        "bodyPx": 15,
+        "h1": {
+          "px": 72,
+          "weight": "900",
+          "family": "Vazirmatn",
+          "lh": 1.3
+        },
+        "bodyLineHeight": 1.7,
+        "under12": 15
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "9999px",
+            "n": 46
+          },
+          {
+            "r": "24px",
+            "n": 13
+          },
+          {
+            "r": "999px",
+            "n": 6
+          },
+          {
+            "r": "28px",
+            "n": 5
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 20px 60px 0px",
+            "n": 17
+          },
+          {
+            "s": "C 0px 10px 30px 0px",
+            "n": 7
+          },
+          {
+            "s": "C 0px 10px 32px 0px",
+            "n": 7
+          }
+        ]
+      },
+      "layout": {
+        "header": 85,
+        "sections": 8,
+        "sectionPaddingTopMedian": 120,
+        "containerWidths": [
+          {
+            "w": 1112,
+            "n": 18
+          },
+          {
+            "w": 1160,
+            "n": 11
+          },
+          {
+            "w": 1110,
+            "n": 6
+          }
+        ],
+        "images": 16,
+        "bgImages": 0,
+        "gradients": 10,
+        "h1Count": 1,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 251,
+        "belowAA": 140,
+        "share": 0.558
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "corporate",
+    "slug": "aren-wordpress-theme",
+    "title": "",
+    "demo": "https://www.themento.net/fa/landing-aren/",
+    "id": "corporate-aren-wordpress-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 7208
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#ffffff",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#041838",
+            "share": 0.874,
+            "h": 217,
+            "s": 0.87,
+            "l": 0.12
+          },
+          {
+            "hex": "#c824ec",
+            "share": 0.064,
+            "h": 289,
+            "s": 0.84,
+            "l": 0.53
+          },
+          {
+            "hex": "#544888",
+            "share": 0.062,
+            "h": 251,
+            "s": 0.31,
+            "l": 0.41
+          }
+        ],
+        "text": [
+          {
+            "hex": "#ffffff",
+            "chars": 2292
+          },
+          {
+            "hex": "#2050ec",
+            "chars": 17
+          },
+          {
+            "hex": "#c824ec",
+            "chars": 14
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#c824ec",
+            "n": 1
+          }
+        ],
+        "accentHues": [
+          289
+        ],
+        "saturatedBgCount": 1
+      },
+      "type": {
+        "families": [
+          {
+            "family": "IRANSans",
+            "chars": 2323
+          }
+        ],
+        "sizes": [
+          {
+            "px": 16,
+            "chars": 2021
+          },
+          {
+            "px": 18,
+            "chars": 170
+          },
+          {
+            "px": 20,
+            "chars": 51
+          },
+          {
+            "px": 12,
+            "chars": 27
+          },
+          {
+            "px": 25,
+            "chars": 26
+          },
+          {
+            "px": 45,
+            "chars": 14
+          },
+          {
+            "px": 15,
+            "chars": 14
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 2113
+          },
+          {
+            "weight": "700",
+            "chars": 196
+          },
+          {
+            "weight": "600",
+            "chars": 14
+          }
+        ],
+        "bodyPx": 16,
+        "h1": null,
+        "bodyLineHeight": 1.5,
+        "under12": 0
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "10px",
+            "n": 14
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 0px 5px 0px",
+            "n": 6
+          }
+        ]
+      },
+      "layout": {
+        "header": null,
+        "sections": 17,
+        "sectionPaddingTopMedian": 50,
+        "containerWidths": [
+          {
+            "w": 1120,
+            "n": 37
+          },
+          {
+            "w": 1140,
+            "n": 25
+          },
+          {
+            "w": 1100,
+            "n": 3
+          }
+        ],
+        "images": 16,
+        "bgImages": 4,
+        "gradients": 7,
+        "h1Count": 0,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 42,
+        "belowAA": 6,
+        "share": 0.143
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "corporate",
+    "slug": "batis-wordpress-theme",
+    "title": "",
+    "demo": "https://www.themento.net/fa/landing-batis/",
+    "id": "corporate-batis-wordpress-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 7131
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#ffffff",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#ffffff",
+            "share": 0.694,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#f8f8f8",
+            "share": 0.304,
+            "h": 0,
+            "s": 0,
+            "l": 0.97
+          },
+          {
+            "hex": "#ffe044",
+            "share": 0.002,
+            "h": 50,
+            "s": 1,
+            "l": 0.63
+          }
+        ],
+        "text": [
+          {
+            "hex": "#000000",
+            "chars": 2622
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 408
+          },
+          {
+            "hex": "#2050ec",
+            "chars": 17
+          },
+          {
+            "hex": "#246ce0",
+            "chars": 11
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#ffe044",
+            "n": 1
+          }
+        ],
+        "accentHues": [
+          50
+        ],
+        "saturatedBgCount": 1
+      },
+      "type": {
+        "families": [
+          {
+            "family": "IRANSans",
+            "chars": 3058
+          }
+        ],
+        "sizes": [
+          {
+            "px": 16,
+            "chars": 859
+          },
+          {
+            "px": 15,
+            "chars": 575
+          },
+          {
+            "px": 22,
+            "chars": 496
+          },
+          {
+            "px": 19,
+            "chars": 435
+          },
+          {
+            "px": 14,
+            "chars": 294
+          },
+          {
+            "px": 18,
+            "chars": 237
+          },
+          {
+            "px": 20,
+            "chars": 151
+          },
+          {
+            "px": 35,
+            "chars": 11
+          }
+        ],
+        "weights": [
+          {
+            "weight": "500",
+            "chars": 1517
+          },
+          {
+            "weight": "400",
+            "chars": 1259
+          },
+          {
+            "weight": "700",
+            "chars": 271
+          },
+          {
+            "weight": "600",
+            "chars": 11
+          }
+        ],
+        "bodyPx": 16,
+        "h1": null,
+        "bodyLineHeight": 1.5,
+        "under12": 0
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "10px",
+            "n": 8
+          },
+          {
+            "r": "20px",
+            "n": 4
+          },
+          {
+            "r": "3px",
+            "n": 1
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 0px 10px 4px",
+            "n": 3
+          }
+        ]
+      },
+      "layout": {
+        "header": null,
+        "sections": 20,
+        "sectionPaddingTopMedian": 40,
+        "containerWidths": [
+          {
+            "w": 1140,
+            "n": 37
+          },
+          {
+            "w": 1120,
+            "n": 33
+          },
+          {
+            "w": 1100,
+            "n": 3
+          }
+        ],
+        "images": 18,
+        "bgImages": 9,
+        "gradients": 0,
+        "h1Count": 0,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 60,
+        "belowAA": 3,
+        "share": 0.05
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "education",
+    "slug": "edumall-lms-education-theme",
+    "title": "",
+    "demo": "https://wpshare.ir/zhaket/edumall-intro/edumall.html",
+    "id": "education-edumall-lms-education-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 8227
+      },
+      "lang": "en-US",
+      "dir": "rtl",
+      "bodyBg": "#ffffff",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#f4f8fc",
+            "share": 0.309,
+            "h": 210,
+            "s": 0.57,
+            "l": 0.97
+          },
+          {
+            "hex": "#ffffff",
+            "share": 0.253,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#042044",
+            "share": 0.141,
+            "h": 214,
+            "s": 0.89,
+            "l": 0.14
+          },
+          {
+            "hex": "#e0e4ec",
+            "share": 0.108,
+            "h": 220,
+            "s": 0.24,
+            "l": 0.9
+          },
+          {
+            "hex": "#f8f8f8",
+            "share": 0.08,
+            "h": 0,
+            "s": 0,
+            "l": 0.97
+          },
+          {
+            "hex": "#086ccc",
+            "share": 0.071,
+            "h": 209,
+            "s": 0.92,
+            "l": 0.42
+          },
+          {
+            "hex": "#e4e4e4",
+            "share": 0.023,
+            "h": 0,
+            "s": 0,
+            "l": 0.89
+          },
+          {
+            "hex": "#f4f4f4",
+            "share": 0.016,
+            "h": 0,
+            "s": 0,
+            "l": 0.96
+          },
+          {
+            "hex": "#0070dc",
+            "share": 0,
+            "h": 209,
+            "s": 1,
+            "l": 0.43
+          }
+        ],
+        "text": [
+          {
+            "hex": "#686868",
+            "chars": 1043
+          },
+          {
+            "hex": "#242424",
+            "chars": 532
+          },
+          {
+            "hex": "#9c9c9c",
+            "chars": 433
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 364
+          },
+          {
+            "hex": "#ffc420",
+            "chars": 50
+          },
+          {
+            "hex": "#0070dc",
+            "chars": 26
+          }
+        ],
+        "cta": [],
+        "accentHues": [
+          209,
+          209
+        ],
+        "saturatedBgCount": 2
+      },
+      "type": {
+        "families": [
+          {
+            "family": "IRANYekan",
+            "chars": 2460
+          }
+        ],
+        "sizes": [
+          {
+            "px": 14,
+            "chars": 727
+          },
+          {
+            "px": 16,
+            "chars": 605
+          },
+          {
+            "px": 15,
+            "chars": 464
+          },
+          {
+            "px": 24,
+            "chars": 307
+          },
+          {
+            "px": 48,
+            "chars": 206
+          },
+          {
+            "px": 20,
+            "chars": 85
+          },
+          {
+            "px": 28,
+            "chars": 41
+          },
+          {
+            "px": 47,
+            "chars": 14
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 1184
+          },
+          {
+            "weight": "500",
+            "chars": 1149
+          },
+          {
+            "weight": "700",
+            "chars": 95
+          },
+          {
+            "weight": "600",
+            "chars": 32
+          }
+        ],
+        "bodyPx": 14,
+        "h1": {
+          "px": 28,
+          "weight": "500",
+          "family": "IRANYekan",
+          "lh": 1.42
+        },
+        "bodyLineHeight": 1.5,
+        "under12": 0
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "5px",
+            "n": 40
+          },
+          {
+            "r": "10px",
+            "n": 40
+          },
+          {
+            "r": "50px",
+            "n": 8
+          },
+          {
+            "r": "50%",
+            "n": 6
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 2px 14px 0px",
+            "n": 17
+          },
+          {
+            "s": "C 0px 15px 41px 0px",
+            "n": 11
+          },
+          {
+            "s": "C 0px 1px 12px 0px",
+            "n": 10
+          }
+        ]
+      },
+      "layout": {
+        "header": 8227,
+        "sections": 22,
+        "sectionPaddingTopMedian": 115,
+        "containerWidths": [
+          {
+            "w": 1180,
+            "n": 44
+          },
+          {
+            "w": 1210,
+            "n": 25
+          },
+          {
+            "w": 1250,
+            "n": 20
+          }
+        ],
+        "images": 36,
+        "bgImages": 4,
+        "gradients": 50,
+        "h1Count": 1,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 97,
+        "belowAA": 29,
+        "share": 0.299
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "education",
+    "slug": "hortash-theme",
+    "title": "",
+    "demo": "https://mihanjs.com/hortash-theme/",
+    "id": "education-hortash-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 10024
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#ffffff",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#f4f4f8",
+            "share": 0.516,
+            "h": 240,
+            "s": 0.22,
+            "l": 0.96
+          },
+          {
+            "hex": "#f4f8ff",
+            "share": 0.229,
+            "h": 218,
+            "s": 1,
+            "l": 0.98
+          },
+          {
+            "hex": "#ffffff",
+            "share": 0.12,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#f0f4ff",
+            "share": 0.096,
+            "h": 224,
+            "s": 1,
+            "l": 0.97
+          },
+          {
+            "hex": "#00544c",
+            "share": 0.019,
+            "h": 174,
+            "s": 1,
+            "l": 0.16
+          },
+          {
+            "hex": "#101010",
+            "share": 0.009,
+            "h": 0,
+            "s": 0,
+            "l": 0.06
+          },
+          {
+            "hex": "#000000",
+            "share": 0.005,
+            "h": 0,
+            "s": 0,
+            "l": 0
+          },
+          {
+            "hex": "#ececf0",
+            "share": 0.003,
+            "h": 240,
+            "s": 0.12,
+            "l": 0.93
+          },
+          {
+            "hex": "#00887c",
+            "share": 0.001,
+            "h": 175,
+            "s": 1,
+            "l": 0.27
+          },
+          {
+            "hex": "#60d070",
+            "share": 0.001,
+            "h": 129,
+            "s": 0.54,
+            "l": 0.6
+          },
+          {
+            "hex": "#6098f4",
+            "share": 0,
+            "h": 217,
+            "s": 0.87,
+            "l": 0.67
+          },
+          {
+            "hex": "#4820b4",
+            "share": 0,
+            "h": 256,
+            "s": 0.7,
+            "l": 0.42
+          }
+        ],
+        "text": [
+          {
+            "hex": "#7888a0",
+            "chars": 9892
+          },
+          {
+            "hex": "#000000",
+            "chars": 1891
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 1278
+          },
+          {
+            "hex": "#444444",
+            "chars": 1233
+          },
+          {
+            "hex": "#343434",
+            "chars": 652
+          },
+          {
+            "hex": "#00887c",
+            "chars": 588
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#ffffff",
+            "n": 16
+          },
+          {
+            "hex": "#ececf0",
+            "n": 5
+          },
+          {
+            "hex": "#00544c",
+            "n": 2
+          },
+          {
+            "hex": "#4cb050",
+            "n": 1
+          },
+          {
+            "hex": "#60d070",
+            "n": 1
+          }
+        ],
+        "accentHues": [
+          174,
+          175,
+          129,
+          217,
+          256
+        ],
+        "saturatedBgCount": 5
+      },
+      "type": {
+        "families": [
+          {
+            "family": "Dana",
+            "chars": 17725
+          }
+        ],
+        "sizes": [
+          {
+            "px": 14,
+            "chars": 11790
+          },
+          {
+            "px": 15,
+            "chars": 2298
+          },
+          {
+            "px": 12,
+            "chars": 1283
+          },
+          {
+            "px": 16,
+            "chars": 678
+          },
+          {
+            "px": 13,
+            "chars": 656
+          },
+          {
+            "px": 36,
+            "chars": 316
+          },
+          {
+            "px": 17,
+            "chars": 289
+          },
+          {
+            "px": 18,
+            "chars": 113
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 12900
+          },
+          {
+            "weight": "500",
+            "chars": 2811
+          },
+          {
+            "weight": "700",
+            "chars": 1131
+          },
+          {
+            "weight": "600",
+            "chars": 462
+          }
+        ],
+        "bodyPx": 14,
+        "h1": {
+          "px": 26,
+          "weight": "900",
+          "family": "Dana",
+          "lh": 1
+        },
+        "bodyLineHeight": 2,
+        "under12": 2
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "6px",
+            "n": 185
+          },
+          {
+            "r": "25px",
+            "n": 66
+          },
+          {
+            "r": "12px",
+            "n": 42
+          },
+          {
+            "r": "10px",
+            "n": 32
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 0px 6px 2px",
+            "n": 17
+          },
+          {
+            "s": "C 0px 0px 10px 3px",
+            "n": 1
+          },
+          {
+            "s": "C 0px 0px 10px 0px",
+            "n": 1
+          }
+        ]
+      },
+      "layout": {
+        "header": 279,
+        "sections": 140,
+        "sectionPaddingTopMedian": 18,
+        "containerWidths": [
+          {
+            "w": 1248,
+            "n": 5
+          },
+          {
+            "w": 1198,
+            "n": 3
+          },
+          {
+            "w": 1246,
+            "n": 1
+          }
+        ],
+        "images": 19,
+        "bgImages": 1,
+        "gradients": 4,
+        "h1Count": 1,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 471,
+        "belowAA": 228,
+        "share": 0.484
+      }
+    },
+    "mobile": {
+      "overflowX": true,
+      "docWidth": 379
+    }
+  },
+  {
+    "category": "blog-magazine",
+    "slug": "pastor-wordpress-theme",
+    "title": "",
+    "demo": "https://pastor.demo-qaleb.ir/",
+    "id": "blog-magazine-pastor-wordpress-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 4261
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#e5e5e5",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#f8f8f8",
+            "share": 0.473,
+            "h": 0,
+            "s": 0,
+            "l": 0.97
+          },
+          {
+            "hex": "#f0f0f0",
+            "share": 0.305,
+            "h": 0,
+            "s": 0,
+            "l": 0.94
+          },
+          {
+            "hex": "#ffffff",
+            "share": 0.108,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#34c8c8",
+            "share": 0.046,
+            "h": 180,
+            "s": 0.59,
+            "l": 0.49
+          },
+          {
+            "hex": "#343434",
+            "share": 0.036,
+            "h": 0,
+            "s": 0,
+            "l": 0.2
+          },
+          {
+            "hex": "#041460",
+            "share": 0.016,
+            "h": 230,
+            "s": 0.92,
+            "l": 0.2
+          },
+          {
+            "hex": "#ececec",
+            "share": 0.013,
+            "h": 0,
+            "s": 0,
+            "l": 0.93
+          },
+          {
+            "hex": "#ff0000",
+            "share": 0.003,
+            "h": 0,
+            "s": 1,
+            "l": 0.5
+          },
+          {
+            "hex": "#d4d4d4",
+            "share": 0,
+            "h": 0,
+            "s": 0,
+            "l": 0.83
+          },
+          {
+            "hex": "#e8c474",
+            "share": 0,
+            "h": 41,
+            "s": 0.72,
+            "l": 0.68
+          },
+          {
+            "hex": "#686868",
+            "share": 0,
+            "h": 0,
+            "s": 0,
+            "l": 0.41
+          }
+        ],
+        "text": [
+          {
+            "hex": "#242424",
+            "chars": 3588
+          },
+          {
+            "hex": "#343434",
+            "chars": 1758
+          },
+          {
+            "hex": "#989898",
+            "chars": 910
+          },
+          {
+            "hex": "#888888",
+            "chars": 743
+          },
+          {
+            "hex": "#e8c474",
+            "chars": 641
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 635
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#ff0000",
+            "n": 7
+          },
+          {
+            "hex": "#041460",
+            "n": 5
+          },
+          {
+            "hex": "#34c8c8",
+            "n": 4
+          }
+        ],
+        "accentHues": [
+          180,
+          230,
+          0,
+          41
+        ],
+        "saturatedBgCount": 4
+      },
+      "type": {
+        "families": [
+          {
+            "family": "Num_Light",
+            "chars": 4532
+          },
+          {
+            "family": "Num_Bold",
+            "chars": 3349
+          },
+          {
+            "family": "Num_Medium",
+            "chars": 1271
+          }
+        ],
+        "sizes": [
+          {
+            "px": 13,
+            "chars": 2489
+          },
+          {
+            "px": 14,
+            "chars": 1901
+          },
+          {
+            "px": 12,
+            "chars": 1446
+          },
+          {
+            "px": 16,
+            "chars": 1357
+          },
+          {
+            "px": 20,
+            "chars": 541
+          },
+          {
+            "px": 15,
+            "chars": 523
+          },
+          {
+            "px": 18,
+            "chars": 407
+          },
+          {
+            "px": 11,
+            "chars": 258
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 9038
+          },
+          {
+            "weight": "500",
+            "chars": 88
+          },
+          {
+            "weight": "200",
+            "chars": 26
+          }
+        ],
+        "bodyPx": 13,
+        "h1": null,
+        "bodyLineHeight": 1.5,
+        "under12": 35
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "4px",
+            "n": 74
+          },
+          {
+            "r": "3px",
+            "n": 25
+          },
+          {
+            "r": "50%",
+            "n": 17
+          },
+          {
+            "r": "8px",
+            "n": 12
+          }
+        ],
+        "shadows": []
+      },
+      "layout": {
+        "header": 185,
+        "sections": 2,
+        "sectionPaddingTopMedian": null,
+        "containerWidths": [
+          {
+            "w": 1100,
+            "n": 5
+          },
+          {
+            "w": 1050,
+            "n": 5
+          }
+        ],
+        "images": 44,
+        "bgImages": 16,
+        "gradients": 30,
+        "h1Count": 0,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 315,
+        "belowAA": 184,
+        "share": 0.584
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "blog-magazine",
+    "slug": "zohoor-wordpress-theme",
+    "title": "",
+    "demo": "https://zohor.demo-qaleb.ir/",
+    "id": "blog-magazine-zohoor-wordpress-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 9084
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#f2f2f2",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#ffffff",
+            "share": 0.698,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#000000",
+            "share": 0.126,
+            "h": 0,
+            "s": 0,
+            "l": 0
+          },
+          {
+            "hex": "#343434",
+            "share": 0.082,
+            "h": 0,
+            "s": 0,
+            "l": 0.2
+          },
+          {
+            "hex": "#242424",
+            "share": 0.064,
+            "h": 0,
+            "s": 0,
+            "l": 0.14
+          },
+          {
+            "hex": "#d80808",
+            "share": 0.014,
+            "h": 0,
+            "s": 0.93,
+            "l": 0.44
+          },
+          {
+            "hex": "#f8f8f8",
+            "share": 0.011,
+            "h": 0,
+            "s": 0,
+            "l": 0.97
+          },
+          {
+            "hex": "#fcfcfc",
+            "share": 0.002,
+            "h": 0,
+            "s": 0,
+            "l": 0.99
+          },
+          {
+            "hex": "#c0c0c0",
+            "share": 0.002,
+            "h": 0,
+            "s": 0,
+            "l": 0.75
+          },
+          {
+            "hex": "#3c3c3c",
+            "share": 0.001,
+            "h": 0,
+            "s": 0,
+            "l": 0.24
+          },
+          {
+            "hex": "#f0f0f0",
+            "share": 0,
+            "h": 0,
+            "s": 0,
+            "l": 0.94
+          },
+          {
+            "hex": "#ff0000",
+            "share": 0,
+            "h": 0,
+            "s": 1,
+            "l": 0.5
+          }
+        ],
+        "text": [
+          {
+            "hex": "#343434",
+            "chars": 5969
+          },
+          {
+            "hex": "#686868",
+            "chars": 5010
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 1463
+          },
+          {
+            "hex": "#cccccc",
+            "chars": 657
+          },
+          {
+            "hex": "#989898",
+            "chars": 446
+          },
+          {
+            "hex": "#000000",
+            "chars": 250
+          }
+        ],
+        "cta": [],
+        "accentHues": [
+          0,
+          0
+        ],
+        "saturatedBgCount": 2
+      },
+      "type": {
+        "families": [
+          {
+            "family": "Num_Light",
+            "chars": 6573
+          },
+          {
+            "family": "Sans_Light",
+            "chars": 5089
+          },
+          {
+            "family": "Parastoo",
+            "chars": 2458
+          },
+          {
+            "family": "Sans_Medium",
+            "chars": 481
+          },
+          {
+            "family": "IranNastaliq",
+            "chars": 44
+          }
+        ],
+        "sizes": [
+          {
+            "px": 12,
+            "chars": 7311
+          },
+          {
+            "px": 14,
+            "chars": 4666
+          },
+          {
+            "px": 18,
+            "chars": 1172
+          },
+          {
+            "px": 22,
+            "chars": 440
+          },
+          {
+            "px": 10,
+            "chars": 410
+          },
+          {
+            "px": 16,
+            "chars": 221
+          },
+          {
+            "px": 11,
+            "chars": 185
+          },
+          {
+            "px": 13,
+            "chars": 145
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 11929
+          },
+          {
+            "weight": "100",
+            "chars": 2465
+          },
+          {
+            "weight": "700",
+            "chars": 261
+          }
+        ],
+        "bodyPx": 12,
+        "h1": null,
+        "bodyLineHeight": 1.57,
+        "under12": 50
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "5px",
+            "n": 82
+          },
+          {
+            "r": "10px",
+            "n": 20
+          },
+          {
+            "r": "2px",
+            "n": 15
+          },
+          {
+            "r": "4px",
+            "n": 6
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 500px 0px 0px 0px inset",
+            "n": 21
+          },
+          {
+            "s": "C 0px 1px 1px 0px",
+            "n": 15
+          },
+          {
+            "s": "C 0px 0px 3px 1px",
+            "n": 1
+          }
+        ]
+      },
+      "layout": {
+        "header": 75,
+        "sections": 18,
+        "sectionPaddingTopMedian": null,
+        "containerWidths": [
+          {
+            "w": 1100,
+            "n": 8
+          }
+        ],
+        "images": 71,
+        "bgImages": 48,
+        "gradients": 64,
+        "h1Count": 0,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 350,
+        "belowAA": 60,
+        "share": 0.171
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "multipurpose",
+    "slug": "blocksypro-theme",
+    "title": "",
+    "demo": "https://nagatheme.com/product/blocksy-pro/",
+    "id": "multipurpose-blocksypro-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 15892
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#ebeef3",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#ecf0f4",
+            "share": 0.348,
+            "h": 210,
+            "s": 0.27,
+            "l": 0.94
+          },
+          {
+            "hex": "#105cfc",
+            "share": 0.275,
+            "h": 221,
+            "s": 0.98,
+            "l": 0.53
+          },
+          {
+            "hex": "#ffffff",
+            "share": 0.162,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#101860",
+            "share": 0.117,
+            "h": 234,
+            "s": 0.71,
+            "l": 0.22
+          },
+          {
+            "hex": "#d8dce8",
+            "share": 0.096,
+            "h": 225,
+            "s": 0.26,
+            "l": 0.88
+          },
+          {
+            "hex": "#e84c18",
+            "share": 0.001,
+            "h": 15,
+            "s": 0.82,
+            "l": 0.5
+          },
+          {
+            "hex": "#2c3848",
+            "share": 0,
+            "h": 214,
+            "s": 0.24,
+            "l": 0.23
+          },
+          {
+            "hex": "#5080a4",
+            "share": 0,
+            "h": 206,
+            "s": 0.34,
+            "l": 0.48
+          },
+          {
+            "hex": "#ff3434",
+            "share": 0,
+            "h": 0,
+            "s": 1,
+            "l": 0.6
+          },
+          {
+            "hex": "#0088cc",
+            "share": 0,
+            "h": 200,
+            "s": 1,
+            "l": 0.4
+          }
+        ],
+        "text": [
+          {
+            "hex": "#2c3848",
+            "chars": 3435
+          },
+          {
+            "hex": "#4c5468",
+            "chars": 3163
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 796
+          },
+          {
+            "hex": "#1c202c",
+            "chars": 575
+          },
+          {
+            "hex": "#f8f0f0",
+            "chars": 459
+          },
+          {
+            "hex": "#f0ecec",
+            "chars": 445
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#105cfc",
+            "n": 4
+          },
+          {
+            "hex": "#ecf0f4",
+            "n": 3
+          },
+          {
+            "hex": "#e84c18",
+            "n": 1
+          }
+        ],
+        "accentHues": [
+          221,
+          234,
+          15,
+          0,
+          200
+        ],
+        "saturatedBgCount": 5
+      },
+      "type": {
+        "families": [
+          {
+            "family": "IRANSansX",
+            "chars": 9228
+          },
+          {
+            "family": "GFS Didot",
+            "chars": 26
+          }
+        ],
+        "sizes": [
+          {
+            "px": 17,
+            "chars": 7021
+          },
+          {
+            "px": 22,
+            "chars": 734
+          },
+          {
+            "px": 16,
+            "chars": 587
+          },
+          {
+            "px": 18,
+            "chars": 556
+          },
+          {
+            "px": 20,
+            "chars": 215
+          },
+          {
+            "px": 24,
+            "chars": 49
+          },
+          {
+            "px": 14,
+            "chars": 42
+          },
+          {
+            "px": 36,
+            "chars": 26
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 7526
+          },
+          {
+            "weight": "700",
+            "chars": 1728
+          }
+        ],
+        "bodyPx": 17,
+        "h1": {
+          "px": 24,
+          "weight": "700",
+          "family": "IRANSansX",
+          "lh": 1.75
+        },
+        "bodyLineHeight": 1.75,
+        "under12": 0
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "30px",
+            "n": 30
+          },
+          {
+            "r": "200px",
+            "n": 30
+          },
+          {
+            "r": "16px",
+            "n": 19
+          },
+          {
+            "r": "100px",
+            "n": 4
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 0px 0px 0px",
+            "n": 16
+          },
+          {
+            "s": "C 0px 0px 14px 0px",
+            "n": 4
+          },
+          {
+            "s": "C 0px 0px 0px -7px",
+            "n": 4
+          }
+        ]
+      },
+      "layout": {
+        "header": 15892,
+        "sections": 11,
+        "sectionPaddingTopMedian": null,
+        "containerWidths": [
+          {
+            "w": 1232,
+            "n": 72
+          }
+        ],
+        "images": 21,
+        "bgImages": 12,
+        "gradients": 1,
+        "h1Count": 1,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 162,
+        "belowAA": 17,
+        "share": 0.105
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "multipurpose",
+    "slug": "impreza-theme",
+    "title": "",
+    "demo": "https://impreza.wpstyle.ir/",
+    "id": "multipurpose-impreza-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 3883
+      },
+      "lang": "fa-IR",
+      "dir": "rtl",
+      "bodyBg": "#f5f5f5",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#ffffff",
+            "share": 0.491,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#e85094",
+            "share": 0.228,
+            "h": 333,
+            "s": 0.77,
+            "l": 0.61
+          },
+          {
+            "hex": "#ecd408",
+            "share": 0.185,
+            "h": 54,
+            "s": 0.93,
+            "l": 0.48
+          },
+          {
+            "hex": "#202020",
+            "share": 0.082,
+            "h": 0,
+            "s": 0,
+            "l": 0.13
+          },
+          {
+            "hex": "#1c1c1c",
+            "share": 0.013,
+            "h": 0,
+            "s": 0,
+            "l": 0.11
+          },
+          {
+            "hex": "#ff0090",
+            "share": 0.001,
+            "h": 326,
+            "s": 1,
+            "l": 0.5
+          }
+        ],
+        "text": [
+          {
+            "hex": "#ffffff",
+            "chars": 724
+          },
+          {
+            "hex": "#343434",
+            "chars": 318
+          },
+          {
+            "hex": "#1c1c1c",
+            "chars": 205
+          },
+          {
+            "hex": "#bcbcbc",
+            "chars": 33
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#ff0090",
+            "n": 1
+          }
+        ],
+        "accentHues": [
+          333,
+          54,
+          326
+        ],
+        "saturatedBgCount": 3
+      },
+      "type": {
+        "families": [
+          {
+            "family": "IRANSansWeb(FaNum)",
+            "chars": 1265
+          },
+          {
+            "family": "Material Icons",
+            "chars": 15
+          }
+        ],
+        "sizes": [
+          {
+            "px": 18,
+            "chars": 690
+          },
+          {
+            "px": 16,
+            "chars": 187
+          },
+          {
+            "px": 32,
+            "chars": 180
+          },
+          {
+            "px": 25,
+            "chars": 69
+          },
+          {
+            "px": 20,
+            "chars": 63
+          },
+          {
+            "px": 22,
+            "chars": 40
+          },
+          {
+            "px": 80,
+            "chars": 33
+          },
+          {
+            "px": 17,
+            "chars": 18
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 907
+          },
+          {
+            "weight": "700",
+            "chars": 355
+          },
+          {
+            "weight": "500",
+            "chars": 18
+          }
+        ],
+        "bodyPx": 18,
+        "h1": null,
+        "bodyLineHeight": 1.22,
+        "under12": 0
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "4.8px",
+            "n": 14
+          },
+          {
+            "r": "50%",
+            "n": 4
+          },
+          {
+            "r": "2px",
+            "n": 1
+          },
+          {
+            "r": "5.4px",
+            "n": 1
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 4px 8px 0px",
+            "n": 14
+          },
+          {
+            "s": "C 0px 10px 20px 0px",
+            "n": 1
+          }
+        ]
+      },
+      "layout": {
+        "header": 3883,
+        "sections": 13,
+        "sectionPaddingTopMedian": 95,
+        "containerWidths": [
+          {
+            "w": 1140,
+            "n": 20
+          },
+          {
+            "w": 750,
+            "n": 1
+          }
+        ],
+        "images": 22,
+        "bgImages": 1,
+        "gradients": 15,
+        "h1Count": 0,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 53,
+        "belowAA": 21,
+        "share": 0.396
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  },
+  {
+    "category": "personal",
+    "slug": "arter-cv-resume-theme",
+    "title": "",
+    "demo": "https://mimwp.com/theme/arter/",
+    "id": "personal-arter-cv-resume-theme",
+    "error": "page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://mimwp.com/theme/arter/"
+  },
+  {
+    "category": "personal",
+    "slug": "skill-theme",
+    "title": "",
+    "demo": "https://websavant.ir/skill/",
+    "id": "personal-skill-theme",
+    "facts": {
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "docHeight": 5395
+      },
+      "lang": "fa",
+      "dir": "rtl",
+      "bodyBg": "#ffffff",
+      "colours": {
+        "backgrounds": [
+          {
+            "hex": "#ffffff",
+            "share": 0.662,
+            "h": 0,
+            "s": 0,
+            "l": 1
+          },
+          {
+            "hex": "#f4f8fc",
+            "share": 0.321,
+            "h": 210,
+            "s": 0.57,
+            "l": 0.97
+          },
+          {
+            "hex": "#2c3438",
+            "share": 0.011,
+            "h": 200,
+            "s": 0.12,
+            "l": 0.2
+          },
+          {
+            "hex": "#6c5ce8",
+            "share": 0.007,
+            "h": 247,
+            "s": 0.75,
+            "l": 0.64
+          }
+        ],
+        "text": [
+          {
+            "hex": "#647074",
+            "chars": 1969
+          },
+          {
+            "hex": "#2c3438",
+            "chars": 710
+          },
+          {
+            "hex": "#ffffff",
+            "chars": 212
+          },
+          {
+            "hex": "#6c5ce8",
+            "chars": 17
+          }
+        ],
+        "cta": [
+          {
+            "hex": "#6c5ce8",
+            "n": 7
+          },
+          {
+            "hex": "#ffffff",
+            "n": 1
+          }
+        ],
+        "accentHues": [
+          247
+        ],
+        "saturatedBgCount": 1
+      },
+      "type": {
+        "families": [
+          {
+            "family": "Yekan Bakh FaNum",
+            "chars": 2515
+          },
+          {
+            "family": "KalamehWebFaNum",
+            "chars": 393
+          }
+        ],
+        "sizes": [
+          {
+            "px": 16,
+            "chars": 2185
+          },
+          {
+            "px": 22,
+            "chars": 192
+          },
+          {
+            "px": 18,
+            "chars": 187
+          },
+          {
+            "px": 19,
+            "chars": 121
+          },
+          {
+            "px": 21,
+            "chars": 83
+          },
+          {
+            "px": 40,
+            "chars": 58
+          },
+          {
+            "px": 48,
+            "chars": 39
+          },
+          {
+            "px": 14,
+            "chars": 22
+          }
+        ],
+        "weights": [
+          {
+            "weight": "400",
+            "chars": 2241
+          },
+          {
+            "weight": "700",
+            "chars": 371
+          },
+          {
+            "weight": "600",
+            "chars": 230
+          },
+          {
+            "weight": "800",
+            "chars": 39
+          }
+        ],
+        "bodyPx": 16,
+        "h1": {
+          "px": 48,
+          "weight": "800",
+          "family": "KalamehWebFaNum",
+          "lh": 2.2
+        },
+        "bodyLineHeight": 1.73,
+        "under12": 0
+      },
+      "shape": {
+        "radius": [
+          {
+            "r": "15px",
+            "n": 20
+          },
+          {
+            "r": "20px",
+            "n": 15
+          },
+          {
+            "r": "50px",
+            "n": 8
+          },
+          {
+            "r": "12px",
+            "n": 4
+          }
+        ],
+        "shadows": [
+          {
+            "s": "C 0px 10px 30px 0px",
+            "n": 21
+          },
+          {
+            "s": "C 0px 4px 15px 0px",
+            "n": 7
+          }
+        ]
+      },
+      "layout": {
+        "header": 85,
+        "sections": 5,
+        "sectionPaddingTopMedian": 100,
+        "containerWidths": [
+          {
+            "w": 1240,
+            "n": 10
+          },
+          {
+            "w": 700,
+            "n": 3
+          }
+        ],
+        "images": 7,
+        "bgImages": 0,
+        "gradients": 20,
+        "h1Count": 1,
+        "darkModeToggleHint": false
+      },
+      "contrast": {
+        "textChecked": 70,
+        "belowAA": 3,
+        "share": 0.043
+      }
+    },
+    "mobile": {
+      "overflowX": false,
+      "docWidth": 375
+    }
+  }
+]

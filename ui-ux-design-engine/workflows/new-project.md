@@ -32,6 +32,7 @@ documents - but no step is skipped.
 - [ ] Choose colour on purpose: a second hue (`--scheme analogous|complementary|split|triad`, or
       `--secondary "#hex"`) and a vibrance (`--vibrance muted|balanced|vivid`) that fit the direction;
       add `--preview palette.html`, screenshot it, compare 2-3 options; consumer products with no brand colours can start from `--preset vibrant-consumer` (`references/color-theory.md` §9).
+      Check your product type's row in `references/market-patterns.md` §4 (real-theme norms: light page, strong hero, one contrasting action; presets `hospitality-warm`, `trade-amber`, `learning-gradient`, `care-teal`); dark pages are a per-product choice, not a default.
 - [ ] Generate tokens from the direction:
       `python3 scripts/generate_tokens.py --preset <id> --brand "<hex>" --out <project>/tokens`
       (add `--script arabic` for Persian/Arabic, `--density`, `--radius`, `--motion`).

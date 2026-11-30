@@ -125,7 +125,9 @@ check and still looks dead. Spend colour deliberately:
   or a colour pulled from the hero photo).
 - **Default when the brief gives no brand and the product is consumer-facing** (travel, food, local
   directories, marketplaces): start from `--preset vibrant-consumer` (teal + coral, vivid), then replace
-  both hues with the product's own. Otherwise choose scheme and vibrance from the direction.
+  both hues with the product's own. Otherwise choose scheme and vibrance from the direction. Other
+  starting presets from real-theme norms (`references/market-patterns.md` §4): `hospitality-warm`,
+  `trade-amber`, `learning-gradient`, `care-teal`.
 - **Pick vibrance from the art direction** (`--vibrance`): `muted` for editorial, luxury, data-dense;
   `balanced` for most products; `vivid` for consumer, playful, travel, food, retro, expressive work.
 - **Gradients are fine when they serve the direction**: two hues within ~60 deg (or brand + secondary) in
